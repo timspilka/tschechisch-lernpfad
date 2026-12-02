@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tschechisch-Grammatik: Lernpfad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&display=swap">
+<style>
+/* VOICE everyday learning: friendly and tactile, quiet around one loud thing
+   IDEA Prague metro, line A: every station has its own anodised colour and a wall of dimpled aluminium panels. Here it is «Linka Č», twelve grammar stations
+   PICTURE the panel wall across the full width: twelve columns of dimples that light up in a station's colour as it is passed. A finished round prints a ticket (jízdenka)
+   COLOUR white by day, a deep tint of the station's colour by night; graphite ink; twelve station colours from rose to fuchsia; green, amber, red only for answers
+   TYPE Unbounded for station names and numerals, Archivo for everything that is read
+   LAYOUT phone: title, wall, next step, the line (every station opens into its small steps), tools. Wide: line left, tools right. A step: one short card of text, then its exercises. Depth only on things you can press */
+:root{color-scheme:light dark;--g0:light-dark(#fff,#0f1115);--ink:light-dark(#15181d,#eef0f3);--mut:light-dark(#596170,#a7aebb);--alu:light-dark(#d5d8de,#2b2f37);--aluh:light-dark(#f7f8fa,#4a505c);--alus:light-dark(#a4aab5,#14171b);--ok:light-dark(#0b7a4c,#3fd08f);--okb:light-dark(#dff3e8,#0f2b21);--okd:light-dark(#075c39,#1e9662);--bad:light-dark(#c3112e,#ff7184);--badb:light-dark(#fde5e9,#3a1421);--badd:light-dark(#8f0c22,#c4475b);--mid:light-dark(#8f5200,#f2ab45);--midb:light-dark(#fdeed2,#33260c);--midd:light-dark(#6b3d00,#b57a23);--on:light-dark(#fff,#0b0f14);--c:#3d4656;--cl:#c5cddb}
+:root,.hue{--ct:light-dark(color-mix(in oklab,var(--c) 80%,#000),var(--cl));--cd:color-mix(in oklab,var(--c) 70%,#000);--g:light-dark(#fff,color-mix(in oklab,var(--c) 12%,#0f1115));--s1:light-dark(#fff,color-mix(in oklab,var(--c) 17%,#171a20));--k:light-dark(color-mix(in oklab,var(--c) 7%,#fff),color-mix(in oklab,var(--c) 25%,#171a20));--k2:light-dark(color-mix(in oklab,var(--c) 16%,#fff),color-mix(in oklab,var(--c) 42%,#171a20));--e:light-dark(color-mix(in oklab,var(--c) 16%,#d6d9df),color-mix(in oklab,var(--c) 32%,#2f343d))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g0);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+a{color:var(--ct)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ct);outline-offset:2px}
+.ic{width:20px;height:20px;flex:none}
+.view{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--g)}
+.wrap{width:100%;max-width:700px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.disp{margin:0;font-family:Unbounded,Archivo,system-ui,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+.cz{font-weight:650;color:var(--ct)}
+.cz i{font-style:normal;border-radius:4px;background:var(--k2);box-shadow:0 0 0 1px var(--k2)}
+.au .cz:not(.ns){cursor:pointer;text-decoration:underline dotted color-mix(in srgb,currentColor 50%,transparent);text-underline-offset:4px}
+.lt{font-style:italic;font-weight:500;color:var(--mut);white-space:nowrap}
+.lt::before{content:"["}
+.lt::after{content:"]"}
+.note{margin:0;font-size:14px;color:var(--mut)}
+.au-y{display:none}
+.au .au-y{display:block}
+.au .au-n{display:none}
+/* home */
+.top{max-width:1040px;padding-top:22px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:14px}
+.badge{flex:none;width:60px;height:60px;border-radius:50%;padding:6px;background:conic-gradient(from 200deg,#e11d48,#c2410c,#a16207,#4d7c0f,#15803d,#0f766e,#0e7490,#0369a1,#1d4ed8,#4f46e5,#7c3aed,#a21caf,#e11d48)}
+.badge b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--g);font:700 23px/1 Unbounded,Archivo,sans-serif}
+.top h1{font-size:clamp(30px,8.4vw,44px)}
+.sub{margin:2px 0 0;color:var(--mut)}
+.wall{overflow:hidden;background:var(--alu);padding:6px 0 5px;min-height:150px}
+.wall[data-rows="1"]{min-height:62px}
+.wg{display:grid;grid-auto-flow:column;grid-auto-columns:var(--s);justify-content:start;margin-left:var(--o)}
+.wc{position:relative;display:grid;text-decoration:none}
+.wc i{height:calc(var(--s) - 4px);margin:2px;border-radius:50%;background:radial-gradient(circle at 36% 30%,var(--aluh),var(--alu) 52%,var(--alus))}
+.wc i.st{background:radial-gradient(circle at 36% 30%,color-mix(in oklab,var(--c) 9%,var(--aluh)),color-mix(in oklab,var(--c) 17%,var(--alu)) 52%,color-mix(in oklab,var(--c) 22%,var(--alus)))}
+.wc i.on{background:radial-gradient(circle at 36% 30%,color-mix(in oklab,var(--c) 50%,#fff),var(--c) 52%,var(--cd))}
+.wc b{justify-self:center;min-width:24px;height:20px;margin-top:2px;padding:0 4px;border-radius:10px;text-align:center;font-size:13px;font-weight:700;line-height:20px;font-variant-numeric:tabular-nums;color:light-dark(#3f4551,#c8cdd7)}
+.wc b.nx{background:var(--c);color:#fff}
+a.wc:hover i{filter:brightness(1.1)}
+.wc.cur::before{content:"";position:absolute;left:50%;top:-6px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--c)}
+.wc.cur i{box-shadow:0 0 0 2px var(--ink)}
+.hg{max-width:1040px;display:grid;grid-template-areas:"next" "route" "side";gap:22px 44px;padding-top:14px;padding-bottom:44px}
+.hn{grid-area:next}
+.rt{grid-area:route}
+.hside{grid-area:side;display:grid;gap:12px;align-content:start}
+.stats{display:flex;flex-wrap:wrap;gap:2px 18px;margin:0 0 12px;font-size:15px;color:var(--mut)}
+.stats b{color:var(--ink)}
+.nextc{display:grid;justify-items:start;padding:18px 18px 20px;border-radius:22px;background:var(--c);color:#fff;text-decoration:none;box-shadow:0 5px 0 var(--cd);transition:transform .07s,box-shadow .07s}
+.nextc.all{background:linear-gradient(100deg,#e11d48,#c2410c,#a16207,#4d7c0f,#15803d,#0f766e,#0e7490,#0369a1,#1d4ed8,#4f46e5,#7c3aed,#a21caf);box-shadow:0 5px 0 #15181d}
+.nextc:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cd)}
+.nk,.tk-k{font-size:14px;font-weight:700}
+.gl{font-weight:500;opacity:.92}
+.nextc b{margin-top:6px;font-size:clamp(21px,5.8vw,27px)}
+.nd{margin-top:2px}
+.nt{margin-top:8px;font-weight:650;line-height:1.3}
+.go{margin-top:14px;padding:9px 18px;border-radius:999px;background:#fff;color:var(--cd);font-weight:750}
+.route{list-style:none;margin:0;padding:0}
+.route>li{position:relative}
+.route>li::before{content:"";position:absolute;left:19px;top:32px;bottom:-32px;width:8px;background:var(--c)}
+.route>li:last-child::before{bottom:37px}
+.st summary{display:block;border-radius:18px;cursor:pointer;list-style:none}
+.st summary::-webkit-details-marker{display:none}
+.sr{display:grid;grid-template-columns:46px minmax(0,1fr) auto 14px;align-items:center;gap:0 12px;min-height:64px;padding:8px 14px 8px 0}
+.sr::after{content:"";width:9px;height:9px;border:solid var(--mut);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg)}
+.st details[open] .sr::after{transform:translateY(2px) rotate(-135deg)}
+.st summary:hover{background:var(--k)}
+.stps{list-style:none;margin:0;padding:0 0 10px}
+.stp{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:0 12px;min-height:54px;padding:6px 12px 6px 0;border-radius:16px;color:inherit;text-decoration:none}
+.stp:hover,.stp.cur{background:var(--k)}
+.dot{position:relative;z-index:1;justify-self:center;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--g0);border:3px solid var(--c);color:var(--ct)}
+.dot .ic{width:13px;height:13px}
+.stp.done .dot{background:var(--c);color:#fff}
+.stp.cur .dot{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 32%,transparent)}
+.stp.ref .dot{border-color:var(--e);color:var(--mut)}
+.sx b{display:block;font-size:15.5px;font-weight:650;line-height:1.3}
+.pt{font-weight:500;color:var(--mut);white-space:nowrap}
+.sm{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mut)}
+.pips{display:inline-flex;gap:3px}
+.pips i{width:8px;height:8px;border-radius:50%;background:var(--e)}
+.pips i.on{background:var(--c)}
+.gob{padding:6px 14px;border-radius:999px;background:var(--c);color:#fff;font-size:14px;font-weight:750}
+.node{position:relative;z-index:1;justify-self:center;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g0);border:4px solid var(--c);color:var(--ct);font:700 14px/1 Unbounded,Archivo,sans-serif}
+.node .ic{width:18px;height:18px}
+.st.done .node{background:var(--c);color:#fff}
+.st.cur .node{box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 32%,transparent)}
+.nm{display:block;font:600 15.5px/1.3 Unbounded,Archivo,sans-serif;letter-spacing:-.015em}
+.dn{display:block;font-size:14px;color:var(--mut)}
+.sc{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.st.done .sc{color:var(--ok);font-weight:700}
+.term{margin:8px 0 0 58px;font-size:14px;color:var(--mut)}
+.term .cz{display:block}
+.tool{width:100%;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 14px;border:2px solid var(--e);border-radius:18px;background:var(--s1);color:inherit;text-decoration:none;box-shadow:0 4px 0 var(--e);transition:transform .07s,box-shadow .07s}
+.tool:active{transform:translateY(3px);box-shadow:0 1px 0 var(--e)}
+.ti{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--k2);color:var(--ct)}
+.tool b{display:block;font-size:17px;line-height:1.25}
+.tool span span{display:block;font-size:14px;color:var(--mut)}
+.tool+.note{margin-top:10px}
+.reset{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--mut);font-size:14px;text-decoration:underline;cursor:pointer}
+@media(min-width:760px){.hg{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"route next" "route side";grid-template-rows:auto 1fr}}
+/* lesson */
+.sign,.tk-top{background:var(--c);color:#fff}
+.sign :focus-visible{outline-color:#fff}
+.sign .wrap{position:relative;padding-top:6px;padding-bottom:24px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-4px;color:#fff;font-weight:600;text-decoration:none}
+.sg{display:flex;align-items:center;gap:14px;margin-top:8px}
+.sn{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#fff;color:var(--cd);font:800 23px/1 Unbounded,Archivo,sans-serif}
+.sign h1{font-size:clamp(24px,6.8vw,42px)}
+.de{margin:4px 0 0;font-size:18px;line-height:1.3}
+.th{padding-top:20px;padding-bottom:30px}
+.intro{margin:0 0 6px;font-size:18px;line-height:1.5}
+.sec{margin-top:22px;padding-top:18px;border-top:2px solid var(--e)}
+.sec h2{margin:0 0 8px;font-size:21px;font-weight:750;font-stretch:108%;line-height:1.2}
+.sec p{margin:8px 0}
+.sec ul:not(.ex){margin:8px 0;padding-left:20px}
+.sec li{margin:5px 0}
+.sec li::marker{color:var(--ct)}
+details.sec summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;list-style:none}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary::after{content:"+";font-size:26px;font-weight:700;color:var(--ct)}
+details.sec[open] summary::after{content:"–"}
+details.sec summary h2{margin:0}
+.tw{overflow-x:auto;margin:12px 0;border:2px solid var(--e);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--e)}
+th{background:var(--k);font-size:13px;font-weight:700;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.tbs{display:grid;gap:12px;margin:12px 0}
+.tbs .tw{margin:0}
+@media(min-width:640px){.tbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ex{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.ex li{margin:0;padding:10px 12px;border-radius:14px;background:var(--k)}
+.ex .c{display:flex;align-items:flex-start;gap:10px}
+.ex .d{display:block;margin-top:2px;font-size:15px;color:var(--mut)}
+.spk{display:none;flex:none;width:40px;height:40px;margin:-8px -6px -8px auto;border-radius:50%;border:0;background:transparent;color:var(--ct);place-items:center;cursor:pointer}
+.au .spk{display:grid}
+.slots{display:grid;gap:8px;margin:12px 0}
+.slot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:14px;background:var(--k)}
+.slot .cz{color:var(--ink);text-decoration:none;display:flex;flex-wrap:wrap;gap:6px}
+.u{display:inline-block;padding:3px 10px;border-radius:8px;font-weight:650}
+.u1{background:var(--s1);box-shadow:inset 0 0 0 1px var(--e)}
+.u2{background:var(--c);color:#fff}
+.u3{padding-left:2px;padding-right:2px}
+.slot .d{flex-basis:100%;font-size:14px;color:var(--mut)}
+.slot .spk{margin:-6px -6px -6px auto}
+.slot-k{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tone{display:grid;gap:10px;margin:12px 0}
+.tr{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:14px;background:var(--k)}
+.tr svg{width:72px;height:36px;flex:none}
+.tr path{fill:none;stroke:var(--ct);stroke-width:4;stroke-linecap:round}
+.tr circle{fill:var(--ct)}
+.tr b:not(.cz){display:block}
+.tr .d{display:block;margin-top:2px;font-size:14px;color:var(--mut)}
+.src{margin-top:24px}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.pn a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:600;text-decoration:none}
+.dock{position:sticky;bottom:0;z-index:5;margin-top:auto;background:var(--g);border-top:2px solid var(--e);padding:12px 0 calc(14px + env(safe-area-inset-bottom,0px))}
+.cta{--sh:var(--cd);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 10px;width:100%;max-width:520px;min-height:54px;margin:0 auto;padding:10px 18px;border:0;border-radius:16px;background:var(--c);color:#fff;font-size:17px;font-weight:750;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--sh);transition:transform .07s,box-shadow .07s}
+.cta:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--sh)}
+.cta small{font-size:14px;font-weight:500}
+.cta:disabled{--sh:var(--alus);background:var(--alu);color:var(--mut);cursor:default}
+/* practice */
+.qtop{position:sticky;top:0;z-index:6;background:var(--g);padding:10px 0}
+.qtop .wrap{display:flex;align-items:center;gap:12px}
+.qx{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--e);background:var(--s1);color:var(--ink)}
+.trk{flex:1;position:relative;display:flex;justify-content:space-between;align-items:center;height:24px}
+.trk::before,.trk b{content:"";position:absolute;left:6px;top:50%;height:6px;margin-top:-3px;border-radius:3px}
+.trk::before{right:6px;background:var(--e)}
+.trk b{width:calc((100% - 12px)*var(--p,0));background:var(--c);transition:width .3s}
+.trk i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--s1);border:3px solid var(--e)}
+.trk i.r1{background:var(--ok);border-color:var(--ok)}
+.trk i.r0{background:var(--bad);border-color:var(--bad)}
+.trk i.tx{border-radius:4px}
+.trk i.rd{background:var(--c);border-color:var(--c)}
+.trk i.now{width:22px;height:22px;border:6px solid var(--c);background:#fff}
+.qn{flex:none;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.card{padding:14px 0 24px}
+.lc{padding-top:0;padding-bottom:0}
+.lc .sec{margin-top:0;padding-top:0;border-top:0}
+.lc .sec h2{margin-bottom:10px;font-size:24px}
+.lc .intro{margin-bottom:16px}
+.kr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.kind{margin:0;padding:5px 12px;border-radius:999px;background:var(--k2);font-size:14px;font-weight:650}
+.kind.src{background:var(--c);color:#fff}
+.hearb{display:none;align-items:center;gap:6px;min-height:34px;padding:3px 12px 3px 9px;border:2px solid var(--e);border-radius:999px;background:var(--s1);color:var(--ct);font-size:14px;font-weight:650;cursor:pointer}
+.au .hearb{display:inline-flex}
+.prompt{margin:0;font-size:clamp(22px,5.4vw,28px);font-weight:650;line-height:1.3;text-wrap:balance}
+.gap{display:inline-block;width:3.2em;height:.9em;margin:0 .12em;border-bottom:3px solid var(--ct);vertical-align:-.05em}
+.hint{margin:8px 0 0;color:var(--mut)}
+.opts{display:grid;gap:12px;margin-top:22px}
+.opts.row{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:12px 16px;border:2px solid var(--e);border-radius:16px;background:var(--s1);font-size:18px;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--e);transition:transform .07s,box-shadow .07s,border-color .15s}
+.opts.row .opt{justify-content:center;text-align:center}
+.opt:hover:not(:disabled){border-color:var(--ct)}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--e)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt .lt{font-style:normal;font-weight:650;color:inherit}
+.opt.ok{border-color:var(--ok);background:var(--okb);box-shadow:0 4px 0 var(--ok)}
+.opt.no{border-color:var(--bad);background:var(--badb);box-shadow:0 4px 0 var(--bad)}
+.opt.ok .cz,.opt.no .cz{color:inherit}
+.kb{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--k2);font-size:13px;font-weight:700;color:var(--mut)}
+@media(hover:none){.kb{display:none}}
+.opts.row .kb{display:none}
+.keys{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:20px}
+.keys button{min-height:44px;border:2px solid var(--e);border-radius:11px;background:var(--s1);font-size:19px;cursor:pointer;box-shadow:0 3px 0 var(--e);transition:transform .07s,box-shadow .07s}
+.keys button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--e)}
+.inp{display:block;width:100%;margin-top:14px;padding:13px 14px;border:2px solid var(--e);border-radius:16px;background:var(--s1);color:var(--ink);font:650 21px/1.3 Archivo,system-ui,sans-serif}
+.inp:focus{outline:none;border-color:var(--ct)}
+.inp.ok{border-color:var(--ok);background:var(--okb)}
+.inp.mid{border-color:var(--mid);background:var(--midb)}
+.inp.no{border-color:var(--bad);background:var(--badb)}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:72px;margin-top:22px;padding:10px 0 13px;border-bottom:3px dashed var(--e)}
+.line.ok{border-bottom:3px solid var(--ok)}
+.line.no{border-bottom:3px solid var(--bad)}
+.ph{color:var(--mut);font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{min-height:46px;padding:8px 14px;border:2px solid var(--e);border-radius:13px;background:var(--s1);font-size:18px;font-weight:600;cursor:pointer;box-shadow:0 3px 0 var(--e);transition:transform .07s,box-shadow .07s}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--e)}
+.line .chip{border-color:var(--ct);background:var(--k);box-shadow:0 3px 0 var(--ct)}
+.chip.gone{color:transparent;background:var(--k);border-style:dashed;box-shadow:none;cursor:default}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.pc{display:grid;gap:12px;align-content:start}
+.pb{min-height:56px;padding:10px 12px;font-weight:550;border:2px solid var(--e);border-radius:15px;background:var(--s1);font-size:17px;cursor:pointer;box-shadow:0 4px 0 var(--e);transition:transform .07s,box-shadow .07s}
+.pb:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--e)}
+.pb.sel{border-color:var(--ct);background:var(--k2);box-shadow:0 4px 0 var(--ct)}
+.pb.ok{border-color:var(--ok);background:var(--okb);color:var(--ok);box-shadow:0 4px 0 transparent;cursor:default}
+.pb.no{border-color:var(--bad);background:var(--badb);box-shadow:0 4px 0 var(--bad)}
+.dock.fb{border-top:0;border-radius:24px 24px 0 0;padding-top:16px}
+.dock.r1{background:var(--okb)}
+.dock.r0{background:var(--badb)}
+.dock.rh{background:var(--midb)}
+.fbt{display:flex;align-items:center;gap:10px;margin:0;font-size:19px;font-weight:750;line-height:1.3}
+.fbt small{font-size:14px;font-weight:600;color:var(--mut)}
+.fi{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--on)}
+.fi .ic{width:18px;height:18px}
+.r1 .fbt{color:var(--ok)}
+.r1 .fi{background:var(--ok)}
+.r0 .fbt{color:var(--bad)}
+.r0 .fi{background:var(--bad)}
+.rh .fbt{color:var(--mid)}
+.rh .fi{background:var(--mid)}
+.sol,.fbe{margin:6px 0 0}
+.fbs{margin:6px 0 0;font-size:14px}
+.fb .cz{color:inherit}
+.fb .cta{margin-top:14px;color:var(--on)}
+.r1 .cta{--sh:var(--okd);background:var(--ok)}
+.r0 .cta{--sh:var(--badd);background:var(--bad)}
+.rh .cta{--sh:var(--midd);background:var(--mid)}
+.endv .wrap{max-width:560px}
+.end{padding-top:6px;padding-bottom:44px}
+.ticket{position:relative;overflow:hidden;border-radius:22px;background:var(--k);box-shadow:inset 0 0 0 2px var(--e)}
+.tk-top{display:grid;gap:2px;padding:16px 18px 18px}
+.tk-top b{font-size:clamp(22px,6vw,30px)}
+.tk-s{font-weight:650}
+.tk-mid{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:18px 18px 8px}
+.big{margin:0;font:800 clamp(56px,17vw,84px)/1 Unbounded,Archivo,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.big span{font-size:.4em;letter-spacing:0;color:var(--mut)}
+.tk-w{margin:0;display:grid}
+.tk-w b{font:700 20px/1.25 Unbounded,Archivo,sans-serif;color:var(--ct)}
+.tk-w span{font-size:15px;color:var(--mut)}
+.punch{display:flex;flex-wrap:wrap;gap:6px;padding:8px 18px 18px}
+.punch i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 36% 30%,var(--aluh),var(--alu) 52%,var(--alus))}
+.punch .r1{background:radial-gradient(circle at 36% 30%,color-mix(in oklab,var(--ok) 50%,#fff),var(--ok) 52%,var(--okd))}
+.tk-cut{position:relative;margin:0 16px;border-top:2px dashed var(--e)}
+.tk-cut::before,.tk-cut::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--g);box-shadow:inset 0 0 0 2px var(--e)}
+.tk-cut::before{left:-27px}
+.tk-cut::after{right:-27px}
+.tk-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:12px 18px 14px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.btns{display:grid;gap:12px;margin-top:24px}
+.btns .cta{max-width:none}
+.btn2{display:flex;align-items:center;justify-content:center;min-height:52px;padding:10px 16px;border:2px solid var(--e);border-radius:16px;background:var(--s1);color:var(--ink);font-weight:650;text-decoration:none;box-shadow:0 4px 0 var(--e);transition:transform .07s,box-shadow .07s}
+.btn2:active{transform:translateY(3px);box-shadow:0 1px 0 var(--e)}
+.rv{margin:30px 0 10px;font-size:19px}
+.recap{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.recap li{padding:10px 12px;border-radius:14px;background:var(--k)}
+.recap li>span{display:block;margin-bottom:2px;font-size:15px;color:var(--mut)}
+.recap .rs{display:flex;align-items:center;min-height:36px;margin:2px 0 -6px;font-size:14px;font-weight:650;color:var(--ct)}
+.sec{scroll-margin-top:14px}
+.empty{padding-top:24px;padding-bottom:40px}
+.empty h2{font-size:24px}
+.empty p{max-width:32em}
+.empty .cta{max-width:320px;margin:20px 0 0}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 8px}.dense th,.dense td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding:8px 10px;border-bottom:1px solid var(--e)}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border:0;text-align:right;white-space:normal}.stack td::before{content:attr(data-l);flex:none;color:var(--mut);font-size:13px;font-weight:600;text-align:left}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.wall[data-rows="4"] i.on{animation:lit .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--j)*45ms)}.wc i.nxd{animation:blink 1.7s ease-in-out infinite}.opt.ok{animation:pop .3s}.opt.no,.inp.no,.line.no{animation:shake .3s}.dock.fb{animation:up .2s ease-out}.ticket{animation:print .45s cubic-bezier(.2,.9,.3,1)}}
+@keyframes lit{from{transform:scale(.4);opacity:.3}}
+@keyframes blink{50%{filter:brightness(1.35)}}
+@keyframes pop{50%{transform:scale(1.025)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes up{from{transform:translateY(60%);opacity:0}}
+@keyframes print{from{transform:translateY(-22px);opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="i-mid" viewBox="0 0 24 24"><path d="M4.5 13c2.6-4.2 5-4.2 7.5-1s4.9 3.2 7.5-1" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+<symbol id="i-spk" viewBox="0 0 24 24"><path d="M3.5 9.5h3.8L12 5.6v12.8l-4.7-3.9H3.5z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.5 4 4.5v13c3.5 0 6 .6 8 2.1 2-1.5 4.5-2.1 8-2.1v-13c-3.5 0-6 .6-8 2.1zm0 0v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11.5l-2.7 4 2.7 4H6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-mix" viewBox="0 0 24 24"><path d="M3.5 17h3.8l9-10h4.2M3.5 7h3.8l2.6 2.9M14 14.1l2.3 2.9h4.2M17.8 4l2.9 3-2.9 3M17.8 14l2.9 3-2.9 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<main id="app"></main>
+<script>
+{
+const G=['maskulin','feminin','neutrum'];
+const T4=['~-ám~','~-ím~','~-u~','~-uju~'];
+/* Markup in texts: *Czech* (tappable), ~Czech letters or endings~, {pronunciation in German letters}, [highlighted ending] inside *…*, ___ gap */
+const LES=[
+{id:'aussprache',cz:'Výslovnost',de:'Aussprache',pdf:'g-05',c:'#e11d48',l:'#fda4af',hear:1,
+intro:'Hier lernst du, wie die tschechischen Buchstaben klingen und was sich beim Sprechen verändert.',
+s:[
+{h:'So liest du die Lautschrift',p:'In eckigen Klammern steht, wie ein Wort klingt – geschrieben mit deutschen Buchstaben: *muž* {musch}, *co* {zo}, *voda* {woda}. Ein {s} ist dabei immer scharf.'},
+{h:'Zeichen über den Buchstaben',li:['Der Strich (*čárka*) macht einen Vokal lang: ~á, é, í, ó, ú, ý~. In der Lautschrift bedeutet er dasselbe.','Der Ring (*kroužek*) steht nur auf ~ů~. ~ů~ und ~ú~ klingen gleich, beide sind ein langes u: *dům* {dúm} (Haus).','Die Länge kann die Bedeutung ändern: *byt* {bit} (Wohnung) und *být* {bít} (sein), *vila* {wila} (Villa) und *víla* {wíla} (Fee).','Das Häkchen (*háček*) verändert den Laut, zum Beispiel bei ~č, š, ž, ř, ě~. Wie, steht in den nächsten Abschnitten.'],
+q:[
+['m','Was bedeutet der Strich über einem Vokal, zum Beispiel in ~á~?',['Der Vokal ist lang','Der Vokal ist kurz','Der Vokal klingt wie «ä»'],'Der Strich (*čárka*) macht einen Vokal lang.'],
+['m','Wie klingt ~ů~, zum Beispiel in *dům*?',['wie ein langes u','wie «ü» in «Tür»','wie «o» in «Ofen»'],'~ů~ und ~ú~ klingen gleich: {dúm}.'],
+['m','*byt* (Wohnung) und *být* (sein): Was ist beim Sprechen der Unterschied?',['nur die Länge des Vokals','der erste Konsonant','nichts, sie klingen gleich'],'~ý~ ist lang, ~y~ ist kurz: {bít} und {bit}.']
+]},
+{h:'Diese Buchstaben klingen anders als im Deutschen',cut:[{s:'tb:0-4',q:[2,1,0,3]},{s:'tb:4-8',q:[9,5,4,7]},{s:'tb:8-12 p2',q:[8,6,10,11]}],tb:{d:1,h:['','klingt wie','Beispiel'],r:[
+['~c~','«z» in «Zug»','*co* – was'],
+['~č~','«tsch» in «Tschüss»','*čelo* – Stirn'],
+['~š~','«sch» in «Schule»','*šaty* – Kleid'],
+['~ž~','summend wie «j» in «Journal»','*žena* – Frau'],
+['~s~','scharf wie «ss» in «Wasser», auch vor ~t~ und ~p~','*sobota* – Samstag, *student*'],
+['~z~','summend wie «z» in englisch «zoo»','*jazyk* – Sprache'],
+['~v~','«w» in «Wasser»','*voda* – Wasser'],
+['~ch~','ein einziger Laut: «ch» in «Bach»','*chata* – Hütte'],
+['~r~','gerollt, mit der Zungenspitze','*ruka* – Hand'],
+['~ř~','gerolltes r und ~ž~ gleichzeitig','*řeka* – Fluss'],
+['~y, ý~','genau wie ~i, í~','*byt* – Wohnung'],
+['~ou~','«o-u», beide Vokale in einer Silbe','*kroužek* – Ring']]},p2:'Genauso spricht man ~au~ und ~eu~: beide Vokale nacheinander in einer Silbe.',
+q:[
+['m','Wie klingt ~š~, zum Beispiel in *šaty*?',['wie «sch» in «Schule»','wie «s» in «Haus»','wie «tsch» in «Tschüss»'],'~š~ klingt wie «sch»: {schati}.'],
+['m','Wie klingt ~č~, zum Beispiel in *čelo*?',['wie «tsch» in «Tschüss»','wie «sch» in «Schule»','wie «k» in «Kino»'],'~č~ klingt wie «tsch»: {tschelo}.'],
+['m','Wie klingt ~c~, zum Beispiel in *co*?',['wie «z» in «Zug»','wie «k» in «Kino»','wie «tsch» in «Tschüss»'],'~c~ klingt wie das deutsche «z»: {zo}.'],
+['m','Wie klingt ~ž~, zum Beispiel in *žena*?',['summend wie «j» in «Journal»','wie «sch» in «Schule»','wie «z» in «Zug»'],'~ž~ summt wie «j» in «Journal».'],
+['m','Wie klingt ~v~, zum Beispiel in *voda*?',['wie «w» in «Wasser»','wie «f» in «Vater»','wie «u» in «Uhr»'],'~v~ klingt wie das deutsche «w»: {woda}.'],
+['m','Wie klingt ~z~, zum Beispiel in *jazyk*?',['summend wie «z» in englisch «zoo»','wie «z» in «Zug»','wie «sch» in «Schule»'],'~z~ summt. Den Laut von «Zug» schreibt man auf Tschechisch ~c~.'],
+['m','Wie klingt ~y~, zum Beispiel in *byt*?',['genau wie ~i~','wie «ü» in «Tür»','wie «j» in «ja»'],'~y~ und ~i~ klingen gleich, ebenso ~ý~ und ~í~.'],
+['m','Wie klingt ~ch~, zum Beispiel in *chata*?',['wie «ch» in «Bach»','wie «k» in «Chor»','wie «sch» in «Chef»'],'~ch~ ist ein einziger Laut wie in «Bach».'],
+['m','Wie klingt ~ř~, zum Beispiel in *řeka*?',['gerolltes r und ~ž~ gleichzeitig','wie ein deutsches «r»','wie «sch» in «Schule»'],'~ř~ ist ein gerolltes r, bei dem gleichzeitig ~ž~ mitklingt.'],
+['c','Wie spricht man ~s~ vor ~t~, zum Beispiel in *student*?',['scharf: «s-t»','wie «scht» in «Stadt»'],0,'~s~ ist immer scharf, auch vor ~t~ und ~p~.'],
+['m','Wie klingt ~ou~, zum Beispiel in *kroužek*?',['«o-u», beide Vokale hörbar','wie «u» in «du»','wie «au» in «Haus»'],'~ou~ spricht man als «o-u» in einer Silbe.'],
+['p','Ordne Buchstabe und Laut zu',[['~c~','«z» wie in Zug'],['~č~','«tsch»'],['~š~','«sch»'],['~v~','«w»'],['~ž~','«j» wie in Journal'],['~y~','«i»']],'']
+]},
+{h:'i vor einem Vokal',p:'In Fremdwörtern hört man zwischen ~i~ und einem folgenden Vokal ein j:',ex:[['rádio','{rádijo} – Radio'],['Itálie','{itálije} – Italien']],
+q:[
+['m','Was hört man in *rádio* zwischen ~i~ und ~o~?',['ein j: {rádijo}','eine kurze Pause','nichts Zusätzliches'],'In Fremdwörtern spricht man zwischen ~i~ und einem Vokal ein j.'],
+['m','Wie spricht man *Itálie* (Italien)?',['{itálije}','{itále}','{itálí}'],'Zwischen ~i~ und ~e~ hört man ein j.']
+]},
+{h:'Weiche Konsonanten ď, ť, ň',p:'Sie klingen ähnlich wie d, t, n, nur weicher – etwa {dj}, {tj}, {nj} als ein einziger Laut. Der vordere Teil der Zunge berührt dabei den Gaumen gleich hinter den oberen Zähnen, die Zungenspitze liegt unter den oberen Schneidezähnen. Man spricht sie:',li:['wenn sie so geschrieben sind: *ďábel* (Teufel), *ťukat* (klopfen), *Plzeň* (Pilsen)','bei ~d, t, n~ vor ~ě~: *děkuju* {djekuju} (danke), *tělo* {tjelo} (Körper)','bei ~d, t, n~ vor ~i~ oder ~í~: *divadlo* {djiwadlo} (Theater), *dítě* {djítje} (Kind), *tisk* {tjisk} (Druck), *nízký* {njískí} (niedrig)'],p2:'Ausnahme sind Fremdwörter. Dort bleiben ~d, t, n~ hart: *tenis*, *diktát*, *tip*.',
+q:[
+['m','Wie spricht man *dítě* (Kind)?',['{djítje}','{díte}','{dítje}'],'~d~ vor ~í~ wird weich, ~t~ vor ~ě~ ebenfalls.'],
+['m','Wie spricht man *děkuju* (danke)?',['{djekuju}','{dekuju}','{dejkuju}'],'~d~ vor ~ě~ wird weich: «dj».'],
+['m','Wie spricht man *divadlo* (Theater)?',['{djiwadlo}','{diwadlo}','{dijwadlo}'],'~d~ vor ~i~ wird weich: «dj».'],
+['c','*tenis* ist ein Fremdwort. Wie klingt das ~n~ vor ~i~?',['hart wie im Deutschen','weich wie «nj»'],0,'In Fremdwörtern bleiben ~d, t, n~ hart: *tenis, diktát, tip*.']
+]},
+{h:'bě, pě, vě, mě',p:'Nach ~b~, ~p~ und ~v~ klingt ~ě~ wie «je». Bei ~mě~ hört man «mnje».',tb:{h:['Schreibung','Aussprache','Beispiel'],r:[
+['~bě~','{bje}','*oběd* {objet} – Mittagessen'],
+['~pě~','{pje}','*pěšky* {pjeschki} – zu Fuss'],
+['~vě~','{wje}','*člověk* {tschlowjek} – Mensch'],
+['~mě~','{mnje}','*město* {mnjesto} – Stadt']]},
+q:[
+['m','Wie spricht man *město* (Stadt)?',['{mnjesto}','{mjesto}','{mesto}'],'~mě~ spricht man «mnje».'],
+['m','Wie spricht man *člověk* (Mensch)?',['{tschlowjek}','{tschlowek}','{klowjek}'],'~vě~ klingt wie «wje», ~č~ wie «tsch».'],
+['m','Wie spricht man *pěšky* (zu Fuss)?',['{pjeschki}','{peschki}','{pjeski}'],'~pě~ klingt wie «pje», ~š~ wie «sch».']
+]},
+{h:'Am Wortende stimmlos',p:'Ein stimmhafter Konsonant klingt am Wortende wie sein stimmloser Partner:',tb:{d:1,h:['stimmhaft','b','v','d','ď','z','ž','g','h'],r:[['stimmlos','p','f','t','ť','s','š','k','ch']]},ex:[['Jakub','{jakup}'],['oběd','{objet} – Mittagessen'],['teď','{tetj} – jetzt'],['muž','{musch} – Mann'],['Václav','{wázlaf}']],
+q:[
+['m','*muž* (Mann): Wie klingt das ~ž~ am Wortende?',['wie «sch»: {musch}','stimmhaft wie «j» in «Journal»','wie «s»: {mus}'],'Am Wortende wird ~ž~ stimmlos und klingt wie ~š~.'],
+['m','Wie spricht man *oběd* (Mittagessen)?',['{objet}','{objed}','{obet}'],'~d~ am Wortende wird zu «t»; ~bě~ klingt wie «bje».'],
+['m','Wie spricht man *teď* (jetzt)?',['{tetj}','{tedj}','{ted}'],'~ď~ am Wortende wird zu ~ť~.'],
+['m','Wie spricht man den Namen *Václav*?',['{wázlaf}','{wázlaw}','{wáklaf}'],'~v~ am Wortende wird zu «f»; ~c~ klingt wie «z».'],
+['p','Ordne stimmhaft und stimmlos zu',[['~b~','~p~'],['~v~','~f~'],['~d~','~t~'],['~z~','~s~'],['~ž~','~š~'],['~h~','~ch~']],'Am Wortende klingt der stimmhafte Laut wie sein stimmloser Partner.']
+]},
+{h:'Konsonanten gleichen sich an',cut:[{s:'p ex li:0-1',q:[0,1,2,3]},{s:'p li:1-3',q:[4,5]}],p:'Stehen zwei Konsonanten aus der Tabelle oben nebeneinander, richtet sich der erste nach dem zweiten: Beide klingen stimmhaft oder beide stimmlos.',ex:[['kdo','{gdo} – wer'],['vklad','{fklat} – Einlage'],['tužka','{tuschka} – Bleistift']],li:['In *sbírat* (sammeln) klingt das ~s~ vor dem stimmhaften ~b~ summend wie ~z~.','Das gilt auch für Präpositionen: In *v kanceláři* (im Büro) klingt ~v~ wie «f», in *z České republiky* (aus der Tschechischen Republik) klingt ~z~ wie «s».','Vor einem Vokal wird die Präposition ebenfalls stimmlos, und die Stimme setzt danach neu an: *z Anglie* {s anglije} (aus England), *z Itálie* {s itálije} (aus Italien).'],
+q:[
+['m','Wie spricht man *kdo* (wer)?',['{gdo}','{kdo}','{kto}'],'Das stimmhafte ~d~ macht auch das ~k~ davor stimmhaft.'],
+['m','Wie spricht man *vklad* (Einlage)?',['{fklat}','{wklat}','{fklad}'],'~v~ vor ~k~ wird zu «f», ~d~ am Wortende zu «t».'],
+['m','Wie spricht man *tužka* (Bleistift)?',['{tuschka}','{tuska}','{tuzka}'],'~ž~ vor dem stimmlosen ~k~ klingt wie ~š~.'],
+['m','Wie klingt das ~s~ in *sbírat* (sammeln)?',['summend wie ~z~','scharf wie «ss»','wie «sch»'],'Vor dem stimmhaften ~b~ wird ~s~ stimmhaft.'],
+['m','Wie klingt ~v~ in *v kanceláři* (im Büro)?',['wie «f»','wie «w»','es bleibt stumm'],'Vor dem stimmlosen ~k~ wird die Präposition ~v~ zu «f».'],
+['m','Was passiert mit ~z~ in *z Anglie* (aus England)?',['Es klingt wie «s», und vor dem A setzt die Stimme neu an','Es bleibt summend und wird mit dem A verbunden','Es wird nicht gesprochen'],'Vor einem Vokal wird die Präposition stimmlos gesprochen: {s anglije}.']
+]}
+]},
+{id:'byt',cz:'Sloveso být',de:'Das Verb «sein»',pdf:'g-02',c:'#c2410c',l:'#fdba74',
+intro:'*být* (sein) wird unregelmässig konjugiert.',
+s:[
+{h:'Konjugation',cut:[{s:'tb:0-3 li:1-2 ex:1-4',q:[1,2,5,8,10]},{s:'tb:3-6 li:0-1 ex:0-1',q:[3,4,6,7,9,11,0]}],tb:{d:1,h:['Person','positiv','Aussprache','verneint'],r:[['*já*','*jsem*','{sem}','*nejsem*'],['*ty*','*jsi*','{si}','*nejsi*'],['*on, ona, to*','*je*','{je}','*není*'],['*my*','*jsme*','{sme}','*nejsme*'],['*vy*','*jste*','{ste}','*nejste*'],['*oni*','*jsou*','{sou}','*nejsou*']]},li:['In *jsem, jsi, jsme, jste, jsou* bleibt das ~j~ stumm.','In der Umgangssprache sagt man statt *jsi* oft *jseš* {sesch} und statt *nejsi* *nejseš*.'],ex:[['Vy jste student?','Sind Sie Student?'],['Zítra jsem doma.','Morgen bin ich zu Hause.'],['Otec je manažer.','Der Vater ist Manager.'],['Otec není doma.','Der Vater ist nicht zu Hause.']],
+q:[
+['p','Ordne Pronomen und Form zu',[['*já*','*jsem*'],['*ty*','*jsi*'],['*on*','*je*'],['*my*','*jsme*'],['*vy*','*jste*'],['*oni*','*jsou*']],''],
+['i','*Já* ___ *student.*',['jsem'],'*já* → *jsem*.','Ich bin Student.'],
+['i','*Ty* ___ *doma?*',['jsi','jseš'],'*ty* → *jsi*, umgangssprachlich auch *jseš*.','Bist du zu Hause?'],
+['i','*My* ___ *doma.*',['jsme'],'*my* → *jsme*.','Wir sind zu Hause.'],
+['i','*Oni* ___ *doma.*',['jsou'],'*oni* → *jsou*.','Sie sind zu Hause.'],
+['i','*Otec* ___ *doma.*',['není'],'Verneint heisst die 3. Person *není*.','Der Vater ist nicht zu Hause.'],
+['i','*Vy* ___ *doma?*',['nejste'],'*vy* → *nejste*.','Seid ihr nicht zu Hause?'],
+['m','*Vy* ___ *student?*',['*jste*','*jsi*','*je*'],'*vy* → *jste*.','','Sind Sie Student?'],
+['m','«Ich bin nicht zu Hause.»',['*Nejsem doma.*','*Nejsi doma.*','*Není doma.*'],'*já* → *nejsem*.'],
+['m','Welcher Buchstabe bleibt in *jsem, jsi, jsme, jste, jsou* stumm?',['das ~j~','das ~s~','keiner'],'Man sagt {sem}, {si}, {sme}, {ste}, {sou}.'],
+['m','Was sagt man in der Umgangssprache oft statt *jsi*?',['*jseš*','*jsou*','*jsme*'],'*jseš* {sesch} ist die umgangssprachliche Form für *ty*.'],
+['o','Wir sind nicht zu Hause.','Nejsme|doma.','*my* → *nejsme*.',[],['není','nejsou']]
+]},
+{h:'Pronomen meist weglassen',p:'Die Verbform zeigt schon, wer gemeint ist. Deshalb lässt man das Pronomen meist weg: *Jsem student.* (Ich bin Student.) Mit Pronomen betont man die Person:',ex:[['Já jsem doktor, ale ty ne.','Ich bin Arzt, aber du nicht.']],
+q:[
+['m','Wozu sagt man *já* oder *ty* zusammen mit dem Verb?',['um die Person zu betonen','weil der Satz sonst falsch wäre','um höflich zu sein'],'Die Verbform zeigt die Person schon. Das Pronomen betont sie: *Já jsem doktor, ale ty ne.*'],
+['m','Welcher Satz ist richtig?',['*Já jsem doktor, ale ty ne.*','*Já jsi doktor, ale ty ne.*','*Já je doktor, ale ty ne.*'],'*já* → *jsem*.'],
+['c','«Ich bin Student.» – wie sagt man das, ohne etwas zu betonen?',['*Jsem student.*','*Já jsem student.*'],0,'*jsem* reicht. Das Pronomen *já* braucht es nur zur Betonung.']
+]},
+{h:'To je … und To není …',p:'Wenn man auf etwas oder jemanden zeigt, bleibt *to* immer stehen:',ex:[['To je učitel.','Das ist der Lehrer.'],['To je škola.','Das ist eine Schule.'],['To není škola.','Das ist keine Schule.']],
+q:[
+['m','Du zeigst auf eine Schule: «Das ist eine Schule.»',['*To je škola.*','*Je škola.*','*To jsem škola.*'],'Beim Zeigen steht immer *to*: *To je …*'],
+['m','Du zeigst auf jemanden: «Das ist nicht der Lehrer.»',['*To není učitel.*','*Není učitel.*','*To nejsem učitel.*'],'*To není …* – das *to* bleibt stehen.'],
+['o','Das ist keine Schule.','To není škola.','*to* bleibt stehen, verneint wird mit *není*.',['Není to škola.','Škola to není.'],['nejsem','je']]
+]}
+]},
+{id:'pronomen',cz:'Osobní zájmena',de:'Personalpronomen',pdf:'g-03',c:'#a16207',l:'#fcd34d',
+intro:'Personalpronomen stehen für Personen, Tiere und Dinge.',
+s:[
+{h:'Nominativ',tb:{h:['','Singular','Plural'],r:[['1. Person','*já* – ich','*my* – wir'],['2. Person','*ty* – du','*vy* – ihr, Sie'],['3. Person','*on* – er, *ona* – sie, *ono* – es','*oni* – sie']]},li:['Statt *ono* sagt man beim Sprechen meist *to*.','Für «sie» im Plural sagt man beim Sprechen meist *oni* – egal ob Männer, Frauen oder Dinge gemeint sind.'],
+q:[
+['p','Ordne zu',[['*já*','ich'],['*ty*','du'],['*on*','er'],['*ona*','sie (eine Frau)'],['*my*','wir'],['*oni*','sie (mehrere)']],''],
+['m','Was sagt man beim Sprechen meist statt *ono*?',['*to*','*on*','*ona*'],'*ono* benutzt man im Alltag kaum. Man sagt *to*.'],
+['m','Du sprichst über mehrere Frauen. Welches Pronomen benutzt man beim Sprechen meist?',['*oni*','*ona*','*vy*'],'Beim Sprechen sagt man im Plural meist *oni* für alle.']
+]},
+{h:'ty oder vy?',li:['*ty* sagst du zu einer Person, die du duzt: Freunde, Verwandte, Kinder.','*vy* sagst du zu mehreren Personen – und zu einer einzelnen Person, die du siezt, zum Beispiel weil sie älter ist.'],
+q:[
+['m','Du sprichst mit einer älteren Frau, die du siezt. Welches Pronomen?',['*vy*','*ty*','*oni*'],'Eine Person, die man siezt → *vy*.'],
+['m','Du sprichst mit deinem Bruder. Welches Pronomen?',['*ty*','*vy*','*on*'],'Verwandte duzt man → *ty*.'],
+['m','Du sprichst mit drei Freunden. Welches Pronomen?',['*vy*','*ty*','*oni*'],'Mehrere Personen → *vy*.']
+]},
+{h:'Kurze Formen: wen? und wem?',cut:[{s:'p tb|0,1 ex:0-4',q:[0,1,2,3]},{s:'p tb|0,2 ex:4-7',q:[4,5,6,7]}],p:'In den anderen Fällen haben die Pronomen kurze Formen. Sie stehen nie direkt nach einer Präposition.',tb:{h:['','wen? (Akkusativ)','wem? (Dativ)'],cz:'all',r:[['já','mě','mi'],['ty','tě','ti'],['on','ho','mu'],['ona','ji','jí'],['my','nás','nám'],['vy','vás','vám'],['oni','je','jim']]},ex:[['Znám Petra. Znám ho.','Ich kenne Petr. Ich kenne ihn.'],['Vidím Evu. Vidím ji.','Ich sehe Eva. Ich sehe sie.'],['Znám Petra i Pavla. Znám je.','Ich kenne Petr und Pavel. Ich kenne sie.'],['Vidíš mě? – Ano, vidím tě.','Siehst du mich? – Ja, ich sehe dich.'],['Koupím ti auto.','Ich kaufe dir ein Auto.'],['Děkuju mu za oběd.','Ich danke ihm für das Mittagessen.'],['Děkujeme vám za radu.','Wir danken Ihnen für den Rat.']],
+q:[
+['m','*Vidím Petra. Vidím* ___.',['*ho*','*ji*','*je*'],'wen? → *on* wird zu *ho*.','','Ich sehe Petr. Ich sehe ihn.'],
+['m','*Znám Evu. Znám* ___.',['*ji*','*jí*','*ho*'],'wen? → *ona* wird zu *ji*. Mit langem ~í~ heisst es «ihr» (wem?).','','Ich kenne Eva. Ich kenne sie.'],
+['m','*Vidím Petra i Pavla. Vidím* ___.',['*je*','*jim*','*ho*'],'wen? → *oni* wird zu *je*.','','Ich sehe Petr und Pavel. Ich sehe sie.'],
+['i','*Vidíš mě? – Ano, vidím* ___.',['tě'],'wen? → *ty* wird zu *tě*.','Siehst du mich? – Ja, ich sehe dich.'],
+['m','*Koupím* ___ *auto.*',['*ti*','*tě*','*ty*'],'wem? → *ty* wird zu *ti*.','','Ich kaufe dir ein Auto.'],
+['m','*Koupím* ___ *auto.*',['*jí*','*ji*','*ona*'],'wem? → *ona* wird zu *jí*, mit langem ~í~.','','Ich kaufe ihr ein Auto.'],
+['m','*Děkuju* ___ *za oběd.*',['*mu*','*ho*','*on*'],'wem? → *on* wird zu *mu*.','','Ich danke ihm für das Mittagessen.'],
+['m','*Děkujeme* ___ *za radu.*',['*vám*','*vás*','*vy*'],'wem? → *vy* wird zu *vám*.','','Wir danken Ihnen für den Rat.']
+]},
+{h:'Nach einer Präposition',p:'Direkt nach einer Präposition wie *na* (auf) oder *pro* (für) stehen eigene Formen. Bei *on*, *ona* und *oni* beginnen sie mit ~n-~.',tb:{h:['','nach Präposition (wen?)'],cz:'all',r:[['já','mě'],['ty','tebe'],['on','něho / něj'],['ona','ni'],['my','nás'],['vy','vás'],['oni','ně']]},ex:[['Čekám na Petra. Čekám na něj.','Ich warte auf Petr. Ich warte auf ihn.'],['Mám dárek pro Evu. Mám dárek pro ni.','Ich habe ein Geschenk für Eva. Ich habe ein Geschenk für sie.'],['Čekám na tebe.','Ich warte auf dich.']],
+q:[
+['m','*Mám dárek pro* ___.',['*ni*','*ji*','*ona*'],'Nach einer Präposition: *pro ni*.','','Ich habe ein Geschenk für sie (eine Frau).'],
+['m','*Čekám na* ___.',['*něj*','*ho*','*on*'],'Nach einer Präposition: *na něj* oder *na něho*.','','Ich warte auf ihn.'],
+['m','*Čekám na* ___.',['*tebe*','*tě*','*ty*'],'Nach einer Präposition steht *tebe*, nicht die kurze Form *tě*.','','Ich warte auf dich.'],
+['m','*Mám dárek pro* ___.',['*ně*','*je*','*oni*'],'Nach einer Präposition: *pro ně*.','','Ich habe ein Geschenk für sie (mehrere).'],
+['c','Welche Form steht direkt nach einer Präposition?',['*tě*','*tebe*'],1,'Kurze Formen wie *tě* stehen nie nach einer Präposition.']
+]}
+]},
+{id:'du-sie',cz:'Tykání a vykání',de:'Du und Sie',pdf:'g-01',c:'#4d7c0f',l:'#bef264',
+intro:'Auch im Tschechischen gibt es Du (*tykání*) und Sie (*vykání*).',
+s:[
+{h:'Wann du, wann Sie?',li:['Erwachsene, die sich nicht kennen, siezen sich.','Verwandte, Freunde und Kinder (bis etwa 15 Jahre) duzt man. Auch Gleichaltrige duzen sich.','Das Du bietet meist die Frau an – oder die ältere oder ranghöhere Person.'],p2:'Üblich ist, mit Ja und dem eigenen Vornamen zu antworten:',ex:[['Můžeme si tykat? – Ano, já jsem Marie.','Können wir uns duzen? – Ja, ich bin Marie.']],
+q:[
+['m','Wer bietet das Du normalerweise an?',['die Frau oder die ältere, ranghöhere Person','immer der Mann','die jüngere Person'],'Meist die Frau – oder wer älter oder ranghöher ist.'],
+['m','Wie bietest du jemandem das Du an?',['*Můžeme si tykat?*','*Jak se máte?*','*Odkud jste?*'],'*Můžeme si tykat?* – Können wir uns duzen?'],
+['m','Jemand fragt Marie: *Můžeme si tykat?* Was antwortet sie üblicherweise?',['*Ano, já jsem Marie.*','*Dobrý den!*','*Jak se máte?*'],'Man sagt Ja und nennt den eigenen Vornamen.'],
+['c','Ein zehnjähriges Kind: du oder Sie?',['du','Sie'],0,'Kinder bis etwa 15 Jahre duzt man.'],
+['c','Zwei Erwachsene, die sich nicht kennen: du oder Sie?',['du','Sie'],1,'Erwachsene, die sich nicht kennen, siezen sich.']
+]},
+{h:'Sie sagt man mit vy',p:'Für «Sie» benutzt man *vy* und die Verbform dazu – egal ob man mit einer oder mit mehreren Personen spricht.',tb:{h:['Sie (vy)','du (ty)','Bedeutung'],st:true,r:[['*Odkud jste?*','*Odkud jsi?*','Woher kommen Sie? / Woher kommst du?'],['*Co děláte?*','*Co děláš?*','Was machen Sie? / Was machst du?'],['*A vy?*','*A ty?*','Und Sie? / Und du?']]},
+q:[
+['m','Du fragst eine fremde Frau: «Woher kommen Sie?»',['*Odkud jste?*','*Odkud jsi?*','*Co děláte?*'],'Sie → *vy* → *jste*.'],
+['m','Du fragst einen Freund: «Was machst du?»',['*Co děláš?*','*Co děláte?*','*Odkud jsi?*'],'du → *ty* → *děláš*.'],
+['m','Du fragst deinen Chef zurück: «Und Sie?»',['*A vy?*','*A ty?*','*Co děláš?*'],'Sie → *vy*.'],
+['c','*Odkud jsi?* sagt man zu …',['jemandem, den man duzt','jemandem, den man siezt'],0,'*jsi* gehört zu *ty*.']
+]},
+{h:'Begrüssen und kennenlernen',cut:[{s:'tb:0-3',q:[0,4,5,6]},{s:'tb:3-5',q:[1,2,7,3]}],tb:{h:['formell','informell','Bedeutung'],st:true,r:[['*Dobrý den!*','*Ahoj! Čau! Nazdar!*','Guten Tag / Hallo'],['*Dobrý večer!*','*Ahoj!*','Guten Abend'],['*Děkuju!*','*Díky!*','Danke'],['*Jak se máte?*','*Jak se máš?*','Wie geht es Ihnen? / Wie geht es dir?'],['*Jak se jmenujete?*','*Jak se jmenuješ?*','Wie heissen Sie? / Wie heisst du?']]},
+q:[
+['m','Du triffst deinen neuen Chef. Wie grüsst du?',['*Dobrý den!*','*Ahoj!*','*Čau!*'],'Wenn man sich siezt: *Dobrý den!*'],
+['m','Du fragst einen Freund: «Wie heisst du?»',['*Jak se jmenuješ?*','*Jak se jmenujete?*','*Jak se máš?*'],'du → *jmenuješ*.'],
+['m','Du fragst eine fremde Person: «Wie geht es Ihnen?»',['*Jak se máte?*','*Jak se máš?*','*Jak se jmenujete?*'],'Sie → *máte*.'],
+['p','Ordne formell und informell zu',[['*Dobrý den!*','*Ahoj!*'],['*Děkuju!*','*Díky!*'],['*Jak se máte?*','*Jak se máš?*'],['*Odkud jste?*','*Odkud jsi?*'],['*A vy?*','*A ty?*']],''],
+['c','*Čau!* ist …',['formell','informell'],1,'*Čau* sagt man nur zu Leuten, die man duzt.'],
+['m','Was bedeutet *Dobrý večer!*?',['Guten Abend!','Gute Nacht!','Guten Morgen!'],'*Dobrý večer!* – Guten Abend!'],
+['m','Wie bedankst du dich bei einem Freund?',['*Díky!*','*Dobrý den!*','*Nazdar!*'],'*Díky!* ist informell, *Děkuju!* formell.'],
+['o','Wie geht es Ihnen?','Jak se máte?','Sie → *máte*.',[],['máš','jmenujete']]
+]}
+]},
+{id:'genus',cz:'Rod substantiv',de:'Genus der Nomen',pdf:'g-06',c:'#15803d',l:'#86efac',
+intro:'Jedes Nomen ist maskulin, feminin oder neutrum. Davon hängt ab, welche Form die Wörter davor bekommen.',
+s:[
+{h:'Drei Genera',li:['Maskulin belebt (Personen und Tiere): *student, muž* (Mann)','Maskulin unbelebt (Dinge): *byt* (Wohnung), *měsíc* (Monat)','Feminin: *škola* (Schule)','Neutrum: *město* (Stadt)'],p2:'Bei Personen passt das Genus zum Geschlecht: *student* und *studentka*, *doktor* und *doktorka*. Bei Dingen ist es rein grammatisch.',
+q:[
+['c','Ist *student* belebt oder unbelebt?',['belebt','unbelebt'],0,'Personen und Tiere sind belebt.'],
+['c','Ist *byt* (Wohnung) belebt oder unbelebt?',['belebt','unbelebt'],1,'Dinge sind unbelebt.'],
+['c','*studentka*',G,1,'Eine Studentin ist eine Frau. Das Genus passt zum Geschlecht.','Welches Genus?']
+]},
+{h:'Die Endung verrät es meistens',p:'Zwei von drei Nomen haben eine dieser Endungen:',tb:{h:['Endung','Genus','Beispiele'],r:[['Konsonant','maskulin','*student, muž, učitel* (Lehrer), *byt, supermarket, měsíc*'],['~-a~','feminin','*škola, káva* (Kaffee), *studentka, banka*'],['~-o~','neutrum','*kino, auto, město, pivo* (Bier), *metro*']]},
+q:[
+['c','*škola*',G,1,'Endung ~-a~ → feminin.','Welches Genus?'],
+['c','*město*',G,2,'Endung ~-o~ → neutrum.','Welches Genus?'],
+['c','*byt*',G,0,'Konsonant → maskulin.','Welches Genus?'],
+['c','*káva*',G,1,'Endung ~-a~ → feminin.','Welches Genus?'],
+['c','*kino*',G,2,'Endung ~-o~ → neutrum.','Welches Genus?'],
+['c','*učitel*',G,0,'Konsonant → maskulin.','Welches Genus?'],
+['c','*banka*',G,1,'Endung ~-a~ → feminin.','Welches Genus?'],
+['c','*metro*',G,2,'Endung ~-o~ → neutrum.','Welches Genus?']
+]},
+{h:'Andere Endungen muss man sich merken',cut:[{s:'li:0-2',q:[0,1,6,2,7]},{s:'li:2-4',q:[3,8,4,5]}],li:['~-e~ oder ~-ě~: oft feminin – *restaurace, židle* (Stuhl), *kolegyně* (Kollegin). Manchmal neutrum – *moře* (Meer), *parkoviště* (Parkplatz). Selten maskulin – *soudce* (Richter).','~-í~: typisch neutrum – *nádraží* (Bahnhof), *náměstí* (Platz).','~-a~ kann auch maskulin sein: *kolega* (Kollege), *chleba* (Brot).','Ein Konsonant kann auch feminin sein: *kancelář* (Büro), *místnost* (Raum).'],
+q:[
+['c','*restaurace*',G,1,'~-e~ ist oft feminin.','Welches Genus?'],
+['c','*moře*',G,2,'*moře* endet auf ~-e~, ist aber neutrum.','Welches Genus?'],
+['c','*nádraží*',G,2,'~-í~ ist typisch neutrum.','Welches Genus?'],
+['c','*kolega*',G,0,'Endet auf ~-a~, ist aber maskulin.','Welches Genus?'],
+['c','*kancelář*',G,1,'Konsonant, aber feminin.','Welches Genus?'],
+['c','*místnost*',G,1,'Konsonant, aber feminin.','Welches Genus?'],
+['c','*židle*',G,1,'~-e~ ist oft feminin.','Welches Genus?'],
+['c','*náměstí*',G,2,'~-í~ ist typisch neutrum.','Welches Genus?'],
+['c','*chleba*',G,0,'Endet auf ~-a~, ist aber maskulin.','Welches Genus?']
+]},
+{h:'Warum das Genus zählt',p:'Das Genus bestimmt die Form von *ten* (der, dieser), *jeden* (ein) und der Adjektive:',tb:{d:1,h:['Genus','ten','jeden','Adjektiv','Beispiel'],r:[['maskulin','*ten*','*jeden*','*nový*','*ten nový byt*'],['feminin','*ta*','*jedna*','*nová*','*ta nová škola*'],['neutrum','*to*','*jedno*','*nové*','*to nové město*']]},ex:[['Byl jeden dobrý král a ten se jmenoval Karel.','Es war einmal ein guter König, der hiess Karl.'],['Byla jedna dobrá královna a ta se jmenovala Anna.','Es war einmal eine gute Königin, die hiess Anna.'],['Bylo jedno velké město a to se jmenovalo Brno.','Es war einmal eine grosse Stadt, die hiess Brno.']],
+q:[
+['m','___ *auto*',['*to*','*ten*','*ta*'],'*auto* endet auf ~-o~ → neutrum → *to*.','ten, ta oder to?'],
+['m','___ *kancelář*',['*ta*','*ten*','*to*'],'*kancelář* ist feminin → *ta*.','ten, ta oder to?'],
+['m','___ *supermarket*',['*ten*','*ta*','*to*'],'Konsonant → maskulin → *ten*.','ten, ta oder to?'],
+['m','___ *kino*',['*jedno*','*jeden*','*jedna*'],'*kino* ist neutrum → *jedno*.','jeden, jedna oder jedno?'],
+['m','___ *banka*',['*jedna*','*jeden*','*jedno*'],'*banka* ist feminin → *jedna*.','jeden, jedna oder jedno?'],
+['m','*Bylo jedno velké město a* ___ *se jmenovalo Brno.*',['*to*','*ten*','*ta*'],'*město* ist neutrum → *to*.','','Es war einmal eine grosse Stadt, die hiess Brno.']
+]}
+]},
+{id:'praesens',cz:'Přítomný čas',de:'Präsens',pdf:'g-12',c:'#0f766e',l:'#5eead4',
+intro:'Im Tschechischen gibt es nur ein Präsens.',
+s:[
+{h:'Auch für Geplantes',p:'Beim Sprechen benutzt man das Präsens oft auch für etwas, das sicher oder geplant in der Zukunft liegt:',ex:[['Zítra jsem doma.','Morgen bin ich zu Hause.'],['Co zítra děláš?','Was machst du morgen?'],['V sobotu jedu na výlet.','Am Samstag fahre ich auf einen Ausflug.']],
+q:[
+['m','«Morgen bin ich zu Hause.»',['*Zítra jsem doma.*','*Zítra děláš doma.*','*V sobotu jsem doma.*'],'Geplantes sagt man im Präsens. *zítra* = morgen.'],
+['o','Was machst du morgen?','Co zítra děláš?','Das Präsens geht auch für Geplantes.',['Co děláš zítra?'],['jedu']],
+['m','Wofür benutzt man das Präsens beim Sprechen ausserdem?',['für sichere oder geplante Zukunft','für die Vergangenheit','nur für Fragen'],'*Zítra jsem doma.* – Morgen bin ich zu Hause.']
+]},
+{h:'Vier Konjugationstypen',cut:[{s:'p tb.0|0,1',q:[0,1]},{s:'tb.0|0,2',q:[2,3,9]},{s:'tb.1|0,1',q:[4,5,10,12]},{s:'tb.1|0,2',q:[6,7,8,11]}],p:'Das Verb ändert seine Endung je nach Person. Es gibt vier Typen. Man erkennt sie an der Form für *já*. Die Pronomen lässt man meist weg. Man benutzt sie zur Betonung – in der Alltagssprache auch sonst.',tb:[{h:['','~-ám~','~-ím~'],r:[['Infinitiv','*dělat*','*rozumět*'],['Deutsch','machen','verstehen'],['*já*','*děl[ám]*','*rozum[ím]*'],['*ty*','*děl[áš]*','*rozum[íš]*'],['*on, ona*','*děl[á]*','*rozum[í]*'],['*my*','*děl[áme]*','*rozum[íme]*'],['*vy*','*děl[áte]*','*rozum[íte]*'],['*oni*','*děl[ají]*','*rozum[í]*']]},{h:['','~-u~','~-uju~'],r:[['Infinitiv','*pít*','*pracovat*'],['Deutsch','trinken','arbeiten'],['*já*','*pij[u]*','*prac[uju]*'],['*ty*','*pij[eš]*','*prac[uješ]*'],['*on, ona*','*pij[e]*','*prac[uje]*'],['*my*','*pij[eme]*','*prac[ujeme]*'],['*vy*','*pij[ete]*','*prac[ujete]*'],['*oni*','*pij[ou]*','*prac[ujou]*']]}],
+q:[
+['i','*dělat* → *já* ___',['dělám'],'Typ ~-ám~.','ich mache'],
+['i','*dělat* → *oni* ___',['dělají'],'Typ ~-ám~: *oni dělají*.','sie machen'],
+['i','*rozumět* → *my* ___',['rozumíme'],'Typ ~-ím~.','wir verstehen'],
+['i','*rozumět* → *oni* ___',['rozumí','rozumějí'],'Beim Typ ~-ím~ sind die Formen für *on* und *oni* gleich: *rozumí*.','sie verstehen'],
+['i','*pít* → *já* ___',['piju','piji'],'Typ ~-u~: *piju*.','ich trinke'],
+['i','*pít* → *ty* ___',['piješ'],'Typ ~-u~: *piju, piješ, pije*.','du trinkst'],
+['i','*pracovat* → *vy* ___',['pracujete'],'Typ ~-uju~.','ihr arbeitet / Sie arbeiten'],
+['i','*pracovat* → *oni* ___',['pracujou','pracují'],'Typ ~-uju~: *oni pracujou*.','sie arbeiten'],
+['c','Die Form für *já* ist *pracuju*. Welcher Typ?',T4,3,'Den Typ erkennt man an der Endung für *já*.'],
+['c','Die Form für *já* ist *rozumím*. Welcher Typ?',T4,1,'Den Typ erkennt man an der Endung für *já*.'],
+['c','Die Form für *já* ist *piju*. Welcher Typ?',T4,2,'Den Typ erkennt man an der Endung für *já*.'],
+['m','«Wir arbeiten.»',['*Pracujeme.*','*Pracujete.*','*Pracujou.*'],'*my* → *pracujeme*. Das Pronomen lässt man weg.'],
+['m','«Du trinkst.»',['*Piješ.*','*Pije.*','*Pijete.*'],'*ty* → *piješ*.']
+]},
+{h:'Verneinung',p:'Für die Verneinung kommt ~ne-~ direkt vor das Verb, zusammengeschrieben: *nedělám, nerozumím, nepiju, nepracuju*. Auch mit einem Wort wie *nikdy* (nie) bleibt das Verb verneint:',ex:[['Neplavu ani neběhám.','Ich schwimme nicht und laufe auch nicht.'],['Co nikdy neděláš?','Was machst du nie?']],
+q:[
+['i','*pracovat* → *já* ___',['nepracuju','nepracuji'],'~ne-~ kommt direkt vor das Verb.','ich arbeite nicht'],
+['i','*rozumět* → *já* ___',['nerozumím'],'~ne-~ kommt direkt vor das Verb.','ich verstehe nicht'],
+['m','Wie verneint man ein Verb?',['mit ~ne-~ direkt vor dem Verb','mit *nikdy* nach dem Verb','mit ~ne-~ am Satzende'],'*dělám* → *nedělám*.'],
+['m','«Was machst du nie?»',['*Co nikdy neděláš?*','*Co nikdy děláš?*','*Co neděláš ani?*'],'Auch mit *nikdy* bleibt das Verb verneint.']
+]},
+{h:'Höflich etwas anbieten',p:'Eine verneinte Frage ist oft ein höfliches Angebot oder ein Vorschlag:',ex:[['Nechceš kávu?','Möchtest du einen Kaffee?'],['Nechceš jít na tenis?','Hast du Lust, Tennis spielen zu gehen?']],
+q:[
+['m','*Nechceš kávu?* ist …',['ein höfliches Angebot','eine Absage','ein Vorwurf'],'Eine verneinte Frage ist oft ein höflicher Vorschlag.'],
+['m','Du schlägst einem Freund vor, Tennis spielen zu gehen:',['*Nechceš jít na tenis?*','*Nechceš kávu?*','*Co nikdy neděláš?*'],'*Nechceš jít na tenis?* – Hast du Lust, Tennis spielen zu gehen?']
+]},
+{h:'Fragen nur mit der Stimme',p:'Für eine Frage ändert man nur die Satzmelodie. Die Wörter bleiben gleich.',tone:1,
+q:[
+['m','Wie macht man aus *Vy jste student.* eine Frage?',['nur mit der Satzmelodie','mit einem zusätzlichen Fragewort','indem das Verb ans Ende kommt'],'*Vy jste student?* – die Stimme steigt.'],
+['m','Wie verläuft die Stimme bei einer Ja/Nein-Frage wie *To je tvůj kamarád?*',['sie steigt','sie steigt und fällt dann','sie bleibt gleich'],'Bei Ja/Nein-Fragen steigt die Stimme.'],
+['m','Wie verläuft die Stimme bei *Odkud jsi?*',['sie steigt und fällt dann','sie steigt nur','sie bleibt gleich'],'Bei Fragen, auf die man nicht mit Ja oder Nein antwortet, steigt und fällt die Stimme.']
+]}
+]},
+{id:'adjektive',cz:'Adjektiva',de:'Adjektive',pdf:'g-07',c:'#0e7490',l:'#67e8f9',
+intro:'Es gibt zwei Arten von Adjektiven: Die einen enden auf ~-ý~, die anderen auf ~-í~.',
+s:[
+{h:'Adjektive auf -ý passen sich an',cut:[{s:'p tb ex:0-1,2-3',q:[0,1,2,9,10]},{s:'p tb li ex:1-2',q:[3,4,5,6,7,8]}],p:'Ihre Endung richtet sich nach dem Genus des Nomens:',tb:{d:1,h:['Genus','Endung','Beispiel'],r:[['maskulin','~-ý~','*nov[ý] student, nov[ý] byt*'],['feminin','~-á~','*nov[á] škola*'],['neutrum','~-é~','*nov[é] město*']]},li:['Maskulin sind zum Beispiel *student*, *muž* (Mann), *byt* (Wohnung) und *měsíc* (Monat).','Feminin: *škola* (Schule), *žena* (Frau), *židle* (Stuhl), *skříň* (Schrank).','Neutrum: *město* (Stadt), *moře* (Meer), *nádraží* (Bahnhof).'],ex:[['dobrý král, dobrá královna','ein guter König, eine gute Königin'],['velký hrad, velké město','eine grosse Burg, eine grosse Stadt'],['To je nová škola.','Das ist eine neue Schule.']],
+q:[
+['m','___ *škola*',['*nová*','*nový*','*nové*'],'*škola* ist feminin → ~-á~.','nový, nová oder nové?','eine neue Schule'],
+['m','___ *město*',['*nové*','*nový*','*nová*'],'*město* ist neutrum → ~-é~.','nový, nová oder nové?','eine neue Stadt'],
+['m','___ *byt*',['*nový*','*nová*','*nové*'],'*byt* ist maskulin → ~-ý~.','nový, nová oder nové?','eine neue Wohnung'],
+['i','___ *žena*',['dobrá'],'*žena* ist feminin → ~-á~.','eine gute Frau (*dobrý*)'],
+['i','___ *moře*',['velké'],'*moře* ist neutrum → ~-é~.','ein grosses Meer (*velký*)'],
+['i','___ *muž*',['dobrý'],'*muž* ist maskulin → ~-ý~.','ein guter Mann (*dobrý*)'],
+['i','___ *židle*',['nová'],'*židle* ist feminin → ~-á~.','ein neuer Stuhl (*nový*)'],
+['i','___ *nádraží*',['nové'],'*nádraží* ist neutrum → ~-é~.','ein neuer Bahnhof (*nový*)'],
+['i','___ *skříň*',['velká'],'*skříň* ist feminin → ~-á~: *velký* wird zu *velká*.','ein grosser Schrank (*velký*)'],
+['m','«eine gute Königin»',['*dobrá královna*','*dobrý královna*','*dobré královna*'],'*královna* ist feminin → *dobrá*.'],
+['o','Das ist eine neue Schule.','To je nová škola.','*škola* ist feminin → *nová*.',['Je to nová škola.'],['nový','nové']]
+]},
+{h:'Adjektive auf -í bleiben gleich',p:'Sie haben für alle drei Genera dieselbe Form:',ex:[['moderní student, moderní byt','ein moderner Student, eine moderne Wohnung'],['moderní škola','eine moderne Schule'],['moderní město','eine moderne Stadt']],p2:'Genauso bleibt *cizí* (fremd) gleich: *cizí student, cizí žena, cizí město*.',
+q:[
+['m','___ *škola*',['*moderní*','*moderná*','*moderné*'],'Adjektive auf ~-í~ ändern sich nicht.','','eine moderne Schule'],
+['m','___ *město*',['*cizí*','*cizé*','*cizá*'],'Adjektive auf ~-í~ ändern sich nicht.','','eine fremde Stadt'],
+['m','Welche Adjektive haben für alle drei Genera dieselbe Form?',['die auf ~-í~, zum Beispiel *moderní*','die auf ~-ý~, zum Beispiel *nový*','alle'],'*moderní student, moderní škola, moderní město*.'],
+['i','___ *žena*',['moderní'],'Adjektive auf ~-í~ ändern sich nicht.','eine moderne Frau (*moderní*)']
+]}
+]},
+{id:'nominativ',cz:'Nominativ',de:'Nominativ',pdf:'g-08',c:'#0369a1',l:'#7dd3fc',
+intro:'Der Nominativ ist die Grundform eines Nomens.',
+s:[
+{h:'Wann Nominativ?',p:'Im Nominativ steht das Subjekt – und das, was nach *být* über das Subjekt gesagt wird:',ex:[['Student je ve škole.','Der Student ist in der Schule.'],['Otec je manažer.','Der Vater ist Manager.'],['To je student.','Das ist ein Student.']],p2:'Nach einer Person fragt man mit *kdo?* (wer?), nach einer Sache mit *co?* (was?):',ex2:[['Kdo je to? – To je učitel.','Wer ist das? – Das ist der Lehrer.'],['Co je to? – To je škola.','Was ist das? – Das ist eine Schule.']],
+q:[
+['c','___ *je to? – To je škola.*',['*Kdo*','*Co*'],1,'Nach einer Sache fragt man mit *co?*','','… ist das? – Das ist eine Schule.'],
+['c','___ *je to? – To je učitel.*',['*Kdo*','*Co*'],0,'Nach einer Person fragt man mit *kdo?*','','… ist das? – Das ist der Lehrer.'],
+['c','___ *je to? – To je manažer.*',['*Kdo*','*Co*'],0,'Nach einer Person fragt man mit *kdo?*','','… ist das? – Das ist der Manager.'],
+['o','Wer ist das?','Kdo je to?','Nach einer Person fragt man mit *kdo?*',['Kdo to je?'],['co']]
+]},
+{h:'Die Wörter davor passen sich an',cut:[{s:'p tb|0,1,2,6',q:[6,5,4,7,8]},{s:'p tb|0,3,4,5,6 ex:0-1',q:[0,1,2,3,11]},{s:'p2 ex:1-2',q:[9,10]}],p:'Im Nominativ richten sich *ten* (der, dieser), *jeden* (ein), die Adjektive und die Wörter für «mein, dein, unser, euer» nach dem Genus des Nomens:',tb:{h:['Genus','ten','jeden','Adjektiv','mein, dein','unser, euer','Nomen'],st:true,r:[['M belebt','*ten*','*jeden*','*nový, cizí*','*můj, tvůj*','*náš, váš*','*student, muž*'],['M unbelebt','*ten*','*jeden*','*nový, cizí*','*můj, tvůj*','*náš, váš*','*byt, měsíc*'],['feminin','*ta*','*jedna*','*nová, cizí*','*moje, tvoje*','*naše, vaše*','*žena, židle, skříň, kost*'],['neutrum','*to*','*jedno*','*nové, cizí*','*moje, tvoje*','*naše, vaše*','*město, moře, nádraží*']]},p2:'*jeho* (sein), *její* (ihr) und *jejich* (ihr, von mehreren) haben für alle Genera dieselbe Form: *jeho byt, jeho žena, jeho město*.',ex:[['To je můj nový byt.','Das ist meine neue Wohnung.'],['To je její byt.','Das ist ihre Wohnung.']],
+q:[
+['m','___ *student*',['*můj*','*moje*','*tvůj*'],'*student* ist maskulin → *můj*.','','mein Student'],
+['m','___ *žena*',['*moje*','*můj*','*tvoje*'],'*žena* ist feminin → *moje*.','','meine Frau'],
+['m','___ *město*',['*naše*','*náš*','*vaše*'],'*město* ist neutrum → *naše*.','','unsere Stadt'],
+['m','___ *byt*',['*váš*','*vaše*','*náš*'],'*byt* ist maskulin → *váš*.','','eure Wohnung'],
+['c','___ *nádraží*',['*ten*','*ta*','*to*'],2,'*nádraží* ist neutrum.','ten, ta oder to?'],
+['c','___ *skříň*',['*ten*','*ta*','*to*'],1,'*skříň* ist feminin.','ten, ta oder to?'],
+['c','___ *muž*',['*ten*','*ta*','*to*'],0,'*muž* ist maskulin.','ten, ta oder to?'],
+['c','___ *židle*',['*jeden*','*jedna*','*jedno*'],1,'*židle* ist feminin.','jeden, jedna oder jedno?'],
+['c','___ *moře*',['*jeden*','*jedna*','*jedno*'],2,'*moře* ist neutrum.','jeden, jedna oder jedno?'],
+['m','«Das ist ihre Wohnung.» – die Wohnung einer Frau',['*To je její byt.*','*To je jeho byt.*','*To je jejich byt.*'],'*její* = ihr (von einer Frau), *jeho* = sein, *jejich* = ihr (von mehreren).'],
+['m','«Das ist seine Frau.»',['*To je jeho žena.*','*To je její žena.*','*To je jejich žena.*'],'*jeho* = sein. Die Form bleibt für alle Genera gleich.'],
+['o','Das ist meine neue Wohnung.','To je můj nový byt.','*byt* ist maskulin → *můj nový*.',['Je to můj nový byt.'],['moje','nová']]
+]}
+]},
+{id:'akkusativ',cz:'Akuzativ',de:'Akkusativ',pdf:'g-18',c:'#1d4ed8',l:'#93c5fd',
+intro:'Der Akkusativ ist der vierte Fall. Er antwortet auf *koho?* (wen?) und *co?* (was?).',
+s:[
+{h:'Was sich ändert',cut:[{s:'p tb li:0-2',q:[0,1,2,3,7]},{s:'li:2-6',q:[5,6,4,8]}],p:'Nur bei maskulin belebten und bei femininen Nomen ändern sich die Formen:',tb:{d:1,h:['Genus','Nominativ','Akkusativ'],r:[['M belebt','*ten nový student*','*t[oho] nov[ého] student[a]*'],['M unbelebt','*ten nový byt*','*ten nový byt*'],['feminin','*ta nová škola*','*t[u] nov[ou] škol[u]*'],['neutrum','*to nové město*','*to nové město*']]},li:['Feminin: *žena → ženu*, *židle → židli*. Feminine Nomen auf Konsonant bleiben gleich: *skříň, kost*.','Maskulin belebt: *student → studenta*, *muž → muže*, *učitel → učitele*.','Adjektive auf ~-í~: maskulin belebt *cizí → cizího*, sonst bleibt *cizí*.','«ein»: *jeden → jednoho*, *jedna → jednu*.','«mein, dein, unser, euer» vor maskulin belebten Nomen: *můj → mého*, *tvůj → tvého*, *náš → našeho*, *váš → vašeho*.','Vor femininen Nomen: *moje → moji*, *tvoje → tvoji*, *naše → naši*, *vaše → vaši*.'],
+q:[
+['m','*Vidím* ___.',['*nového studenta*','*nový student*','*novou studenta*'],'Maskulin belebt: *nový student → nového studenta*.','','Ich sehe den neuen Studenten.'],
+['m','*Mám* ___.',['*nový byt*','*nového byta*','*novou byt*'],'Maskulin unbelebt bleibt gleich.','','Ich habe eine neue Wohnung.'],
+['i','*Vidím* ___.',['tu novou školu'],'*ta → tu, nová → novou, škola → školu*.','Ich sehe die neue Schule. (*ta nová škola*)'],
+['i','*Vidím* ___.',['to nové město'],'Neutrum bleibt gleich.','Ich sehe die neue Stadt. (*to nové město*)'],
+['i','*Vidíš* ___?',['mého učitele'],'Maskulin belebt: *můj → mého*, *učitel → učitele*.','Siehst du meinen Lehrer? (*můj učitel*)'],
+['m','*Vidím* ___.',['*cizího studenta*','*cizí studenta*','*cizího student*'],'Maskulin belebt: *cizí → cizího*, *student → studenta*.','','Ich sehe einen fremden Studenten.'],
+['i','*Vidím* ___.',['jednu ženu'],'*jedna → jednu*, *žena → ženu*.','Ich sehe eine Frau. (*jedna žena*)'],
+['m','*Hledám* ___.',['*novou školu*','*nová škola*','*nového školu*'],'Feminin: *nová → novou*, *škola → školu*.','','Ich suche die neue Schule.'],
+['m','*Znám* ___.',['*tvoji ženu*','*tvoje žena*','*tvého ženu*'],'Feminin: *tvoje → tvoji*, *žena → ženu*.','','Ich kenne deine Frau.']
+]},
+{h:'Wann Akkusativ?',cut:[{s:'p ex',q:[0,1,2]},{s:'p2 ex2',q:[3,5]},{s:'p3 ex3',q:[4,6,9]},{s:'p4 ex4',q:[7,8]}],p:'Nach vielen Verben steht das Objekt im Akkusativ:',ex:[['Dám si kávu a vodu.','Ich nehme einen Kaffee und ein Wasser.'],['Chci rohlík a housku.','Ich möchte ein Hörnchen und ein Brötchen.'],['Hledám fakultní nemocnici.','Ich suche das Universitätsspital.'],['Znám Petra i Pavla.','Ich kenne Petr und Pavel.']],p2:'Auch nach manchen Verben mit *na*, *o* oder *za*:',ex2:[['Čekám na Petra.','Ich warte auf Petr.'],['Starají se o naši babičku.','Sie kümmern sich um unsere Grossmutter.'],['Děkujeme vám za radu.','Wir danken Ihnen für den Rat.']],p3:'Nach *na, nad, pod, pro, před, za* – meist, wenn es um eine Richtung geht (wohin?). Geht es um einen Ort (wo?), folgt ein anderer Fall.',ex3:[['Položím to na lavici.','Ich lege es auf die Bank.'],['Pověsím hodiny nad ledničku.','Ich hänge die Uhr über den Kühlschrank.'],['Dej to pod stůl.','Leg es unter den Tisch.'],['Mám dárek pro Evu.','Ich habe ein Geschenk für Eva.'],['Přijdu před školu.','Ich komme vor die Schule.'],['Přijedu za hodinu.','Ich komme in einer Stunde.']],p4:'Und bei Zeitangaben – nach *v* und *o* oder ganz ohne Präposition:',ex4:[['v jednu hodinu','um ein Uhr'],['o půl šesté','um halb sechs'],['každou středu','jeden Mittwoch'],['příští sobotu','nächsten Samstag'],['minulý týden','letzte Woche']],
+q:[
+['m','*Dám si* ___.',['*kávu*','*káva*','*kávy*'],'Das Objekt steht im Akkusativ: *kávu*.','','Ich nehme einen Kaffee.'],
+['m','*Chci* ___.',['*housku*','*houska*','*housky*'],'Das Objekt steht im Akkusativ: *housku*.','','Ich möchte ein Brötchen.'],
+['m','*Znám* ___.',['*Petra*','*Petr*','*Petru*'],'Maskulin belebt, darum mit ~-a~ – wie *studenta*: *Petra*.','','Ich kenne Petr.'],
+['m','*Čekám na* ___.',['*Evu*','*Eva*','*Evy*'],'Nach *čekám na* steht der Akkusativ: *Evu*.','','Ich warte auf Eva.'],
+['m','*Mám dárek pro* ___.',['*Petra*','*Petr*','*Petru*'],'Nach *pro* steht der Akkusativ: *Petra*.','','Ich habe ein Geschenk für Petr.'],
+['m','*Děkujeme vám za* ___.',['*kávu*','*káva*','*kávy*'],'Nach *děkujeme za* steht der Akkusativ: *kávu*.','','Wir danken Ihnen für den Kaffee.'],
+['m','*Přijdu před* ___.',['*školu*','*škola*','*školy*'],'Richtung (wohin?) → Akkusativ: *školu*.','','Ich komme vor die Schule.'],
+['m','«jeden Mittwoch»',['*každou středu*','*každá středa*','*každé středy*'],'Zeitangaben stehen im Akkusativ.'],
+['m','«nächsten Samstag»',['*příští sobotu*','*příští sobota*','*příští soboty*'],'Zeitangaben stehen im Akkusativ.'],
+['m','«in einer Stunde»',['*za hodinu*','*za hodina*','*pro hodinu*'],'*Přijedu za hodinu.* – Ich komme in einer Stunde.']
+]},
+{h:'Fragen: koho? co?',p:'Nach einer Person fragt man im Akkusativ mit *koho?* (wen?), nach einer Sache mit *co?* (was?):',ex:[['Koho vidíš? – Vidím učitele.','Wen siehst du? – Ich sehe den Lehrer.'],['Na koho čekáš? – Čekám na kamarádku.','Auf wen wartest du? – Ich warte auf eine Freundin.'],['Co vidíš? – Vidím školu.','Was siehst du? – Ich sehe die Schule.'],['Za co mu děkuješ? – Děkuju mu za oběd.','Wofür dankst du ihm? – Ich danke ihm für das Mittagessen.']],
+q:[
+['c','___ *vidíš? – Vidím učitele.*',['*Koho*','*Co*'],0,'Nach einer Person fragt man mit *koho?*','','… siehst du? – Ich sehe den Lehrer.'],
+['c','___ *vidíš? – Vidím školu.*',['*Koho*','*Co*'],1,'Nach einer Sache fragt man mit *co?*','','… siehst du? – Ich sehe die Schule.'],
+['m','«Auf wen wartest du?»',['*Na koho čekáš?*','*Na co čekáš?*','*Koho čekáš na?*'],'*koho?* = wen? Die Präposition steht davor: *na koho*.'],
+['o','Wen siehst du?','Koho vidíš?','Nach einer Person fragt man mit *koho?*',[],['co','vidím']]
+]}
+]},
+{id:'satzstellung',cz:'Slovosled',de:'Satzstellung',pdf:'g-13',c:'#4f46e5',l:'#a5b4fc',
+intro:'Die Wortstellung ist im Tschechischen flexibel.',
+s:[
+{h:'Bekanntes vorne, Neues hinten',p:'Was schon erwähnt wurde oder bekannt ist, steht meist am Satzanfang. Die neue Information kommt meist am Satzende.',
+q:[
+['m','Was steht meist am Satzende?',['die neue Information','das Verb','das, was schon bekannt ist'],'Bekanntes steht vorne, Neues am Ende.'],
+['m','Wo steht meist, was schon bekannt ist?',['am Satzanfang','am Satzende','direkt nach dem Verb'],'Bekanntes steht vorne, Neues am Ende.']
+]},
+{h:'Die 2. Position',cut:[{s:'p slots:0-3',q:[0,2,1,4]},{s:'p slots:3-5',q:[6,3,5]}],p:'Einige kurze, unbetonte Wörter dürfen nie am Satzanfang stehen. Dazu gehören *se* und *si*. Sie kommen an die 2. Position: direkt nach dem ersten Satzglied – das ist nicht immer das erste Wort.',slots:[['Dívá','se','na televizi.','Er schaut fern.'],['Hraješ','si','venku?','Spielst du draussen?'],['Dnes','se','učím.','Heute lerne ich.'],['Zítra ráno','si','půjčím tvoje auto.','Morgen früh leihe ich mir dein Auto.'],['Ve škole','se','neučíme anglicky.','In der Schule lernen wir kein Englisch.']],
+q:[
+['o','Er schaut fern.','Dívá|=se|na televizi.','*se* steht an der 2. Position, nie am Satzanfang.'],
+['o','Heute lerne ich.','Dnes|=se|učím.','*se* steht an der 2. Position, nie am Satzanfang.'],
+['o','Spielst du draussen?','Hraješ|=si|venku?','*si* steht an der 2. Position.'],
+['o','In der Schule lernen wir kein Englisch.','Ve škole|=se|neučíme|anglicky.','*Ve škole* ist ein Satzglied. Direkt danach folgt *se*.'],
+['m','Welcher Satz ist richtig?',['*Dnes se učím.*','*Se dnes učím.*','*Dnes učím se.*'],'*se* darf nie am Anfang stehen und gehört an die 2. Position.'],
+['m','Welcher Satz ist richtig?',['*Ve škole se neučíme anglicky.*','*Ve se škole neučíme anglicky.*','*Ve škole neučíme se anglicky.*'],'*Ve škole* ist ein Satzglied. *se* kommt direkt danach.'],
+['m','Welcher Satz ist richtig?',['*Zítra ráno si půjčím tvoje auto.*','*Si zítra ráno půjčím tvoje auto.*','*Zítra ráno půjčím si tvoje auto.*'],'*Zítra ráno* ist ein Satzglied. Direkt danach folgt *si*.']
+]},
+{h:'Mehrere kurze Wörter',p:'Treffen an der 2. Position mehrere kurze Wörter zusammen, gilt diese Reihenfolge: zuerst *se* oder *si*, dann ein kurzes Pronomen im Dativ (*mu, ti*), dann eines im Akkusativ (*ho, ji*) oder *to*.',slots:[['Učím','se ji','každý den.','Ich lerne sie jeden Tag.'],['Směje','se mu','pořád.','Er lacht ständig über ihn.'],['Koupím','ti','auto.','Ich kaufe dir ein Auto.'],['Koupím','ti ho','zítra.','Ich kaufe es dir morgen.'],['Zítra','ti ho','koupím.','Morgen kaufe ich es dir.']],
+q:[
+['o','Morgen kaufe ich es dir.','Zítra|=ti ho|koupím.','Dativ *ti* steht vor Akkusativ *ho*.'],
+['o','Ich lerne sie jeden Tag.','Učím|=se ji|každý den.','*se* steht vor dem Akkusativ *ji*.'],
+['o','Er lacht ständig über ihn.','Směje|=se mu|pořád.','*se* steht vor dem Dativ *mu*.'],
+['o','Ich kaufe dir ein Auto.','Koupím|=ti|auto.','*ti* steht an der 2. Position.'],
+['m','In welcher Reihenfolge stehen die kurzen Wörter an der 2. Position?',['*se* oder *si* → Dativ → Akkusativ','Akkusativ → Dativ → *se* oder *si*','Dativ → *se* oder *si* → Akkusativ'],'Zum Beispiel: *Koupím ti ho.* *Učím se ji.*'],
+['m','*Koupím* ___ *zítra.*',['*ti ho*','*ho ti*','*ho se*'],'Dativ *ti* steht vor Akkusativ *ho*.','','Ich kaufe es dir morgen.']
+]},
+{h:'a und ale zählen nicht',p:'Die Wörter *a* (und) und *ale* (aber) ändern die Wortstellung nicht. Das erste Satzglied ist das Wort danach:',ex:[['Zítra jedu do Prahy a koupím si boty.','Morgen fahre ich nach Prag und kaufe mir Schuhe.'],['Zítra jdu do školy, ale neučím se matematiku.','Morgen gehe ich zur Schule, aber ich lerne keine Mathe.']],
+q:[
+['m','*Zítra jdu do školy, ale* ___ *matematiku.*',['*neučím se*','*se neučím*','*neučím si*'],'*ale* zählt nicht mit: *neučím* ist das erste Satzglied, dann folgt *se*.','','Morgen gehe ich zur Schule, aber ich lerne keine Mathe.'],
+['m','*Zítra jedu do Prahy a* ___ *boty.*',['*koupím si*','*si koupím*','*koupím se*'],'*a* zählt nicht mit: *koupím* ist das erste Satzglied, dann folgt *si*.','','Morgen fahre ich nach Prag und kaufe mir Schuhe.']
+]}
+]},
+{id:'reflexiv',cz:'Zvratná slovesa',de:'Reflexive Verben',pdf:'g-14',c:'#7c3aed',l:'#c4b5fd',
+intro:'Manche Verben haben immer ein *se* oder ein *si* bei sich, zum Beispiel *jmenovat se* (heissen) und *dát si* (sich etwas nehmen).',
+s:[
+{h:'se und si bleiben gleich',p:'*se* und *si* ändern sich beim Konjugieren nicht – nur die Endung des Verbs: *jmenuju se, jmenuješ se, jmenuje se …*',ex:[['Jak se jmenuješ?','Wie heisst du?'],['Dívá se na televizi.','Er schaut fern.'],['Dám si kávu.','Ich nehme einen Kaffee.'],['Hraješ si venku?','Spielst du draussen?']],
+q:[
+['c','*Jak* ___ *jmenuješ?*',['*se*','*si*'],0,'*jmenovat se* – heissen.','','Wie heisst du?'],
+['c','*Dám* ___ *kávu.*',['*se*','*si*'],1,'*dát si* – sich etwas nehmen.','','Ich nehme einen Kaffee.'],
+['c','*Dívá* ___ *na televizi.*',['*se*','*si*'],0,'*dívat se* – schauen.','','Er schaut fern.'],
+['c','*Hraješ* ___ *venku?*',['*se*','*si*'],1,'*hrát si* – spielen.','','Spielst du draussen?'],
+['m','Was ändert sich, wenn man *jmenovat se* konjugiert?',['nur die Endung des Verbs – *se* bleibt','*se* wird zu *si*','*se* fällt weg'],'*jmenuju se, jmenuješ se, jmenuje se …*']
+]},
+{h:'Verben mit se',cut:[{s:'p tb.0',q:[3,0]},{s:'p tb.1',q:[2,1,4,5]}],p:'*dívat se* (schauen), *učit se* (lernen), *mýt se* (sich waschen), *jmenovat se* (heissen)',tb:[{h:['','~-ám~','~-ím~'],r:[['Infinitiv','*dívat se*','*učit se*'],['*já*','*dív[ám] se*','*uč[ím] se*'],['*ty*','*dív[áš] se*','*uč[íš] se*'],['*on, ona*','*dív[á] se*','*uč[í] se*'],['*my*','*dív[áme] se*','*uč[íme] se*'],['*vy*','*dív[áte] se*','*uč[íte] se*'],['*oni*','*dív[ají] se*','*uč[í] se*']]},{h:['','~-u~','~-uju~'],r:[['Infinitiv','*mýt se*','*jmenovat se*'],['*já*','*myj[u] se*','*jmen[uju] se*'],['*ty*','*myj[eš] se*','*jmen[uješ] se*'],['*on, ona*','*myj[e] se*','*jmen[uje] se*'],['*my*','*myj[eme] se*','*jmen[ujeme] se*'],['*vy*','*myj[ete] se*','*jmen[ujete] se*'],['*oni*','*myj[ou] se*','*jmen[ujou] se*']]}],
+q:[
+['i','*učit se* → *my* ___',['učíme se'],'*se* bleibt gleich.','wir lernen'],
+['i','*jmenovat se* → *oni* ___',['jmenujou se','jmenují se'],'Typ ~-uju~: *jmenujou se*.','sie heissen'],
+['i','*mýt se* → *já* ___',['myju se','myji se'],'Typ ~-u~: *myju se*.','ich wasche mich'],
+['i','*dívat se* → *vy* ___',['díváte se'],'Typ ~-ám~: *díváte se*.','ihr schaut / Sie schauen'],
+['m','«Wie heissen Sie?»',['*Jak se jmenujete?*','*Jak si jmenujete?*','*Jak se jmenuješ?*'],'*vy* → *jmenujete*. Das Verb hat *se*.'],
+['o','Wie heisst du?','Jak se jmenuješ?','*ty* → *jmenuješ se*.',[],['si','jmenujete']]
+]},
+{h:'Verben mit si',cut:[{s:'p tb.0',q:[2,1]},{s:'p tb.1',q:[0,3]}],p:'*zpívat si* (vor sich hin singen), *půjčit si* (sich etwas ausleihen), *hrát si* (spielen), *malovat si* (malen)',tb:[{h:['','~-ám~','~-ím~'],r:[['Infinitiv','*zpívat si*','*půjčit si*'],['*já*','*zpív[ám] si*','*půjč[ím] si*'],['*ty*','*zpív[áš] si*','*půjč[íš] si*'],['*on, ona*','*zpív[á] si*','*půjč[í] si*'],['*my*','*zpív[áme] si*','*půjč[íme] si*'],['*vy*','*zpív[áte] si*','*půjč[íte] si*'],['*oni*','*zpív[ají] si*','*půjč[í] si*']]},{h:['','~-u~','~-uju~'],r:[['Infinitiv','*hrát si*','*malovat si*'],['*já*','*hraj[u] si*','*mal[uju] si*'],['*ty*','*hraj[eš] si*','*mal[uješ] si*'],['*on, ona*','*hraj[e] si*','*mal[uje] si*'],['*my*','*hraj[eme] si*','*mal[ujeme] si*'],['*vy*','*hraj[ete] si*','*mal[ujete] si*'],['*oni*','*hraj[ou] si*','*mal[ujou] si*']]}],
+q:[
+['i','*hrát si* → *ty* ___',['hraješ si'],'Typ ~-u~: *hraješ si*.','du spielst'],
+['i','*půjčit si* → *já* ___',['půjčím si'],'Typ ~-ím~: *půjčím si*.','ich leihe mir aus'],
+['i','*zpívat si* → *oni* ___',['zpívají si'],'Typ ~-ám~: *zpívají si*.','sie singen'],
+['i','*malovat si* → *my* ___',['malujeme si'],'Typ ~-uju~: *malujeme si*.','wir malen']
+]},
+{h:'Verneinung und Position',li:['Verneint wird wie bei allen Verben mit ~ne-~: *neučíš se* (du lernst nicht), *nehrajou si* (sie spielen nicht).','*se* und *si* stehen nie am Satzanfang, sondern an der 2. Position.'],
+q:[
+['i','*učit se* → *ty* ___',['neučíš se'],'~ne-~ kommt vor das Verb, *se* bleibt.','du lernst nicht'],
+['i','*hrát si* → *oni* ___',['nehrajou si','nehrají si'],'~ne-~ kommt vor das Verb, *si* bleibt.','sie spielen nicht'],
+['m','Wo stehen *se* und *si* im Satz?',['an der 2. Position','immer am Satzanfang','immer am Satzende'],'*se* und *si* stehen nie am Satzanfang.'],
+['o','Spielst du draussen?','Hraješ|=si|venku?','*si* steht an der 2. Position.',[],['se']]
+]}
+]},
+{id:'vergangenheit',cz:'Minulý čas',de:'Vergangenheit',pdf:'g-28',c:'#a21caf',l:'#f0abfc',
+intro:'Die Vergangenheit bildet man in drei Schritten: Partizip bilden, Endung anpassen, Hilfsverb *být* dazusetzen.',
+s:[
+{h:'1. Partizip bilden',cut:[{s:'p tb:0-4',q:[0,1,2,3]},{s:'p tb:4-10',q:[4,5,7,6]}],p:'Vom Infinitiv nimmt man ~-t~ weg und hängt ~-l~ an: *dělat → dělal*, *pracovat → pracoval*, *rozumět → rozuměl*, *hledat → hledal*, *vidět → viděl*. Manche Verben sind unregelmässig:',tb:{h:['Infinitiv','Partizip','Bedeutung'],r:[['*být*','*byl*','sein'],['*pít*','*pil*','trinken'],['*spát*','*spal*','schlafen'],['*psát*','*psal*','schreiben'],['*číst*','*četl*','lesen'],['*chtít*','*chtěl*','wollen'],['*jíst*','*jedl*','essen'],['*jít*','*šel* (*šla, šli*)','gehen'],['*mít*','*měl*','haben'],['*moct*','*mohl*','können']]},
+q:[
+['i','*dělat* → ___',['dělal'],'~-t~ weg, ~-l~ dazu.','machen – Partizip, maskulin'],
+['i','*pracovat* → ___',['pracoval'],'~-t~ weg, ~-l~ dazu.','arbeiten – Partizip, maskulin'],
+['i','*být* → ___',['byl'],'Unregelmässig: *být → byl*.','sein – Partizip, maskulin'],
+['i','*pít* → ___',['pil'],'Unregelmässig: *pít → pil*.','trinken – Partizip, maskulin'],
+['i','*číst* → ___',['četl'],'Unregelmässig: *číst → četl*.','lesen – Partizip, maskulin'],
+['i','*jíst* → ___',['jedl'],'Unregelmässig: *jíst → jedl*.','essen – Partizip, maskulin'],
+['i','*mít* → ___',['měl'],'Unregelmässig: *mít → měl*.','haben – Partizip, maskulin'],
+['m','Wie heisst das Partizip von *jít* (gehen)?',['*šel*','*jil*','*jedl*'],'Unregelmässig: *jít → šel*.']
+]},
+{h:'2. Endung anpassen',p:'Das Partizip richtet sich nach Genus und Zahl:',tb:{h:['','Endung','Beispiel'],r:[['maskulin','~-l~','*dělal, pil, šel*'],['feminin','~-la~','*dělala, pila, šla*'],['neutrum','~-lo~','*dělalo*'],['Plural','~-li~','*dělali, měli, šli*']]},p2:'Geschrieben gibt es im Plural noch weitere Formen. Beim Sprechen benutzt man meist nur die Form auf ~-li~.',
+q:[
+['i','*pít* → ___',['pila'],'Feminin: *pil → pila*.','trinken – Partizip, feminin'],
+['i','*jít* → ___',['šla'],'*jít → šel*, feminin *šla*.','gehen – Partizip, feminin'],
+['i','*mít* → ___',['měli'],'Plural: *měl → měli*.','haben – Partizip, Plural'],
+['m','Eine Frau spricht über sich. Welches Partizip von *dělat* benutzt sie?',['*dělala*','*dělal*','*dělalo*'],'Feminin → ~-la~.'],
+['m','Welche Pluralform benutzt man beim Sprechen meist?',['*dělali*','*dělalo*','*dělal*'],'Beim Sprechen sagt man im Plural meist die Form auf ~-li~.']
+]},
+{h:'3. Hilfsverb dazu',p:'Zum Partizip kommt die passende Form von *být*. In der 3. Person steht kein Hilfsverb.',tb:{h:['','maskulin','feminin'],r:[['*já*','*dělal jsem*','*dělala jsem*'],['*ty*','*dělal jsi*','*dělala jsi*'],['*on, ona*','*dělal*','*dělala*'],['*my*',['*dělali jsme*',2]],['*vy*',['*dělali jste*',2]],['*oni*',['*dělali*',2]]]},ex:[['Co jsi dělal? – Pracoval jsem.','Was hast du gemacht? – Ich habe gearbeitet.'],['Byl jsi doma?','Warst du zu Hause?']],
+q:[
+['i','___ *doma.*',['byl jsem'],'*já* → Partizip + *jsem*.','Ich (ein Mann) war zu Hause. (*být*)'],
+['i','___ *doma.*',['byla jsem'],'Feminin *byla* + *jsem*.','Ich (eine Frau) war zu Hause. (*být*)'],
+['i','___ *doma.*',['byli jsme'],'Plural *byli* + *jsme*.','Wir waren zu Hause. (*být*)'],
+['m','«Er hat gearbeitet.»',['*Pracoval.*','*Pracoval je.*','*Pracoval jsem.*'],'In der 3. Person steht kein Hilfsverb.'],
+['m','«Ich habe gearbeitet.» – sagt ein Mann',['*Pracoval jsem.*','*Pracoval jsi.*','*Pracoval.*'],'*já* → *jsem*.'],
+['o','Was hast du gemacht?','Co jsi dělal?','*ty* → *jsi*: *Co jsi dělal?*',[],['jsem','jste']]
+]},
+{h:'Jemanden siezen',p:'Siezt man eine einzelne Person, steht das Partizip im Singular – passend zu Mann oder Frau. Das Hilfsverb ist trotzdem *jste*:',ex:[['Pane Nový, byl jste doma?','Herr Nový, waren Sie zu Hause?'],['Paní Nová, byla jste doma?','Frau Nová, waren Sie zu Hause?'],['Byli jste doma?','Wart ihr zu Hause? (zu mehreren Personen)']],
+q:[
+['m','*Paní Nová,* ___ *doma?*',['*byla jste*','*byli jste*','*byla jsi*'],'Eine Frau siezen: *byla* + *jste*.','','Frau Nová, waren Sie zu Hause?'],
+['m','*Pane Nový,* ___ *doma?*',['*byl jste*','*byli jste*','*byl jsi*'],'Einen Mann siezen: *byl* + *jste*.','','Herr Nový, waren Sie zu Hause?'],
+['m','Du fragst mehrere Personen: «Wart ihr zu Hause?»',['*Byli jste doma?*','*Byl jste doma?*','*Byl jsi doma?*'],'Mehrere Personen: Plural *byli* + *jste*.']
+]},
+{h:'Verneinung und Fragen',p:'Für die Verneinung kommt ~ne-~ vor das Partizip. Auch mit *nikdy* (nie) und *nic* (nichts) bleibt das Verb verneint:',ex:[['Nepracovala jsem.','Ich habe nicht gearbeitet.'],['Nebyl jsem tam.','Ich war nicht dort.'],['Nemluvil.','Er hat nicht gesprochen.'],['Nikdy jsem nic nedělal.','Ich habe nie etwas gemacht.']],p2:'Für eine Frage ändert man nur die Satzmelodie. Die kurze Antwort braucht kein Hilfsverb:',ex2:[['Koupil jsi chleba? – Ano, koupil.','Hast du Brot gekauft? – Ja, habe ich.']],
+q:[
+['m','«Ich habe nicht gearbeitet.» – sagt eine Frau',['*Nepracovala jsem.*','*Pracovala nejsem.*','*Nepracovala.*'],'~ne-~ kommt vor das Partizip, das Hilfsverb bleibt *jsem*.'],
+['m','*Nikdy jsem nic* ___.',['*nedělal*','*dělal*','*nedělat*'],'Auch mit *nikdy* und *nic* bleibt das Verb verneint.','','Ich habe nie etwas gemacht.'],
+['m','*Koupil jsi chleba? – Ano,* ___.',['*koupil*','*jsem*','*jsi koupil*'],'Die kurze Antwort ist nur das Partizip.','','Hast du Brot gekauft? – Ja, habe ich.'],
+['o','Ich war nicht dort.','Nebyl|=jsem|tam.','~ne-~ steht am Partizip: *nebyl*.',[],['nejsem','byl']],
+['o','Ich habe nie etwas gemacht.','Nikdy jsem nic nedělal.','Mit *nikdy* und *nic* bleibt das Verb verneint.',['Nikdy jsem nedělal nic.','Nic jsem nikdy nedělal.'],['dělal']]
+]},
+{h:'se und si in der du-Form',p:'In der du-Form verschmilzt *jsi* mit *se* zu *ses* und mit *si* zu *sis*:',ex:[['Díval ses na televizi?','Hast du ferngesehen?'],['Myla sis ruce?','Hast du dir die Hände gewaschen?']],
+q:[
+['m','*Díval* ___ *na televizi?*',['*ses*','*se*','*sis*'],'*jsi* + *se* → *ses*.','','Hast du ferngesehen?'],
+['m','*Myla* ___ *ruce?*',['*sis*','*ses*','*si*'],'*jsi* + *si* → *sis*.','','Hast du dir die Hände gewaschen?']
+]}
+]}
+];
+const KIND={i:'Schreibe die fehlende Form',o:'Bilde den Satz auf Tschechisch',p:'Finde die Paare'};
+const KEYS=['á','č','ď','é','ě','í','ň','ó','ř','š','ť','ú','ů','ý','ž'];
+const NAMES=/^(Petr|Petra|Eva|Evu|Praha|Prahy|Brno|Karel|Anna|Marie)$/;
+function mk(a){const t=a[0];
+ if(t==='m')return{t,q:a[1],o:a[2],a:a[2][0],e:a[3]||'',k:a[4]||'',h:a[5]||''};
+ if(t==='c')return{t,q:a[1],o:a[2],a:a[2][a[3]],e:a[4]||'',k:a[5]||'',h:a[6]||'',fix:1};
+ if(t==='i')return{t,q:a[1],a:a[2],e:a[3]||'',h:a[4]||''};
+ if(t==='o'){const raw=a[2],ch=raw.includes('|')?raw.split('|').map(x=>x[0]==='='?{k:1,t:x.slice(1)}:{k:0,t:x}):null;
+  return{t,q:a[1],w:ch?ch.map(x=>x.t).join(' '):raw,ch,e:a[3]||'',alt:a[4]||[],x:a[5]||[]}}
+ return{t,q:a[1],p:a[2],e:a[3]||''}}
+const byId={};
+/* every exercise sits in the section that explains it; q.s is that section, ids count through the station in text order */
+LES.forEach((l,n)=>{l.n=n;l.q=[];l.s.forEach((s,i)=>{(s.q||[]).forEach(a=>{const q=mk(a);q.s=i;l.q.push(q)});delete s.q});byId[l.id]=l});
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\{([^}]+)\}/g,'<span class="lt">$1</span>').replace(/~([^~]+)~/g,'<b class="cz ns" lang="cs">$1</b>').replace(/\*([^*]+)\*/g,(m,t)=>'<b class="cz" lang="cs">'+t.replace(/\[([^\]]+)\]/g,'<i>$1</i>')+'</b>').replace(/___/g,'<span class="gap" role="img" aria-label="Lücke"></span>');
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+const norm=s=>String(s).normalize('NFC').toLowerCase().replace(/[.,!?;:«»"„“()]/g,' ').replace(/\s+/g,' ').trim();
+const tok=s=>s.replace(/[.,!?]/g,'').split(/\s+/).filter(Boolean);
+const ic=n=>'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const spk=t=>'<button class="spk" type="button" data-say="'+esc(t)+'" aria-label="Anhören">'+ic('spk')+'</button>';
+const hue=l=>'--c:'+l.c+';--cl:'+l.l;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const day=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function getItem(id){if(typeof id!=='string')return null;const k=id.lastIndexOf(':');const l=byId[id.slice(0,k)];const q=l&&l.q[+id.slice(k+1)];return q?{l,q}:null}
+function perms(a){if(a.length<2)return[a];const r=[];a.forEach((x,i)=>perms(a.filter((_,j)=>j!==i)).forEach(p=>r.push([x].concat(p))));return r}
+/* a sentence is right if it matches the model, a listed variant, or – for sentences split into parts – any order that keeps the short words (=) directly after the first part */
+function okOrder(q,words){const b=norm(words.join(' '));if([q.w].concat(q.alt).some(x=>norm(x)===b))return true;if(!q.ch)return false;
+ const cl=q.ch.filter(x=>x.k).map(x=>norm(x.t)),rest=q.ch.filter(x=>!x.k).map(x=>norm(x.t));
+ return rest.some((f,i)=>perms(rest.filter((_,j)=>j!==i)).some(p=>[f].concat(cl,p).join(' ')===b))}
+
+/* small steps: a section is one step; a long section is dealt out over several by its cut (which pieces are shown, which exercises are asked). The wording is never changed, only portioned */
+function pick(s,spec){return spec.split(' ').map(t=>{const m=/^([a-z]+\d?)(?:\.(\d))?(?::([\d,-]+))?(?:\|([\d,]+))?$/.exec(t),k=m[1];let v=s[k];
+ const rg=m[3]?m[3].split(',').map(x=>x.split('-').map(Number)):null,sl=a=>rg?rg.flatMap(r=>a.slice(r[0],r[1])):a,cs=m[4]?m[4].split(',').map(Number):null;
+ if(k==='tb'){if(m[2]!==undefined)v=[].concat(v)[+m[2]];if(!Array.isArray(v))v=Object.assign({},v,{h:cs?cs.map(c=>v.h[c]):v.h,r:sl(v.r).map(r=>cs?cs.map(c=>r[c]):r)})}
+ else if(Array.isArray(v))v=sl(v);
+ return[k,v]})}
+const slug=s=>strip(s.toLowerCase()).replace(/[^a-z0-9]/g,'').slice(0,16);
+/* the line: per station its steps, a repeat after every third step, and the station test at the end */
+const PATH=[];
+LES.forEach(l=>{l.b=[];l.nodes=[];let lead=[],o=0;
+ l.s.forEach((s,si)=>{const n=l.q.filter(q=>q.s===si).length;if(!n){lead.push({s:si,e:''});return}
+  const cut=s.cut||[{s:'',q:Array.from({length:n},(_,i)=>i)}];
+  cut.forEach((c,k)=>{l.b.push({l,n:l.b.length,si,part:cut.length>1?k+1:0,of:cut.length,cards:lead.concat([{s:si,e:c.s}]),q:c.q.map(i=>o+i),key:l.id+'-'+slug(s.h)+'-'+k});lead=[]});o+=n});
+ const add=x=>{x.l=l;x.i=PATH.length;x.j=l.nodes.length;PATH.push(x);l.nodes.push(x)};
+ l.b.forEach((b,i)=>{add({t:'b',b,key:b.key,href:'#b-'+l.id+'-'+i});const k=(i+1)/3-1;if((i+1)%3===0&&i<l.b.length-1)add({t:'w',k,upto:i+1,key:l.id+'-w'+k,href:'#w-'+l.id+'-'+k})});
+ add({t:'t',key:'',href:'#ueben-'+l.id})});
+const NKEY=new Set(PATH.map(x=>x.key).filter(Boolean));
+const bids=b=>b.q.map(i=>b.l.id+':'+i);
+const ntitle=x=>x.t==='b'?x.l.s[x.b.si].h+(x.b.part?' ('+x.b.part+'/'+x.b.of+')':''):x.t==='w'?'Wiederholung':'Stations-Test';
+
+/* progress: this browser first, then the viewer's own private db document.
+   L station tests, N finished steps and repeats, K how secure each exercise is (0–3 per exercise), M missed exercises, D days practised */
+const KEY='cz-grammatik-v1';
+const SYNC0='Dein Fortschritt wird in diesem Browser gespeichert.';
+const SYNC1='Dein Fortschritt wird in deinem Konto gespeichert und ist auf allen Geräten gleich.';
+const blank=()=>({v:4,upd:0,rst:0,L:{},M:[],D:[],N:[],K:{}});
+function clean(o){const b=blank();if(!o||typeof o!=='object')return b;b.upd=+o.upd||0;b.rst=+o.rst||0;
+ if(o.L&&typeof o.L==='object')for(const k in o.L){if(!byId[k])continue;const x=o.L[k]||{};b.L[k]={best:Math.min(100,Math.max(0,Math.round(+x.best||0))),runs:Math.max(0,+x.runs||0),seen:x.seen?1:0}}
+ if(+o.v>=3&&Array.isArray(o.M))b.M=o.M.filter(getItem).slice(-200);
+ if(Array.isArray(o.N))b.N=[...new Set(o.N.filter(k=>NKEY.has(k)))];
+ if(+o.v>=4&&o.K&&typeof o.K==='object')for(const k in o.K){const x=o.K[k];if(byId[k]&&typeof x==='string'&&/^[0-3]*$/.test(x))b.K[k]=x.slice(0,byId[k].q.length)}
+ if(Array.isArray(o.D))b.D=o.D.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(-120);return b}
+function merge(a,b){const rst=Math.max(a.rst,b.rst);if(a.upd<rst)a=blank();if(b.upd<rst)b=blank();const r=blank();r.rst=rst;r.upd=Math.max(a.upd,b.upd);
+ for(const k of new Set([...Object.keys(a.L),...Object.keys(b.L)])){const x=a.L[k]||{best:0,runs:0,seen:0},y=b.L[k]||{best:0,runs:0,seen:0};r.L[k]={best:Math.max(x.best,y.best),runs:Math.max(x.runs,y.runs),seen:x.seen||y.seen?1:0}}
+ r.M=(a.upd>=b.upd?a.M:b.M).slice();r.N=[...new Set([...a.N,...b.N])];r.K=Object.assign({},a.upd>=b.upd?a.K:b.K);r.D=[...new Set([...a.D,...b.D])].sort().slice(-120);return r}
+const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+function loadLocal(){try{const s=localStorage.getItem(KEY);if(s)return clean(JSON.parse(s))}catch(e){}return blank()}
+let P=loadLocal();
+const C={ref:null,busy:false,again:false,t:0};
+function save(){P.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}if(C.ref){clearTimeout(C.t);C.t=setTimeout(cloudWrite,1500)}}
+async function cloudWrite(){if(!C.ref)return;if(C.busy){C.again=true;return}C.busy=true;
+ try{await C.ref.set(JSON.parse(JSON.stringify(P)))}catch(e){const c=e&&e.code;if(c==='invalid_argument'||c==='revoked'||c==='not_granted'||c==='capability_disabled'||c==='capability_removed'||c==='quota_exceeded')C.ref=null}
+ C.busy=false;if(C.again){C.again=false;cloudWrite()}}
+async function cloudInit(){try{const cl=window.claude;if(!cl||typeof cl.use!=='function')return;
+ const db=await cl.use('db');if(!db)return;const u=await cl.use('user');if(!u||typeof u.id!=='function')return;const id=await u.id();if(!id)return;
+ const ref=db.doc('data/users/'+id+'/progress');
+ const snap=await Promise.race([ref.get(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),10000))]);
+ C.ref=ref;let push=P.upd>0;
+ if(snap&&snap.exists){const raw=snap.data()||{},remote=clean(raw),m=merge(P,remote);push=+raw.v!==4||canon(m)!==canon(remote);P=m;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}refresh()}
+ const sn=$('#sync');if(sn)sn.textContent=SYNC1;if(push)cloudWrite()}catch(e){C.ref=null}}
+function stat(l){return P.L[l.id]||{best:0,runs:0,seen:0}}
+function streak(){const set=new Set(P.D);const d=new Date();if(!set.has(day(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
+function markSeen(l){const s=P.L[l.id];if(!s){P.L[l.id]={best:0,runs:0,seen:1};save()}else if(!s.seen){s.seen=1;save()}}
+function record(id,ok){const k=P.M.indexOf(id);if(ok){if(k>=0)P.M.splice(k,1)}else if(k<0){P.M.push(id);if(P.M.length>200)P.M.shift()}
+ const c=id.lastIndexOf(':'),lid=id.slice(0,c),i=+id.slice(c+1),l=byId[lid];if(l){const z=(P.K[lid]||'').padEnd(l.q.length,'0');P.K[lid]=z.slice(0,i)+(ok?Math.min(3,+z[i]+1):0)+z.slice(i+1)}
+ const d=day(new Date());if(!P.D.includes(d)){P.D.push(d);if(P.D.length>120)P.D.shift()}save()}
+/* how secure an exercise is: +1 for every first-try right answer (3 at most), back to 0 when missed. Repeats ask the least secure first */
+const kq=id=>{const c=id.lastIndexOf(':');return +(P.K[id.slice(0,c)]||'')[+id.slice(c+1)]||0};
+const weak=(ids,n)=>shuffle(ids).sort((a,b)=>kq(a)-kq(b)).slice(0,Math.max(0,n));
+const strength=b=>Math.round(b.q.reduce((a,i)=>a+kq(b.l.id+':'+i),0)/b.q.length);
+const isDone=x=>x.t==='t'?stat(x.l).best>=80:P.N.includes(x.key);
+function nextOpen(from){for(let i=from?from.i+1:0;i<PATH.length;i++)if(!isDone(PATH[i]))return PATH[i];if(from)for(const x of PATH)if(!isDone(x))return x;return null}
+
+/* audio: a Czech system voice if the browser has one, else the Claude voice where offered */
+/* pronunciation: recorded clips of a Czech voice (audio/ beside the page) first, then a Czech system voice, then the Claude voice told to speak Czech.
+   A voice of another language is never used. One AudioContext, opened on the first tap, plays clips and sound effects */
+const A={v:null,t:null};
+const skey=t=>String(t).normalize('NFC').replace(/_+/g,' ').replace(/\s*\/\s*/g,', ').replace(/\s+/g,' ').trim();
+const AU={idx:null,files:{},buf:{},ctx:null,src:null,n:0};
+function actx(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}if(!AU.ctx){try{const C=window.AudioContext||window.webkitAudioContext;if(C)AU.ctx=new C()}catch(e){}}
+ if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume().catch(()=>{});return AU.ctx}
+async function auIndex(){try{const em=document.getElementById('cz-audio');if(em){const d=JSON.parse(em.textContent);AU.idx=d.i;for(const f in d.f)AU.files[f]=Promise.resolve(d.f[f]);auFlag();return}
+ const r=await fetch('audio/index.json');if(r.ok){AU.idx=await r.json();auFlag()}}catch(e){}}
+function auFile(f){if(!AU.files[f])AU.files[f]=fetch('audio/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete AU.files[f];return {}});return AU.files[f]}
+async function clip(k){if(AU.buf[k])return AU.buf[k];const d=(await auFile(AU.idx[k]))[k];if(!d)throw 0;
+ const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ const b=await new Promise((ok,no)=>{const p=AU.ctx.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)});return AU.buf[k]=b}
+function preload(lid){if(AU.idx&&lid)auFile(lid)}
+function auFlag(){document.documentElement.classList.toggle('au',!!(A.v||A.t||AU.idx))}
+function pickVoice(){try{const vs=window.speechSynthesis.getVoices()||[];A.v=vs.find(v=>/^cs([-_]|$)/i.test(v.lang))||null}catch(e){A.v=null}auFlag()}
+if('speechSynthesis' in window){pickVoice();try{window.speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
+async function ttsInit(){try{const cl=window.claude;if(!cl||typeof cl.use!=='function')return;const t=await cl.use('tts');if(t&&typeof t.speak==='function'){A.t=t;auFlag()}}catch(e){}}
+function hush(){AU.n++;try{if(AU.src)AU.src.stop()}catch(e){}AU.src=null;try{if(A.v)window.speechSynthesis.cancel()}catch(e){}}
+async function say(text){const k=skey(text);if(!k)return;hush();const tok=AU.n;
+ if(AU.idx&&AU.idx[k]!==undefined){const c=actx();if(c){try{const b=await clip(k);if(tok!==AU.n)return;const src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start();AU.src=src;return}catch(e){}}}
+ if(tok!==AU.n)return;text=k;
+ if(A.v){try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=A.v;u.lang=A.v.lang;u.rate=.85;window.speechSynthesis.speak(u)}catch(e){}return}
+ if(A.t){try{A.t.speak(text,{language:'cs',rate:.85}).catch(()=>{})}catch(e){}}}
+
+/* sound effects, made on the spot: rising for right, falling for wrong, the station chime when a step is done */
+const SND={on:(()=>{try{return localStorage.getItem('cz-snd')!=='0'}catch(e){return true}})()};
+function note(c,f,t,d,v,type){const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+.03)}
+function sfx(k){if(!SND.on)return;const c=actx();if(!c)return;const t=c.currentTime+.02;
+ if(k==='ok'){note(c,783.99,t,.16,.16);note(c,1174.66,t+.09,.28,.16)}
+ else if(k==='mid'){note(c,659.25,t,.22,.13)}
+ else if(k==='no'){note(c,293.66,t,.18,.13,'triangle');note(c,220,t+.13,.3,.13,'triangle')}
+ else if(k==='pair'){note(c,1046.5,t,.12,.09)}
+ else if(k==='end'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>note(c,f,t+i*.12,i===3?.7:.3,.13))}
+ else if(k==='done'){note(c,659.25,t,.5,.13);note(c,523.25,t+.32,.8,.13)}}
+function sndBtn(){return '<button class="tool" id="snd" type="button" aria-pressed="'+SND.on+'"><span class="ti">'+ic(SND.on?'spk':'mute')+'</span><span><b>Töne '+(SND.on?'an':'aus')+'</b><span>Klänge für richtig, falsch und geschafft</span></span></button>'}
+
+/* views */
+const OPEN={};
+function stepRow(x,cur){const l=x.l,dn=isDone(x);let ti,me,ico='';
+ if(x.t==='b'){const b=x.b,st=strength(b),nq=b.q.length;ti=esc(l.s[b.si].h)+(b.part?' <span class="pt">'+b.part+'/'+b.of+'</span>':'');
+  me=dn?'<span class="pips" role="img" aria-label="Stärke '+st+' von 3">'+[1,2,3].map(i=>'<i'+(i<=st?' class="on"':'')+'></i>').join('')+'</span>'+(st>2?'sitzt':st>1?'gefestigt':'gelernt'):'Text und '+nq+' Aufgabe'+(nq===1?'':'n')}
+ else if(x.t==='w'){ti='Wiederholung';me='Aufgaben aus den Schritten davor';ico=ic('redo')}
+ else{const s=stat(l);ti='Stations-Test';me='10 Aufgaben'+(s.runs?', Bestwert '+s.best+' %':'');ico=ic('flag')}
+ return '<li><a class="stp'+(dn?' done':'')+(cur?' cur':'')+'" href="'+x.href+'"'+(cur?' aria-current="step"':'')+'><span class="dot">'+(dn?ic('check'):ico)+'</span><span class="sx"><b>'+ti+'</b><span class="sm">'+me+'</span></span>'+(cur?'<span class="gob">Start</span>':'')+'</a></li>'}
+function home(){const cur=nextOpen(null),done=LES.filter(l=>stat(l).best>=80).length,sk=streak(),nm=P.M.length,nd=PATH.filter(isDone).length;
+ const rows=LES.map(l=>{const dn=l.nodes.filter(isDone).length,ok=stat(l).best>=80,here=!!cur&&cur.l===l,open=l.id in OPEN?OPEN[l.id]:here;
+  return '<li class="st hue'+(ok?' done':here?' cur':'')+'" style="'+hue(l)+'"><details data-st="'+l.id+'"'+(open?' open':'')+'><summary><span class="sr"><span class="node">'+(ok?ic('check'):l.n+1)+'</span><span><span class="nm" lang="cs">'+esc(l.cz)+'</span><span class="dn">'+esc(l.de)+'</span></span><span class="sc" aria-label="'+dn+' von '+l.nodes.length+' Schritten">'+dn+'/'+l.nodes.length+'</span></span></summary>'
+  +'<ol class="stps">'+l.nodes.map(x=>stepRow(x,x===cur)).join('')+'<li><a class="stp ref" href="#'+l.id+'"><span class="dot">'+ic('book')+'</span><span class="sx"><b>Ganzer Text der Station</b><span class="sm">zum Nachlesen</span></span></a></li></ol></details></li>'}).join('');
+ const card=cur
+  ?'<a class="nextc hue" href="'+cur.href+'" style="'+hue(cur.l)+'"><span class="nk">'+(cur.j?'<span lang="cs">Jedeme dál</span> <span class="gl">weiter geht’s</span>':'<span lang="cs">Příští stanice</span> <span class="gl">nächste Station</span>')+'</span><b class="disp" lang="cs">'+esc(cur.l.cz)+'</b><span class="nd">'+esc(cur.l.de)+', Schritt '+(cur.j+1)+' von '+cur.l.nodes.length+'</span><span class="nt">'+esc(ntitle(cur))+'</span><span class="go">'+(nd?'Weiterlernen':'Losfahren')+'</span></a>'
+  :'<a class="nextc all" href="#mix"><span class="nk"><span lang="cs">Konečná stanice</span> <span class="gl">Endstation</span></span><b class="disp">Alle 12 geschafft</b><span class="nd">Halte dein Wissen mit gemischten Aufgaben frisch.</span><span class="go">Mix-Training starten</span></a>';
+ return '<div class="view"><header class="wrap top"><div class="brand"><span class="badge" aria-hidden="true"><b>Č</b></span><div><h1 class="disp" lang="cs">Linka Č</h1><p class="sub">Tschechisch-Grammatik in 12 Stationen</p></div></div></header>'
+ +'<div class="wall" id="wall" data-rows="4" data-max="1040" role="img" aria-label="Fortschrittswand: '+done+' von 12 Stationen geschafft"></div>'
+ +'<div class="wrap hg"><div class="hn"><p class="stats"><span><b>'+nd+'</b> von '+PATH.length+' Schritten</span><span><b>'+done+'</b> von 12 Stationen geschafft</span>'+(sk?'<span>Serie: <b>'+sk+'</b> '+(sk===1?'Tag':'Tage')+'</span>':'')+'</p>'+card+'</div>'
+ +'<div class="rt"><ol class="route">'+rows+'</ol><p class="term"><b class="cz" lang="cs">Konečná stanice, prosíme, vystupte.</b>Endstation, bitte aussteigen.</p></div>'
+ +'<aside class="hside"><a class="tool" href="#wiederholen"><span class="ti">'+ic('redo')+'</span><span><b>Fehler wiederholen</b><span>'+(nm?nm+' Aufgabe'+(nm===1?'':'n')+' gespeichert':'Noch keine Fehler gespeichert')+'</span></span></a>'
+ +sndBtn()+'<a class="tool" href="#mix"><span class="ti">'+ic('mix')+'</span><span><b>Mix-Training</b><span>12 Aufgaben aus dem Gelernten, die unsichersten zuerst</span></span></a>'
+ +'<p class="note">So lernst du: Jede Station besteht aus kurzen Schritten – wenig Text, dann gleich die Aufgaben dazu. Was du falsch beantwortest, kommt am Ende des Schritts nochmals. Dazwischen liegen Wiederholungen, am Schluss steht der Stations-Test. Die drei Punkte bei einem Schritt zeigen, wie sicher er sitzt.</p>'
+ +'<p class="note au-y">Tippe auf ein farbiges tschechisches Wort, um es zu hören.</p><p class="note">Grundlage sind die Grammatik-Unterlagen von <a href="https://www.czechonline.org" target="_blank" rel="noopener">czechonline.org</a>.</p><p class="note" id="sync">'+(C.ref?SYNC1:SYNC0)+'</p><button class="reset" id="reset" type="button">Fortschritt zurücksetzen</button></aside></div></div>'}
+/* the wall: one column of dimples per station, lit from the bottom by the share of its steps done (all four once its test is passed); spare columns fill the width. Lessons show a single row that doubles as navigation */
+function drawWall(force){const w=$('#wall');if(!w)return;const W=w.clientWidth;if(!W||(!force&&w.dataset.w===String(W)))return;w.dataset.w=String(W);
+ const rows=+w.dataset.rows,cur=w.dataset.cur||'',no=nextOpen(null),nx=no?no.l:null;let s=W/12,k0=0,o=0,n=12,h='';
+ if(W>520){s=34;const x0=(W-Math.min(W,+w.dataset.max))/2+14;k0=Math.ceil(x0/s);o=x0-k0*s;n=Math.ceil((W-o)/s)}
+ for(let j=0;j<n;j++){const l=LES[j-k0];if(!l){h+='<span class="wc">'+'<i></i>'.repeat(rows)+'</span>';continue}
+  const b=stat(l).best,f=b>=80?rows:Math.min(rows-1,Math.floor(l.nodes.filter(isDone).length/l.nodes.length*rows)),mark=rows>1?l===nx:l.id===cur;let d='';
+  for(let r=rows-1;r>=0;r--)d+='<i class="st'+(r<f?' on':'')+(rows>1&&mark&&r===f?' nxd':'')+'"></i>';
+  d+='<b'+(mark?' class="nx"':'')+'>'+(l.n+1)+'</b>';
+  h+=rows>1?'<span class="wc hue" style="'+hue(l)+';--j:'+l.n+'">'+d+'</span>':'<a class="wc hue'+(mark?' cur':'')+'" href="#'+l.id+'" style="'+hue(l)+'" aria-label="Station '+(l.n+1)+': '+esc(l.de)+(b>=80?', geschafft':'')+'"'+(mark?' aria-current="page"':'')+'>'+d+'</a>'}
+ w.style.setProperty('--s',s+'px');w.style.setProperty('--o',o+'px');w.innerHTML='<div class="wg">'+h+'</div>'}
+function cellHtml(t,c,j){let span=1;if(Array.isArray(c)){span=c[1];c=c[0]}const inner=t.cz==='all'&&!c.includes('*')?'<b class="cz" lang="cs">'+esc(c)+'</b>':md(c);return '<td'+(span>1?' colspan="'+span+'"':'')+' data-l="'+esc(t.h[j]||'')+'">'+inner+'</td>'}
+function tables(tb){const a=[].concat(tb);return a.length>1?'<div class="tbs">'+a.map(table).join('')+'</div>':table(a[0])}
+function table(t){return '<div class="tw"><table'+(t.st||t.d?' class="'+(t.st?'stack':'')+(t.d?' dense':'')+'"':'')+'><thead><tr>'+t.h.map(x=>'<th scope="col">'+md(x)+'</th>').join('')+'</tr></thead><tbody>'+t.r.map(r=>'<tr>'+r.map((c,j)=>cellHtml(t,c,j)).join('')+'</tr>').join('')+'</tbody></table></div>'}
+function exl(ex){return '<ul class="ex">'+ex.map(([c,d])=>'<li><span class="c"><b class="cz" lang="cs">'+esc(c)+'</b>'+spk(c)+'</span><span class="d">'+md(d)+'</span></li>').join('')+'</ul>'}
+function slots(rows){return '<div class="slots"><div class="slot-k"><span class="u u1">1. Satzglied</span><span class="u u2">2. Position</span><span class="u u3">Rest</span></div>'+rows.map(r=>'<div class="slot"><b class="cz" lang="cs"><span class="u u1">'+esc(r[0])+'</span> <span class="u u2">'+esc(r[1])+'</span> <span class="u u3">'+esc(r[2])+'</span></b>'+spk(r[0]+' '+r[1]+' '+r[2])+'<span class="d">'+esc(r[3])+'</span></div>').join('')+'</div>'}
+function tone(){return '<div class="tone"><div class="tr"><svg viewBox="0 0 72 36" aria-hidden="true"><path d="M5 28C30 28 46 24 64 9"/><circle cx="64" cy="9" r="4.5"/></svg><div><b>Ja/Nein-Frage: Die Stimme steigt</b><b class="cz" lang="cs">To je tvůj kamarád?</b> <b class="cz" lang="cs">Vy jste student?</b><span class="d">Ist das dein Freund? Sind Sie Student?</span></div></div><div class="tr"><svg viewBox="0 0 72 36" aria-hidden="true"><path d="M5 26C18 26 24 8 36 8S54 27 66 27"/><circle cx="66" cy="27" r="4.5"/></svg><div><b>Frage mit Fragewort: Sie steigt und fällt</b><b class="cz" lang="cs">Odkud jsi?</b> <b class="cz" lang="cs">Co děláš?</b><span class="d">Woher kommst du? Was machst du?</span></div></div></div>'}
+function body(es){let h='';for(const [k,v] of es){
+ if(k[0]==='p')h+='<p>'+md(v)+'</p>';else if(k==='tb')h+=tables(v);else if(k==='li')h+='<ul>'+v.map(x=>'<li>'+md(x)+'</li>').join('')+'</ul>';else if(k==='slots')h+=slots(v);else if(k==='tone')h+=tone();else if(k[0]==='e')h+=exl(v)}return h}
+function sec(s,i){const h=body(Object.entries(s));
+ return s.det?'<details class="sec" id="sec-'+i+'"><summary><h2>'+esc(s.h)+'</h2></summary>'+h+'</details>':'<section class="sec" id="sec-'+i+'"><h2>'+esc(s.h)+'</h2>'+h+'</section>'}
+function lesson(l){const s=stat(l),prev=LES[l.n-1],next=LES[l.n+1],nx=l.nodes.find(x=>!isDone(x)),tst=!nx||nx.t==='t';
+ return '<div class="view hue" style="'+hue(l)+'"><header class="sign"><div class="wrap"><a class="back" href="#">'+ic('back')+'Alle Stationen</a><div class="sg"><span class="sn" aria-hidden="true">'+(l.n+1)+'</span><div><h1 class="disp" lang="cs">'+esc(l.cz)+'</h1><p class="de">'+esc(l.de)+'</p></div></div></div></header><nav class="wall" id="wall" data-rows="1" data-max="700" data-cur="'+l.id+'" aria-label="Stationen"></nav>'
+ +'<article class="wrap th"><p class="intro">'+md(l.intro)+'</p><p class="note">Der ganze Text der Station zum Nachlesen. Gelernt wird er in kurzen Schritten.</p><p class="note au-y">Tippe auf ein farbiges Wort, um es zu hören.</p>'+(l.hear?'<p class="note au-n">Audio ist in dieser Ansicht nicht verfügbar. Im Browser (z. B. Chrome) geöffnet, liest die App tschechische Wörter vor.</p>':'')+l.s.map(sec).join('')
+ +'<p class="note src">Grundlage: Unterlage '+esc(l.pdf)+' von czechonline.org.</p><nav class="pn">'+(prev?'<a href="#'+prev.id+'">'+ic('back')+esc(prev.de)+'</a>':'<span></span>')+(next?'<a href="#'+next.id+'">'+esc(next.de)+ic('next')+'</a>':'')+'</nav></article>'
+ +'<div class="dock"><div class="wrap"><a class="cta" href="'+(tst?'#ueben-'+l.id:nx.href)+'">'+(tst?'Stations-Test: 10 Aufgaben'+(s.runs?'<small>Bestwert '+s.best+' %</small>':''):'In kurzen Schritten lernen<small>Schritt '+(nx.j+1)+' von '+l.nodes.length+'</small>')+'</a></div></div></div>'}
+
+/* practice */
+let Q=null,S=null;
+let HASH=location.hash==='#'?'':location.hash;
+function go(h,rep){h=h==='#'?'':h;HASH=h;try{if(rep)location.replace(h||'#');else if(location.hash!==h)location.hash=h}catch(e){}render()}
+function route(){const h=decodeURIComponent(HASH.slice(1));if(!h)return{v:'home'};if(byId[h])return{v:'les',l:byId[h]};
+ if(h.indexOf('ueben-')===0&&byId[h.slice(6)])return{v:'quiz',mode:'les',l:byId[h.slice(6)]};if(h==='mix')return{v:'quiz',mode:'mix'};if(h==='wiederholen')return{v:'quiz',mode:'rev'};
+ const m=/^([bw])-(.+)-(\d+)$/.exec(h),l=m&&byId[m[2]];
+ if(l&&m[1]==='b'&&l.b[+m[3]])return{v:'quiz',mode:'blk',l,b:l.b[+m[3]]};
+ if(l&&m[1]==='w'){const nd=l.nodes.find(x=>x.t==='w'&&x.k===+m[3]);if(nd)return{v:'quiz',mode:'wdh',l,nd}}
+ return{v:'home'}}
+/* a step asks its own exercises in the order of the text, then up to three of the least secure ones from steps done before */
+function warm(b,n){const pool=[];for(const x of PATH){if(x.t!=='b')continue;if(x.b===b)break;if(P.N.includes(x.key))pool.push(...bids(x.b))}return weak(pool,n)}
+/* a repeat: one exercise from each of the last three steps, the least secure of the station so far, and two from earlier stations */
+function repeat(nd){const bs=nd.l.b.slice(0,nd.upto),one=bs.slice(-3).map(b=>weak(bids(b),1)[0]),old=[];
+ for(const x of PATH){if(x.l===nd.l)break;if(x.t==='b'&&P.N.includes(x.key))old.push(...bids(x.b))}
+ const E=weak(old,2),rest=weak(bs.flatMap(bids).filter(x=>!one.includes(x)),8-one.length-E.length);
+ return shuffle(one.concat(rest,E))}
+function round(l){const by={};l.q.forEach((q,i)=>(by[q.s]=by[q.s]||[]).push(i));
+ const one=shuffle(Object.keys(by)).slice(0,10).map(k=>shuffle(by[k])[0]),rest=shuffle(l.q.map((_,i)=>i).filter(i=>!one.includes(i)));
+ return one.concat(rest).slice(0,10).sort((a,b)=>a-b).map(i=>l.id+':'+i)}
+function ensureQuiz(r,key){if(Q&&Q.key===key&&!Q.end)return;let ids,own=0;
+ if(r.mode==='blk'){ids=bids(r.b);own=ids.length;ids=ids.concat(warm(r.b,Math.min(3,7-own)))}
+ else if(r.mode==='wdh')ids=repeat(r.nd);
+ else if(r.mode==='les')ids=round(r.l);
+ else if(r.mode==='mix'){let pool=PATH.flatMap(x=>x.t==='b'&&(P.N.includes(x.key)||stat(x.l).runs)?bids(x.b):[]);if(!pool.length)pool=LES.flatMap(l=>l.q.map((_,i)=>l.id+':'+i));ids=shuffle(weak(pool,12))}
+ else ids=shuffle(P.M.filter(getItem)).slice(0,15);
+ Q={key,mode:r.mode,lid:r.l?r.l.id:null,ids,i:0,res:[],end:false,n0:ids.length,own,c:0,cards:r.b?r.b.cards.length:0,bn:r.b?r.b.n:-1,wk:r.nd?r.nd.k:-1};S=null}
+function qnode(){const l=Q&&byId[Q.lid];if(!l)return null;return l.nodes.find(x=>Q.mode==='blk'?x.t==='b'&&x.b.n===Q.bn:Q.mode==='wdh'?x.t==='w'&&x.k===Q.wk:Q.mode==='les'&&x.t==='t')||null}
+function backHref(){return '#'}
+function quizShell(){if(!Q.ids.length)return '<div class="view"><div class="qtop"><div class="wrap"><a class="qx" href="#" aria-label="Schliessen">'+ic('x')+'</a></div></div><div class="wrap empty"><h2 class="disp">Keine Fehler gespeichert</h2><p>Falsche Antworten landen automatisch hier. Übe eine Station – danach kannst du genau diese Aufgaben wiederholen.</p><a class="cta" href="#">Alle Stationen</a></div></div>';
+ return '<div class="view hue" id="qv"><div class="qtop"><div class="wrap"><a class="qx" href="'+backHref()+'" aria-label="Übung beenden">'+ic('x')+'</a><div class="trk" id="trk" aria-hidden="true"></div><span class="qn" id="qn"></span></div></div><div class="wrap"><div class="card" id="card"></div></div><div class="dock" id="dock" hidden><div class="wrap" id="dockin"></div></div></div>'}
+function trk(){const t=$('#trk'),n=Q.ids.length,c=Q.cards,rd=Q.c<c,tot=c+n;
+ if(t){t.style.setProperty('--p',tot>1?(rd?Q.c:c+Q.i)/(tot-1):0);t.innerHTML='<b></b>'+Array.from({length:c},(_,i)=>'<i class="tx'+(i<Q.c?' rd':'')+(i===Q.c?' now':'')+'"></i>').join('')+Q.ids.map((_,i)=>'<i class="'+(Q.res[i]===1?'r1':Q.res[i]===0?'r0':'')+(!rd&&i===Q.i?' now':'')+'"></i>').join('')}
+ const q=$('#qn');if(q)q.textContent=rd?'Text':(Q.i+1)+'/'+n}
+/* the reading card of a step: the section, or the part of it that this step covers */
+function drawCard(){const l=byId[Q.lid],b=l.b[Q.bn],c=b.cards[Q.c],s=l.s[c.s],v=$('#qv'),last=Q.c===Q.cards-1;if(v)v.style.cssText=hue(l);S=null;trk();
+ $('#card').innerHTML='<div class="kr"><p class="kind src">'+esc(l.de)+'</p><p class="kind">'+(P.N.includes(b.key)?'Nochmal lesen':'Neu')+(c.s===b.si&&b.part?', Teil '+b.part+' von '+b.of:'')+'</p></div>'
+  +'<article class="th lc">'+(b.n===0&&Q.c===0?'<p class="intro">'+md(l.intro)+'</p>':'')+'<section class="sec"><h2>'+esc(s.h)+'</h2>'+body(c.e?pick(s,c.e):Object.entries(s))+'</section></article>';
+ const d=$('#dock');d.hidden=false;d.className='dock';$('#dockin').innerHTML='<button class="cta" id="go" type="button">'+(last?'Zu den Aufgaben':'Weiter')+'</button>';
+ $('#go').addEventListener('click',()=>{Q.c++;drawItem();window.scrollTo(0,0)})}
+function drawItem(){if(Q.c<Q.cards){drawCard();return}
+ while(Q.i<Q.ids.length&&Q.res[Q.i]!==undefined)Q.i++;if(Q.i>=Q.ids.length){finish();return}
+ const it=getItem(Q.ids[Q.i]);if(!it){Q.res[Q.i]=1;drawItem();return}
+ const q=it.q,far=Q.mode==='mix'||Q.mode==='rev'||(!!Q.lid&&it.l.id!==Q.lid),tag=Q.i>=Q.n0?'Nochmals':Q.mode==='blk'&&Q.i>=Q.own?'Wiederholung':'';
+ S={t:q.t,q,done:false,far};const v=$('#qv');if(v)v.style.cssText=hue(it.l);trk();
+ const hear=it.l.hear&&!q.q.includes('___')?(q.q.match(/\*([^*]+)\*/)||[])[1]:'';
+ const lab=q.k||(q.t==='m'||q.t==='c'?(/^«[^»]*»$/.test(q.q)?'Wie sagt man das auf Tschechisch?':q.q.includes('___')?'Was passt in die Lücke?':''):KIND[q.t]),pills=(far?'<p class="kind src">'+esc(it.l.de)+'</p>':'')+(tag?'<p class="kind">'+tag+'</p>':'')+(lab?'<p class="kind">'+esc(lab)+'</p>':'')+(hear?'<button class="hearb" type="button" data-say="'+esc(hear)+'">'+ic('spk')+'Anhören</button>':'');
+ let h=(pills?'<div class="kr">'+pills+'</div>':'')+'<h2 class="prompt">'+md(q.q)+'</h2>'+(q.h?'<p class="hint">'+md(q.h)+'</p>':'');
+ if(q.t==='m'||q.t==='c'){S.o=q.fix?q.o.slice():shuffle(q.o);const row=q.fix&&S.o.every(o=>o.length<=12);h+='<div class="opts'+(row?' row':'')+'">'+S.o.map((o,j)=>'<button class="opt" type="button" data-o="'+j+'"><span class="kb">'+(j+1)+'</span><span>'+md(o)+'</span></button>').join('')+'</div>'}
+ else if(q.t==='i'){h+='<div class="keys" role="group" aria-label="Tschechische Buchstaben">'+KEYS.map(c=>'<button type="button" tabindex="-1" data-k="'+c+'">'+c+'</button>').join('')+'</div><input class="inp" id="inp" type="text" lang="cs" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort" placeholder="Antwort">'}
+ else if(q.t==='o'){const w=tok(q.w).map((x,i)=>i===0&&!NAMES.test(x)?x.toLowerCase():x);let b,n=0;do{b=shuffle(w.concat(q.x))}while(n++<20&&b.slice(0,w.length).join(' ')===w.join(' '));S.b=b;S.line=[];h+='<div class="line" id="line"></div><div class="bank" id="bank"></div>'}
+ else{const L=shuffle(q.p.map((p,j)=>[p[0],j])),R=shuffle(q.p.map((p,j)=>[p[1],j]));S.sel=null;S.err=0;S.ok=0;S.n=q.p.length;
+  h+='<div class="pairs"><div class="pc">'+L.map(([t,j])=>'<button class="pb" type="button" data-s="l" data-j="'+j+'">'+md(t)+'</button>').join('')+'</div><div class="pc">'+R.map(([t,j])=>'<button class="pb" type="button" data-s="r" data-j="'+j+'">'+md(t)+'</button>').join('')+'</div></div>'}
+ $('#card').innerHTML=h;const dock=$('#dock');dock.hidden=true;dock.className='dock';$('#dockin').innerHTML='';
+ if(q.t==='m'||q.t==='c')document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pickOpt(b)));
+ else if(q.t==='i'){showCheck();const inp=$('#inp');inp.addEventListener('input',()=>{const c=$('#chk');if(c)c.disabled=!norm(inp.value)});
+  document.querySelectorAll('.keys button').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>insKey(inp,b.dataset.k))});
+  if(window.matchMedia&&matchMedia('(hover:hover)').matches)inp.focus({preventScroll:true})}
+ else if(q.t==='o'){showCheck();drawOrd()}
+ else document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>pickPair(b)))}
+function showCheck(){const d=$('#dock');d.hidden=false;d.className='dock';$('#dockin').innerHTML='<button class="cta" id="chk" type="button" disabled>Prüfen</button>';$('#chk').addEventListener('click',check)}
+function insKey(inp,ch){if(S.done||inp.readOnly)return;const s=inp.selectionStart==null?inp.value.length:inp.selectionStart,e=inp.selectionEnd==null?s:inp.selectionEnd;inp.value=inp.value.slice(0,s)+ch+inp.value.slice(e);const p=s+ch.length;try{inp.setSelectionRange(p,p)}catch(_){}inp.focus();inp.dispatchEvent(new Event('input'))}
+function drawOrd(){const used=new Set(S.line);
+ $('#line').innerHTML=S.line.length?S.line.map((j,k)=>'<button class="chip" type="button" lang="cs" data-k="'+k+'">'+esc(S.b[j])+'</button>').join(''):'<span class="ph">Tippe die Wörter in der richtigen Reihenfolge an.</span>';
+ $('#bank').innerHTML=S.b.map((w,j)=>'<button class="chip'+(used.has(j)?' gone':'')+'" type="button" lang="cs" data-j="'+j+'"'+(used.has(j)?' disabled aria-hidden="true"':'')+'>'+esc(w)+'</button>').join('');
+ document.querySelectorAll('#line .chip').forEach(c=>c.addEventListener('click',()=>{if(S.done)return;S.line.splice(+c.dataset.k,1);drawOrd()}));
+ document.querySelectorAll('#bank .chip:not(.gone)').forEach(c=>c.addEventListener('click',()=>{if(S.done)return;S.line.push(+c.dataset.j);drawOrd()}));
+ const ck=$('#chk');if(ck)ck.disabled=!S.line.length}
+function pickOpt(b){if(S.done)return;const ok=S.o[+b.dataset.o]===S.q.a;document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(S.o[+x.dataset.o]===S.q.a)x.classList.add('ok')});if(!ok)b.classList.add('no');answer(ok?1:0)}
+function pickPair(b){if(S.done||b.classList.contains('ok'))return;
+ if(!S.sel){S.sel=b;b.classList.add('sel');return}
+ if(S.sel===b){b.classList.remove('sel');S.sel=null;return}
+ if(S.sel.dataset.s===b.dataset.s){S.sel.classList.remove('sel');S.sel=b;b.classList.add('sel');return}
+ const a=S.sel;S.sel=null;a.classList.remove('sel');
+ if(a.dataset.j===b.dataset.j){a.classList.add('ok');b.classList.add('ok');a.disabled=b.disabled=true;if(++S.ok===S.n)answer(S.err===0?1:0);else sfx('pair')}
+ else{S.err++;sfx('no');a.classList.add('no');b.classList.add('no');setTimeout(()=>{a.classList.remove('no');b.classList.remove('no')},450)}}
+function check(){if(!S||S.done)return;
+ if(S.t==='i'){const inp=$('#inp');const v=norm(inp.value);if(!v)return;const acc=S.q.a.map(norm);const r=acc.includes(v)?1:acc.some(a=>strip(a)===strip(v))?.5:0;inp.readOnly=true;inp.blur();inp.classList.add(r===1?'ok':r?'mid':'no');answer(r)}
+ else if(S.t==='o'){if(!S.line.length)return;const r=okOrder(S.q,S.line.map(j=>S.b[j]))?1:0;$('#line').classList.add(r?'ok':'no');answer(r)}}
+function solution(q){if(q.t==='m'||q.t==='c')return '<b>'+md(q.a)+'</b>';if(q.t==='i')return '<b class="cz" lang="cs">'+esc(q.a[0])+'</b>';if(q.t==='o')return '<b class="cz" lang="cs">'+esc(q.w)+'</b>';return q.p.map(p=>esc(p[0])+' – '+esc(p[1])).join(', ')}
+function where(it,full){const s=it.l.s[it.q.s];return s?(full?'Station '+(it.l.n+1)+', ':'')+'«'+s.h+'»':''}
+function whereFb(it,full){const s=it.l.s[it.q.s];return s?'Erklärt '+(full?'in Station '+(it.l.n+1)+', Abschnitt ':'im Abschnitt ')+'«'+s.h+'»':''}
+function answer(r){if(S.done)return;S.done=true;const id=Q.ids[Q.i],step=Q.mode==='blk'||Q.mode==='wdh';Q.res[Q.i]=r===1?1:0;if(Q.i<Q.n0)record(id,r===1);sfx(r===1?'ok':r?'mid':'no');
+ /* in a step, a missed exercise comes back at the end – twice at most */
+ const back=step&&r!==1&&Q.ids.filter(x=>x===id).length<3;if(back)Q.ids.push(id);trk();
+ const it=getItem(id),wh=r===1||!it?'':whereFb(it,S.far)+(back?'. Die Aufgabe kommt am Schluss nochmals.':'');
+ const q=S.q,d=$('#dock');d.hidden=false;d.className='dock fb '+(r===1?'r1':r?'rh':'r0');
+ let t=r===1?'<span lang="cs">Správně!</span> <small>Richtig</small>':r?'<span lang="cs">Skoro!</span> <small>Fast – achte auf die Akzente</small>':'Nicht ganz';
+ if(q.t==='p'&&r!==1)t='Geschafft – mit '+S.err+' Fehlversuch'+(S.err>1?'en':'');
+ const last=Q.i===Q.ids.length-1;
+ $('#dockin').innerHTML='<div role="status"><p class="fbt"><span class="fi">'+ic(r===1?'check':r?'mid':'x')+'</span><span>'+t+'</span></p>'+(r===1||q.t==='p'?'':'<p class="sol">Richtig ist: '+solution(q)+'</p>')+(q.e?'<p class="fbe">'+md(q.e)+'</p>':'')+(wh?'<p class="fbs">'+esc(wh)+'</p>':'')+'<button class="cta" id="nextb" type="button">'+(last?(step?'Abschliessen':'Ergebnis anzeigen'):'Weiter')+'</button></div>';
+ $('#nextb').addEventListener('click',next);if(window.matchMedia&&matchMedia('(hover:hover)').matches)$('#nextb').focus({preventScroll:true})}
+function next(){if(!Q)return;if(Q.i<Q.ids.length-1){Q.i++;drawItem();window.scrollTo(0,0)}else finish()}
+function finish(){if(Q.end){drawEnd();return}Q.end=true;const n=Q.res.slice(0,Q.n0).filter(x=>x===1).length;
+ sfx(Q.mode==='blk'||Q.mode==='wdh'||n/Q.n0>=.8?'end':'done');
+ if(Q.mode==='les'){const pct=Math.round(n/Q.n0*100);const s=P.L[Q.lid]||(P.L[Q.lid]={best:0,runs:0,seen:1});s.best=Math.max(s.best,pct);s.runs++;save()}
+ else{const me=qnode();if(me&&me.key&&!P.N.includes(me.key)){P.N.push(me.key);save()}}
+ drawEnd();window.scrollTo(0,0)}
+/* the ticket counts first tries; in a step everything missed has been answered again by now */
+function drawEnd(){const t=Q.n0,n=Q.res.slice(0,t).filter(x=>x===1).length,pct=Math.round(n/t*100),l=Q.lid?byId[Q.lid]:null,step=Q.mode==='blk'||Q.mode==='wdh',me=qnode(),nx=me?nextOpen(me):null,pass=pct>=80;
+ const dn=Q.mode==='blk'?'Schritt geschafft.':'Wiederholung geschafft.';
+ const w=step?(pct>=90?['Výborně!','Ausgezeichnet. '+dn]:pct>=70?['Dobrá práce!','Gut gemacht. '+dn]:['Hotovo!',dn+' Was noch nicht sass, kommt in den Wiederholungen wieder.'])
+  :pct>=90?['Výborně!','Ausgezeichnet.']:pass?['Dobrá práce!','Gut gemacht.']:pct>=50?['Skoro!','Fast geschafft.']:['Ještě jednou!','Gleich nochmal.'];
+ const sub=!step&&l?(pass?' Station geschafft.':' Ab 80 % ist die Station geschafft.'):'';
+ const wrong=Q.ids.slice(0,t).map((id,i)=>Q.res[i]===1?null:getItem(id)).filter(Boolean);
+ const date=new Date().toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'});
+ const again='id="again" type="button">Nochmal üben</button>';
+ const go=nx?'<a class="cta" data-rep href="'+nx.href+'">'+esc(nx.l===l?'Weiter: '+ntitle(nx):l&&nx.l.n<l.n?'Weiter bei Station '+(nx.l.n+1)+': '+nx.l.de:'Nächste Station: '+nx.l.de)+'</a>':'';
+ const btns=step?(go||'<a class="cta" href="#mix">Mix-Training starten</a>')+'<button class="btn2" '+again
+  :l?(pass&&go?go+'<button class="btn2" '+again:'<button class="cta" '+again)+'<a class="btn2" href="#'+l.id+'">Zum Text der Station</a>'
+  :'<button class="cta" '+again;
+ $('#app').innerHTML='<div class="view endv'+(l?' hue" style="'+hue(l):'')+'"><div class="qtop"><div class="wrap"><a class="qx" href="#" aria-label="Schliessen">'+ic('x')+'</a></div></div>'
+ +'<div class="wrap end"><div class="ticket"><div class="tk-top"><span class="tk-k"><span lang="cs">Jízdenka</span> <span class="gl">Fahrschein</span></span><b class="disp" lang="cs">'+esc(l?l.cz:Q.mode==='mix'?'Mix':'Opakování')+'</b><span>'+esc(l?'Station '+(l.n+1)+', '+l.de:Q.mode==='mix'?'Mix-Training':'Fehler wiederholen')+'</span>'+(me?'<span class="tk-s">'+esc(ntitle(me))+'</span>':'')+'</div>'
+ +'<div class="tk-mid"><p class="big">'+n+'<span>/'+t+'</span></p><p class="tk-w"><b lang="cs">'+w[0]+'</b><span>'+w[1]+sub+'</span></p></div>'
+ +'<div class="punch" aria-hidden="true">'+Q.res.slice(0,t).map(x=>'<i class="'+(x===1?'r1':'r0')+'"></i>').join('')+'</div><div class="tk-cut"></div>'
+ +'<div class="tk-bot"><span>'+(step&&me?'Schritt '+(me.j+1)+' von '+l.nodes.length:l?'Bestwert '+stat(l).best+' %':Q.mode==='rev'?'Noch '+P.M.length+' in der Fehlerliste':t+' gemischte Aufgaben')+'</span><span>'+date+'</span></div></div>'
+ +'<div class="btns">'+btns+'<a class="btn2" href="#">Zur Übersicht</a></div>'
+ +(wrong.length?'<h3 class="rv">'+(step?'Beim ersten Versuch verpasst':'Das solltest du wiederholen')+'</h3><ul class="recap">'+wrong.map(it=>'<li><span>'+md(it.q.q)+'</span>'+solution(it.q)+(it.l.s[it.q.s]?'<a class="rs" href="#'+it.l.id+'" data-sec="'+it.q.s+'">Nachlesen: '+esc(where(it,it.l!==l))+'</a>':'')+'</li>').join('')+'</ul>':'')+'</div></div>';
+ $('#again').addEventListener('click',()=>{Q=null;render()})}
+
+let lastKey=null,goSec=null;
+const wro=new ResizeObserver(()=>drawWall());
+function render(){const r=route(),key=HASH||'#',app=$('#app');wro.disconnect();if(r.l)preload(r.l.id);
+ if(r.v==='home'){app.innerHTML=home();drawWall(true);wro.observe($('#wall'))}
+ else if(r.v==='les'){markSeen(r.l);app.innerHTML=lesson(r.l);drawWall(true);wro.observe($('#wall'));
+  if(goSec!==null){const g=goSec.split(':'),el=g[0]===r.l.id?$('#sec-'+g[1]):null;goSec=null;if(el){lastKey=key;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();return}}}
+ else{ensureQuiz(r,key);app.innerHTML=quizShell();if(Q.ids.length)drawItem()}
+ if(key!==lastKey){lastKey=key;window.scrollTo(0,0)}}
+function refresh(){if(route().v!=='quiz')render()}
+window.addEventListener('hashchange',()=>{const h=location.hash==='#'?'':location.hash;if(h!==HASH){HASH=h;render()}});
+/* every link inside the app is handled here, not by the viewer */
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href');if(a.dataset.sec!==undefined)goSec=h.slice(1)+':'+a.dataset.sec;go(h,a.hasAttribute('data-rep'))});
+let resetAt=0;
+document.addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(sb){say(sb.dataset.say);return}
+ const sn=e.target.closest('#snd');if(sn){SND.on=!SND.on;try{localStorage.setItem('cz-snd',SND.on?'1':'0')}catch(x){}sn.outerHTML=sndBtn();if(SND.on)sfx('ok');return}
+ const sm=e.target.closest('summary');if(sm&&sm.parentNode.dataset.st){const d=sm.parentNode;setTimeout(()=>{OPEN[d.dataset.st]=d.open},0)}
+ const rb=e.target.closest('#reset');if(rb){if(Date.now()-resetAt<6000){const rst=Date.now();P=blank();P.rst=rst;save();resetAt=0;render()}else{resetAt=Date.now();rb.textContent='Wirklich alles löschen? Nochmal tippen.'}return}
+ const cz=e.target.closest('.cz');if(cz&&!cz.classList.contains('ns')&&document.documentElement.classList.contains('au')&&!e.target.closest('button,a'))say(cz.textContent)});
+document.addEventListener('keydown',e=>{if(route().v!=='quiz'||!Q||Q.end)return;const tg=e.target;
+ if(Q.c<Q.cards){const g=$('#go');if(e.key==='Enter'&&g&&!(tg&&tg.tagName==='BUTTON')){e.preventDefault();g.click()}return}
+ if(!S)return;
+ if(e.key==='Enter'){if(tg&&tg.tagName==='BUTTON')return;if(S.done){e.preventDefault();next()}else if(S.t==='i'||S.t==='o'){e.preventDefault();check()}return}
+ if(!S.done&&(S.t==='m'||S.t==='c')&&/^[1-9]$/.test(e.key)&&!(tg&&tg.tagName==='INPUT')){const b=document.querySelector('.opt[data-o="'+(+e.key-1)+'"]');if(b)b.click()}});
+const H=window.claude&&window.claude.hot;
+function start(data){try{const q=data&&data.Q;if(q&&Array.isArray(q.ids)&&q.ids.every(getItem)&&Array.isArray(q.res)){q.n0=q.n0||q.ids.length;q.own=q.own||0;q.c=q.c||0;q.cards=q.cards||0;const l=byId[q.lid];if(q.mode!=='blk'||(l&&l.b[q.bn]&&l.b[q.bn].cards.length===q.cards))Q=q}}catch(e){}
+ try{if(H&&typeof H.snapshot==='function')H.snapshot(()=>({Q:Q}))}catch(e){}
+ render();cloudInit();ttsInit();auIndex()}
+if(H&&typeof H.ready==='function')H.ready(start);else start((H&&H.data)||{});
+}
+</script>
+</body>
+</html>
