@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&display=swap">
 <style>
 /* VOICE everyday learning: friendly and tactile, quiet around one loud thing
-   IDEA Prague metro, line A: every station has its own anodised colour and a wall of dimpled aluminium panels. Here it is «Linka Č», twelve grammar stations
+   IDEA Prague metro, line A: every station has its own anodised colour and a wall of dimpled aluminium panels. Here it is «Linka Č», twelve grammar stations – and thirteen sets of words that use the same wall, colours and ticket
    PICTURE the panel wall across the full width: twelve columns of dimples that light up in a station's colour as it is passed. A finished round prints a ticket (jízdenka)
    COLOUR white by day, a deep tint of the station's colour by night; graphite ink; twelve station colours from rose to fuchsia; green, amber, red only for answers
    TYPE Unbounded for station names and numerals, Archivo for everything that is read
@@ -299,6 +299,74 @@ td:first-child{font-weight:600;white-space:nowrap}
 .empty h2{font-size:24px}
 .empty p{max-width:32em}
 .empty .cta{max-width:320px;margin:20px 0 0}
+/* words */
+.tabs{max-width:1040px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:18px}
+.tab{display:grid;gap:1px;padding:9px 14px 10px;border:2px solid var(--e);border-radius:16px;background:var(--s1);color:var(--ink);text-decoration:none;box-shadow:0 4px 0 var(--e);transition:transform .07s,box-shadow .07s}
+.tab:active{transform:translateY(3px);box-shadow:0 1px 0 var(--e)}
+.tab b{font:600 15.5px/1.3 Unbounded,Archivo,sans-serif;letter-spacing:-.015em}
+.tab span{font-size:13.5px;color:var(--mut)}
+.tab.on{border-color:var(--ink);background:var(--ink);color:var(--g0);box-shadow:0 4px 0 var(--mut)}
+.tab.on span{color:inherit;opacity:.85}
+@media(min-width:600px){.tabs{grid-template-columns:repeat(2,240px)}}
+.sl{display:block;border-radius:18px;color:inherit;text-decoration:none}
+.sl:hover{background:var(--k)}
+.sr.fwd::after{transform:rotate(-45deg)}
+.wh{display:flex;align-items:baseline;gap:8px;margin:28px 0 10px;font-size:20px;font-weight:750;font-stretch:108%;line-height:1.2}
+.wh span{font-size:15px;font-weight:600;color:var(--mut)}
+.wo .wh{margin-top:2px}
+.wlb{margin:0 0 6px;font-size:15px;font-weight:650}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.seg button{min-height:48px;padding:6px;border:2px solid var(--e);border-radius:14px;background:var(--s1);font-size:15.5px;font-weight:650;cursor:pointer;box-shadow:0 3px 0 var(--e);transition:transform .07s,box-shadow .07s}
+.seg button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--e)}
+.seg button[aria-checked=true]{border-color:var(--c);background:var(--c);color:#fff;box-shadow:0 3px 0 var(--cd)}
+.swt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:14px;padding:8px 14px;border:2px solid var(--e);border-radius:16px;background:var(--s1);text-align:left;cursor:pointer}
+.swt i{flex:none;position:relative;width:46px;height:28px;border-radius:14px;background:light-dark(#9aa1ad,#5c6371);transition:background .15s}
+.swt i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.swt[aria-checked=true] i{background:var(--c)}
+.swt[aria-checked=true] i::after{transform:translateX(18px)}
+.swt b{display:block;line-height:1.3}
+.swt small{display:block;font-size:14px;color:var(--mut)}
+.swt+.note{margin-top:10px}
+.wl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.wr{display:flex;align-items:center;gap:4px;min-height:58px;padding:6px 12px 6px 2px;border-radius:14px;background:var(--k)}
+.wt{flex:1;display:grid;gap:1px;line-height:1.35}
+.wt>b{font-weight:650}
+.wd{font-size:15px;color:var(--mut)}
+.wtag{flex:none;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--k2);font-size:12.5px;font-weight:650;white-space:nowrap}
+.wtag.x{background:var(--badb);color:var(--bad)}
+.wtag.g{background:var(--okb);color:var(--ok)}
+.wnone{margin:0;padding:12px 14px;border-radius:14px;background:var(--k);font-size:15px;color:var(--mut)}
+.wn2{margin-top:22px}
+.wn2 .au-y{display:none}
+.au .wn2 .au-y{display:inline}
+.star{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mut);cursor:pointer}
+.star .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.star[aria-pressed=true]{color:light-dark(#b96a00,#f5b83d)}
+.star[aria-pressed=true] .ic{fill:currentColor}
+.bar{flex:1;display:flex;gap:4px}
+.bar i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c) calc(var(--f,0)*100%),var(--e) 0)}
+.ask{margin:0 0 6px;font-size:15px;color:var(--mut)}
+.wq{display:flex;align-items:flex-start;gap:8px;font-size:clamp(24px,6.6vw,32px)}
+.wq>span{flex:1}
+.wq .spk{margin:-3px -6px 0 0}
+.kr .star{margin:-10px -10px -10px auto}
+.card.ty{padding-bottom:46vh}
+.keys[hidden]{display:none}
+.wact{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:12px}
+.wact .cta{max-width:none;margin:0}
+.lnk{min-height:44px;padding:0 8px;border:0;background:none;color:var(--ct);font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wfb{margin-top:12px;padding:14px 14px 16px;border-radius:18px}
+.wfb.r1{background:var(--okb)}
+.wfb.r0{background:var(--badb)}
+.wfb.rh{background:var(--midb)}
+.wfb .wact{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.wfb .wact .cta{margin-top:0}
+.wfb .btn2{min-height:54px;padding:6px 10px;font-size:15px;line-height:1.2;text-align:center;cursor:pointer}
+.wsol{display:flex;align-items:center;gap:8px}
+.wsol>span{flex:1}
+.wsol .spk{margin:-8px -4px -8px 0}
+.wcp{margin-top:18px}
+.wdone{margin:20px 0 0;font-weight:650}
 @media(max-width:600px){table{font-size:14px}th,td{padding:7px 8px}.dense th,.dense td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding:8px 10px;border-bottom:1px solid var(--e)}.stack tbody tr:last-child{border-bottom:0}.stack td{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border:0;text-align:right;white-space:normal}.stack td::before{content:attr(data-l);flex:none;color:var(--mut);font-size:13px;font-weight:600;text-align:left}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.wall[data-rows="4"] i.on{animation:lit .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--j)*45ms)}.wc i.nxd{animation:blink 1.7s ease-in-out infinite}.opt.ok{animation:pop .3s}.opt.no,.inp.no,.line.no{animation:shake .3s}.dock.fb{animation:up .2s ease-out}.ticket{animation:print .45s cubic-bezier(.2,.9,.3,1)}}
 @keyframes lit{from{transform:scale(.4);opacity:.3}}
@@ -322,6 +390,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.6C10 5.1 7.5 4.5 4 4.5v13c3.5 0 6 .6 8 2.1 2-1.5 4.5-2.1 8-2.1v-13c-3.5 0-6 .6-8 2.1zm0 0v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11.5l-2.7 4 2.7 4H6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-mix" viewBox="0 0 24 24"><path d="M3.5 17h3.8l9-10h4.2M3.5 7h3.8l2.6 2.9M14 14.1l2.3 2.9h4.2M17.8 4l2.9 3-2.9 3M17.8 14l2.9 3-2.9 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
 </svg>
 <main id="app"></main>
 <script>
@@ -812,7 +881,7 @@ LES.forEach((l,n)=>{l.n=n;l.q=[];l.s.forEach((s,i)=>{(s.q||[]).forEach(a=>{const
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const md=s=>esc(s).replace(/\{([^}]+)\}/g,'<span class="lt">$1</span>').replace(/~([^~]+)~/g,'<b class="cz ns" lang="cs">$1</b>').replace(/\*([^*]+)\*/g,(m,t)=>'<b class="cz" lang="cs">'+t.replace(/\[([^\]]+)\]/g,'<i>$1</i>')+'</b>').replace(/___/g,'<span class="gap" role="img" aria-label="Lücke"></span>');
+const md=s=>esc(s).replace(/\{([^}]+)\}/g,'<span class="lt">$1</span>').replace(/~([^~]+)~/g,'<b class="cz ns" lang="cs">$1</b>').replace(/\*([^*]+)\*/g,(m,t)=>'<b class="cz'+(/^[^aeiouyáéěíóúůý]$/i.test(t)?' ns':'')+'" lang="cs">'+t.replace(/\[([^\]]+)\]/g,'<i>$1</i>')+'</b>').replace(/___/g,'<span class="gap" role="img" aria-label="Lücke"></span>');
 const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
 const norm=s=>String(s).normalize('NFC').toLowerCase().replace(/[.,!?;:«»"„“()]/g,' ').replace(/\s+/g,' ').trim();
 const tok=s=>s.replace(/[.,!?]/g,'').split(/\s+/).filter(Boolean);
@@ -848,21 +917,78 @@ const NKEY=new Set(PATH.map(x=>x.key).filter(Boolean));
 const bids=b=>b.q.map(i=>b.l.id+':'+i);
 const ntitle=x=>x.t==='b'?x.l.s[x.b.si].h+(x.b.part?' ('+x.b.part+'/'+x.b.of+')':''):x.t==='w'?'Wiederholung':'Stations-Test';
 
+/* word sets (the learner's own card sets): [Czech, German]. In a qa set the left side is a question and the right side its answer; say lists the answers that are pure Czech and can be heard */
+const WS=[
+{id:"01",t:"Kennenlernen & Smalltalk",w:[["já","ich"],["ty","du"],["on / ona / to","er / sie / es"],["my","wir"],["vy","ihr / Sie (höflich)"],["oni","sie (Plural)"],["být","sein (jsem, jsi, je …)"],["mít","haben (mám, máš, má …)"],["Jak se jmenuješ? / Jak se jmenujete?","Wie heisst du? / Wie heissen Sie?"],["Jmenuju se … / Jsem …","Ich heisse … / Ich bin …"],["A ty? / A vy?","Und du? / Und Sie?"],["Těší mě.","Freut mich."],["Mě taky.","Mich auch."],["Odkud jsi? / Odkud jste?","Woher kommst du / kommen Sie?"],["Jsem z …","Ich bin aus …"],["Jak se máš? / Jak se máte?","Wie geht's dir / Ihnen?"],["dobře","gut"],["fantasticky","fantastisch"],["ujde to","es geht so"],["špatně","schlecht"],["já taky","ich auch"],["Nerozumím.","Ich verstehe nicht."],["trochu","ein bisschen"],["Promiň. / Promiňte.","Entschuldigung (du / Sie)"],["To nic.","Macht nichts."],["Spěchám.","Ich habe es eilig."],["Na shledanou.","Auf Wiedersehen"],["Měj se hezky. / Mějte se hezky.","Mach's gut. / Machen Sie's gut."]]},
+{id:"02",t:"Fragen & Orientierung",w:[["Co je to?","Was ist das?"],["Kdo je to?","Wer ist das?"],["To je …","Das ist …"],["Kde je to?","Wo ist das?"],["Kdy?","Wann?"],["Proč?","Warum?"],["Jaký / jaká / jaké?","Wie ist …? / Was für ein …? (m / f / n)"],["Kolik to stojí?","Wie viel kostet das?"],["tady","hier"],["tam","dort"],["napravo / doprava","rechts / nach rechts"],["nalevo / doleva","links / nach links"],["rovně","geradeaus"],["za rohem","um die Ecke"],["na konci","am Ende"],["nahoře","oben"],["dole","unten"],["uprostřed","in der Mitte"],["vpředu","vorne"],["vzadu","hinten"],["blízko","nah"],["daleko","weit"],["a","und"],["ale","aber"],["nebo","oder"],["s","mit"],["v","in"],["na","auf / an; zu (Veranstaltung)"],["pod","unter"]]},
+{id:"03",t:"Restaurant & Essen",w:[["Co si dáte k pití?","Was möchten Sie trinken?"],["Co si dáte k jídlu?","Was möchten Sie essen?"],["Dám si …","Ich nehme …"],["Ještě něco?","Sonst noch etwas?"],["To je všechno.","Das ist alles."],["Účet, prosím.","Die Rechnung, bitte."],["dohromady","zusammen"],["zvlášť","getrennt"],["jídelní lístek","Speisekarte"],["číšník","Kellner"],["host","Gast"],["hospoda","Kneipe"],["Dobrou chuť!","En Guete! / Guten Appetit!"],["Na zdraví!","Prost!"],["hlad","Hunger"],["žízeň","Durst"],["jídlo","Essen / Mahlzeit"],["pití","Getränke"],["minerálka","Mineralwasser"],["čaj","Tee"],["maso","Fleisch"],["zelenina","Gemüse"],["večeře","Abendessen"],["dort","Torte / Kuchen"],["zmrzlina","Glace"],["cukr","Zucker"],["citron","Zitrone"],["okurka","Gurke"]]},
+{id:"04",t:"Einkaufen & Unterwegs",w:[["Co si přejete?","Was darf es sein?"],["Chtěl(a) bych …","Ich möchte …"],["platit kartou / hotově","mit Karte / bar bezahlen"],["Tady je účtenka.","Hier ist die Quittung."],["Tady máte nazpět.","Hier ist Ihr Rückgeld."],["peníze","Geld"],["prodavač / prodavačka","Verkäufer / Verkäuferin"],["potraviny","Lebensmittelgeschäft"],["ovoce a zelenina","Obst und Gemüse"],["maso a uzeniny","Fleisch und Wurstwaren"],["pekařství","Bäckerei"],["cukrárna","Konditorei"],["lékárna","Apotheke"],["drogerie","Drogerie"],["trafika / tabák","Kiosk"],["papírnictví","Papeterie"],["knihkupectví","Buchhandlung"],["cigareta","Zigarette"],["autobusem","mit dem Bus"],["tramvají","mit dem Tram"],["metrem","mit der Metro"],["vlakem","mit dem Zug"],["autem","mit dem Auto"],["taxíkem","mit dem Taxi"],["letadlem","mit dem Flugzeug"]]},
+{id:"05",t:"Zeit & Alltag",w:[["Kolik je hodin?","Wie spät ist es?"],["Je … (hodin).","Es ist … (Uhr)."],["V kolik hodin?","Um wie viel Uhr?"],["v … (hodin)","um … (Uhr)"],["Kdy máš / máte čas?","Wann hast du / haben Sie Zeit?"],["ráno","am Morgen"],["dopoledne","am Vormittag"],["v poledne","am Mittag"],["odpoledne","am Nachmittag"],["večer","am Abend"],["noc","Nacht"],["o půlnoci","um Mitternacht"],["dnes","heute"],["teď","jetzt"],["pak / potom","dann / später"],["o víkendu","am Wochenende"],["obvykle","normalerweise"],["často","oft"],["velmi často","sehr oft"],["vždy","immer"],["moc","sehr / viel"],["Kolik ti je?","Wie alt bist du?"],["Je mi … (let).","Ich bin … (Jahre alt)."]]},
+{id:"06",t:"Wichtigste Verben",w:[["dělat","machen / tun"],["mluvit","sprechen"],["rozumět","verstehen"],["chtít","wollen (chci, chceš)"],["moct","können / dürfen (můžu, můžeš)"],["jíst","essen (jím, jíš)"],["pít","trinken (piju, piješ)"],["spát","schlafen (spím, spíš)"],["vědět","wissen (vím, víš)"],["bydlet","wohnen"],["pracovat","arbeiten"],["studovat","studieren"],["učit se","lernen"],["(za)platit","(be)zahlen"],["kupovat","kaufen"],["nakupovat","einkaufen"],["čekat (na)","warten (auf)"],["dívat se (na)","(an)schauen"],["poslouchat","zuhören"],["vidět","sehen"],["slyšet","hören"],["číst","lesen (čtu, čteš)"],["psát","schreiben (píšu, píšeš)"],["žít","leben (žiju, žiješ)"],["cestovat","reisen"]]},
+{id:"07",t:"Adjektive 1",w:[["velký","gross"],["malý","klein"],["nový","neu"],["starý","alt"],["mladý","jung"],["dlouhý","lang"],["krátký","kurz"],["vysoký","hoch / gross (Person)"],["drahý","teuer"],["levný","billig"],["teplý","warm"],["studený","kalt"],["horký","heiss"],["hezký","hübsch / schön"],["krásný","wunderschön"],["ošklivý","hässlich"],["zajímavý","interessant"],["čistý","sauber"],["špinavý","schmutzig"],["těžký","schwer"],["lehký","leicht"],["veselý","fröhlich"],["smutný","traurig"],["zdravý","gesund"],["nemocný","krank"],["bílý","weiss"],["černý","schwarz"]]},
+{id:"08",t:"Verben 2",w:[["vstávat","aufstehen"],["snídat","frühstücken"],["obědvat","zu Mittag essen"],["večeřet","zu Abend essen"],["vařit","kochen"],["dát si","(sich) nehmen / bestellen"],["znamenat","bedeuten"],["prosit","bitten"],["děkovat","danken"],["jmenovat se","heissen"],["zajímat se (o)","sich interessieren (für)"],["začínat","anfangen"],["končit","aufhören / enden"],["posílat","schicken"],["letět","fliegen"],["hrát (na)","spielen (Instrument: na) (hraju, hraješ)"],["zpívat","singen"],["tancovat","tanzen"],["lyžovat","Ski fahren"],["milovat","lieben"],["muset","müssen (musím, musíš)"],["umět","können (gelernt, z.B. schwimmen) (umím, umíš)"],["těšit se (na)","sich freuen (auf) (těším se)"]]},
+{id:"09",t:"Orte & Wohnung",w:[["město","Stadt"],["ulice","Strasse"],["náměstí","Platz"],["nádraží","Bahnhof"],["pošta","Post"],["škola","Schule"],["divadlo","Theater"],["kino","Kino"],["řeka","Fluss"],["socha","Statue"],["svatý","heilig / Sankt"],["pokoj","Zimmer"],["stůl","Tisch"],["židle","Stuhl"],["okno","Fenster"],["postel","Bett"],["gauč","Sofa"],["skříň","Schrank"],["police","Regal"],["šatna","Garderobe"]]},
+{id:"10",t:"Personen & Adjektive 2",w:[["muž","Mann"],["žena","Frau"],["pan","Herr"],["paní","Frau (Anrede)"],["můj","mein"],["ten / ta / to","der / die / das (dieser)"],["turista / turistka","Tourist / Touristin"],["sportovec","Sportler"],["zpěvák / zpěvačka","Sänger / Sängerin"],["herec / herečka","Schauspieler / Schauspielerin"],["politik / politička","Politiker / Politikerin"],["silný","stark"],["slabý","schwach"],["bohatý","reich"],["chudý","arm"],["unavený","müde"],["štíhlý","schlank"],["hubený","dünn / mager"],["tlustý","dick"],["normální","normal"],["inteligentní","intelligent"],["moderní","modern"],["elegantní","elegant"],["cizí","fremd / ausländisch"],["národní","national"],["světlý","hell"]]},
+{id:"11",t:"Gefallen, Gehen & Fahren, Häufigkeit",w:[["Líbí se ti?","Gefällt es dir?"],["(Ne)líbí se mi.","Es gefällt mir (nicht)."],["Mám rád / ráda …","Ich mag … (m / f)"],["Chutná mi …","… schmeckt mir."],["Co je ti?","Was hast du? / Was ist los?"],["Je mi zima / teplo / špatně.","Mir ist kalt / warm / schlecht."],["docela dobře","ziemlich gut"],["velmi dobře","sehr gut"],["výborně","ausgezeichnet"],["jen trochu","nur ein bisschen"],["jak","wie"],["Kde?","Wo?"],["Kam?","Wohin?"],["Který / která / které?","Welcher / welche / welches?"],["jít","gehen, zu Fuss – einmal (jdu, jdeš)"],["chodit","gehen, zu Fuss – regelmässig"],["jet","fahren – einmal (jedu, jedeš)"],["jezdit","fahren – regelmässig"],["do","nach / in (Stadt, Land, Gebäude)"],["Jak často?","Wie oft?"],["Jak dlouho?","Wie lange?"],["někdy","manchmal"],["nikdy","nie"],["každý","jeder"],["jednou za týden","einmal pro Woche"],["asi","etwa / wahrscheinlich"],["jazyk","Sprache"],["noviny","Zeitung"],["odpočívat","sich ausruhen (odpočívám)"]]},
+{id:"12",t:"Essen, Tage & Zeiträume",w:[["brambory","Kartoffeln"],["kuře","Poulet / Huhn"],["párek","Würstchen"],["rohlík","Brötchen (länglich)"],["polévka","Suppe"],["mléko","Milch"],["jablko","Apfel"],["pomeranč","Orange"],["čokoláda","Schokolade"],["den","Tag"],["týden","Woche"],["měsíc","Monat"],["rok","Jahr"],["semestr","Semester"],["půl roku","ein halbes Jahr"],["pondělí","Montag"],["úterý","Dienstag"],["středa","Mittwoch"],["čtvrtek","Donnerstag"],["pátek","Freitag"],["sobota","Samstag"],["neděle","Sonntag"],["ryba","Fisch"],["sýr","Käse"],["sendvič","Sandwich"]]},
+{id:"grammatik",t:"Grammatik",qa:1,say:[0,1,6,7,8,9,10,11,12,13,14,15,16,17,35],w:[["být (já, ty, on, my, vy, oni)","jsem, jsi, je, jsme, jste, jsou"],["mít (já, ty, on, my, vy, oni)","mám, máš, má, máme, máte, mají"],["-at-Verben: Endungen (z.B. dělat)","-ám, -áš, -á, -áme, -áte, -ají → dělám"],["-it / -et-Verben: Endungen (z.B. mluvit)","-ím, -íš, -í, -íme, -íte, -í / -ějí → mluvím"],["-ovat-Verben: Endungen (z.B. pracovat)","-uju, -uješ, -uje, -ujeme, -ujete, -ujou → pracuju (keine Ausnahmen)"],["unregelmässige Verben: Endungen","-u, -eš, -e, -eme, -ete, -ou → jdu, jdeš …"],["jíst – ich / sie (Pl.)","jím / jedí"],["spát – ich","spím"],["vědět – ich / sie (Pl.)","vím / vědí"],["pít – ich","piju"],["jít – ich","jdu"],["jet – ich","jedu"],["hrát – ich","hraju"],["žít – ich","žiju"],["číst – ich","čtu"],["psát – ich","píšu"],["moct – ich","můžu"],["chtít – ich / sie (Pl.)","chci / chtějí"],["jít vs. chodit","beide: zu Fuss gehen – jít = einmal / jetzt, chodit = regelmässig"],["jet vs. jezdit","beide: fahren – jet = einmal / jetzt, jezdit = regelmässig"],["Verben mit Infinitiv","moct, chtít, muset, umět → Chci jíst. Musím pracovat."],["moct vs. umět","moct = können / dürfen (möglich); umět = können (gelernt): Umím plavat."],["líbí se mi","gefällt mir (Aussehen): Líbí se mi to město."],["chutná mi","schmeckt mir: Chutná mi pivo."],["mám rád / ráda + Akkusativ","ich mag (allgemein): Mám rád kávu."],["Wann Akkusativ?","beim Objekt: Vidím …, Dám si …, Mám rád …, Zajímám se o …"],["Akkusativ: Wort auf -a (weiblich)","-a → -u: káva → Dám si kávu."],["Akkusativ: Wort auf -e (weiblich)","-e → -i: židle → Vidím židli."],["Akkusativ: männlich unbelebt & sächlich","bleibt gleich: Vidím stůl. Vidím okno."],["Jsem z … : Wort auf -a","-a → -y: Praha → z Prahy"],["Jsem z … : Wort auf -o","-o → -a: Švýcarsko → ze Švýcarska, Brno → z Brna"],["Jsem z … : Wort auf Konsonant","meist + -u oder -a: Bern → z Bernu, Berlín → z Berlína"],["Jsem z … : Wort auf -ie / -í","bleibt gleich: Itálie → z Itálie"],["kde vs. kam","kde = wo (Ort); kam = wohin (mit jít / jet): Kam jdeš?"],["do vs. na (wohin?)","do = in Stadt / Land / Gebäude (do Prahy); na = zu Veranstaltung (na koncert)"],["Wochentage mit v / ve","v pondělí, v úterý, ve středu, ve čtvrtek, v pátek, v sobotu, v neděli"],["jaký / jaká / jaké","wie? (m / f / n): Jaký je ten film? Jaká je ta kniha? Jaké je to město?"],["ten / ta / to","der / die / das (m / f / n): ten stůl, ta židle, to okno"],["Du- vs. Sie-Form (Befehl)","Sie / ihr: + -te → promiň → promiňte, měj se → mějte se"],["Frauennachnamen","Endung -ová: Novák → paní Nováková"]]}
+];
+/* words: every set is learnt in passes. A pass takes the cards that are not learnt yet, in small blocks; a block has two rounds – first choose the answer, then write it.
+   A card is learnt once it got through two passes without a single mistake in either round; a mistake sets it back to the start.
+   P.W per set: three characters per card – shown in Czech, shown in German (0 new, 1 one clean pass, 2 learnt, x missed last time), then 1 for a starred card
+   P.O per set: d what is shown (b both sides, c Czech, d German), f starred cards only, p passes finished, t last change
+   P.R per set: the pass that is under way */
+const WBY={};
+WS.forEach((s,n)=>{s.n=n;const l=LES[n];s.c=l?l.c:'#475569';s.l=l?l.l:'#cbd5e1';WBY[s.id]=s});
+/* written answers: capitals, punctuation and «…» do not count, and what a card puts in brackets may be left out. Everything else has to be there, letter for letter */
+const wn=s=>String(s).normalize('NFC').toLowerCase().replace(/ß/g,'ss').replace(/['’‘`´]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function wvars(t){let a=[t];for(let k=0;k<3;k++){const b=[];for(const x of a){const m=/\(([^()]*)\)/.exec(x);if(!m){b.push(x);continue}
+  const pre=x.slice(0,m.index),post=x.slice(m.index+m[0].length),glue=/\p{L}$/u.test(pre)||/^\p{L}/u.test(post);
+  b.push(pre+(glue?'':' ')+post,pre+(glue?m[1]:' '+m[1]+' ')+post)}a=b}
+ return [...new Set(a.concat(t).map(wn))].filter(Boolean)}
+const WV=new Map(),wv=t=>WV.get(t)||(WV.set(t,wvars(t)),WV.get(t));
+const wcheck=(t,typed)=>{const v=wn(typed),a=wv(t);return !v?0:a.includes(v)?1:a.some(x=>strip(x)===strip(v))?.5:0};
+const wdd=d=>d==='b'?[0,1]:d==='c'?[0]:[1];
+const wopt=s=>{const o=P.O[s.id]||{};return{d:s.qa?'c':o.d==='c'||o.d==='d'?o.d:'b',f:o.f?1:0,p:+o.p||0}};
+const wstr=s=>{const n=s.w.length*3,z=P.W[s.id]||'';return z.length===n?z:z.slice(0,n).padEnd(n,'0')};
+const wfav=(s,i)=>wstr(s)[i*3+2]==='1';
+function wput(s,i,k,ch){const z=wstr(s),p=i*3+k;P.W[s.id]=z.slice(0,p)+ch+z.slice(p+1)}
+/* a card's state for the sides that are asked at the moment: -1 missed last time, 0 new, 1 one clean pass, 2 learnt */
+function wstat(s,i){const z=wstr(s);let m=2;for(const d of wdd(wopt(s).d)){const c=z[i*3+d];if(c==='x')return -1;m=Math.min(m,+c)}return m}
+const wsel=s=>{const f=wopt(s).f;return s.w.map((_,i)=>i).filter(i=>!f||wfav(s,i))};
+const wtodo=s=>wsel(s).filter(i=>wstat(s,i)<2);
+const wlearned=s=>s.w.filter((_,i)=>wstat(s,i)>1).length;
+/* a pass is cut into small blocks: five cards when both sides are asked, seven otherwise */
+function wblocks(R){const B=R.d==='b'?5:7,n=R.w.length,k=Math.ceil(n/B),out=[];for(let i=0,p=0;i<k;i++){const z=Math.ceil((n-p)/(k-i));out.push(R.w.slice(p,p+z));p+=z}return out}
+/* the questions of a round: card*2 + the side that is shown (0 Czech, 1 German). The Czech side is shown first */
+const wqueue=R=>wdd(R.d).flatMap(d=>shuffle(wblocks(R)[R.b]).map(i=>i*2+d));
+function wrun(s,x){if(!s||!x||typeof x!=='object')return null;const n=s.w.length,ints=(a,m)=>Array.isArray(a)&&a.every(v=>Number.isInteger(v)&&v>=0&&v<m);
+ if(!ints(x.w,n)||!x.w.length||new Set(x.w).size!==x.w.length||!ints(x.q,n*2)||!ints(x.e,n)||!ints(x.rp,n*2)||!ints(x.er,n))return null;
+ const R={n:Math.max(1,Math.floor(+x.n||1)),d:s.qa?'c':x.d==='c'||x.d==='d'?x.d:'b',f:x.f?1:0,w:x.w.slice(),b:Math.floor(+x.b||0),ph:x.ph?1:0,q:x.q.slice(),e:x.e.slice(),rp:x.rp.slice(),ok:Math.max(0,Math.floor(+x.ok||0)),er:x.er.slice()};
+ const bl=wblocks(R);if(!(R.b>=0&&R.b<bl.length))return null;
+ if(!R.q.every(c=>bl[R.b].includes(c>>1)&&wdd(R.d).includes(c&1))){R.ph=0;R.rp=[];R.q=wqueue(R)}else if(x.pd&&R.ph&&R.q.length)R.pd=1;return R}
+
 /* progress: this browser first, then the viewer's own private db document.
    L station tests, N finished steps and repeats, K how secure each exercise is (0–3 per exercise), M missed exercises, D days practised */
 const KEY='cz-grammatik-v1';
 const SYNC0='Dein Fortschritt wird in diesem Browser gespeichert.';
 const SYNC1='Dein Fortschritt wird in deinem Konto gespeichert und ist auf allen Geräten gleich.';
-const blank=()=>({v:4,upd:0,rst:0,L:{},M:[],D:[],N:[],K:{}});
+const blank=()=>({v:5,upd:0,rst:0,L:{},M:[],D:[],N:[],K:{},W:{},O:{},R:{}});
 function clean(o){const b=blank();if(!o||typeof o!=='object')return b;b.upd=+o.upd||0;b.rst=+o.rst||0;
  if(o.L&&typeof o.L==='object')for(const k in o.L){if(!byId[k])continue;const x=o.L[k]||{};b.L[k]={best:Math.min(100,Math.max(0,Math.round(+x.best||0))),runs:Math.max(0,+x.runs||0),seen:x.seen?1:0}}
  if(+o.v>=3&&Array.isArray(o.M))b.M=o.M.filter(getItem).slice(-200);
  if(Array.isArray(o.N))b.N=[...new Set(o.N.filter(k=>NKEY.has(k)))];
  if(+o.v>=4&&o.K&&typeof o.K==='object')for(const k in o.K){const x=o.K[k];if(byId[k]&&typeof x==='string'&&/^[0-3]*$/.test(x))b.K[k]=x.slice(0,byId[k].q.length)}
+ if(o.W&&typeof o.W==='object')for(const k in o.W){const x=o.W[k];if(WBY[k]&&typeof x==='string'&&x.length===WBY[k].w.length*3&&/^([012x][012x][01])*$/.test(x))b.W[k]=x}
+ if(o.O&&typeof o.O==='object')for(const k in o.O){const x=o.O[k];if(WBY[k]&&x&&typeof x==='object')b.O[k]={d:x.d==='c'||x.d==='d'?x.d:'b',f:x.f?1:0,p:Math.max(0,Math.floor(+x.p||0)),t:+x.t||0}}
+ if(o.R&&typeof o.R==='object')for(const k in o.R){const x=wrun(WBY[k],o.R[k]);if(x)b.R[k]=x}
  if(Array.isArray(o.D))b.D=o.D.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(-120);return b}
 function merge(a,b){const rst=Math.max(a.rst,b.rst);if(a.upd<rst)a=blank();if(b.upd<rst)b=blank();const r=blank();r.rst=rst;r.upd=Math.max(a.upd,b.upd);
  for(const k of new Set([...Object.keys(a.L),...Object.keys(b.L)])){const x=a.L[k]||{best:0,runs:0,seen:0},y=b.L[k]||{best:0,runs:0,seen:0};r.L[k]={best:Math.max(x.best,y.best),runs:Math.max(x.runs,y.runs),seen:x.seen||y.seen?1:0}}
- r.M=(a.upd>=b.upd?a.M:b.M).slice();r.N=[...new Set([...a.N,...b.N])];r.K=Object.assign({},a.upd>=b.upd?a.K:b.K);r.D=[...new Set([...a.D,...b.D])].sort().slice(-120);return r}
+ r.M=(a.upd>=b.upd?a.M:b.M).slice();r.N=[...new Set([...a.N,...b.N])];r.K=Object.assign({},a.upd>=b.upd?a.K:b.K);r.D=[...new Set([...a.D,...b.D])].sort().slice(-120);
+ /* words: per set, the side that touched it last */
+ for(const k of new Set([a,b].flatMap(x=>[...Object.keys(x.O),...Object.keys(x.W),...Object.keys(x.R)]))){const x=((a.O[k]||{}).t||0)>=((b.O[k]||{}).t||0)?a:b;if(x.O[k])r.O[k]=Object.assign({},x.O[k]);if(x.W[k])r.W[k]=x.W[k];if(x.R[k])r.R[k]=JSON.parse(JSON.stringify(x.R[k]))}
+ return r}
 const canon=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
 function loadLocal(){try{const s=localStorage.getItem(KEY);if(s)return clean(JSON.parse(s))}catch(e){}return blank()}
 let P=loadLocal();
@@ -876,7 +1002,7 @@ async function cloudInit(){try{const cl=window.claude;if(!cl||typeof cl.use!=='f
  const ref=db.doc('data/users/'+id+'/progress');
  const snap=await Promise.race([ref.get(),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),10000))]);
  C.ref=ref;let push=P.upd>0;
- if(snap&&snap.exists){const raw=snap.data()||{},remote=clean(raw),m=merge(P,remote);push=+raw.v!==4||canon(m)!==canon(remote);P=m;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}refresh()}
+ if(snap&&snap.exists){const raw=snap.data()||{},remote=clean(raw),m=merge(P,remote);push=+raw.v!==5||canon(m)!==canon(remote);P=m;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}refresh()}
  const sn=$('#sync');if(sn)sn.textContent=SYNC1;if(push)cloudWrite()}catch(e){C.ref=null}}
 function stat(l){return P.L[l.id]||{best:0,runs:0,seen:0}}
 function streak(){const set=new Set(P.D);const d=new Date();if(!set.has(day(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -899,10 +1025,11 @@ const skey=t=>String(t).normalize('NFC').replace(/_+/g,' ').replace(/\s*\/\s*/g,
 const AU={idx:null,files:{},buf:{},ctx:null,src:null,n:0};
 function actx(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}if(!AU.ctx){try{const C=window.AudioContext||window.webkitAudioContext;if(C)AU.ctx=new C()}catch(e){}}
  if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume().catch(()=>{});return AU.ctx}
-async function auIndex(){try{const em=document.getElementById('cz-audio');if(em){const d=JSON.parse(em.textContent);AU.idx=d.i;for(const f in d.f)AU.files[f]=Promise.resolve(d.f[f]);auFlag();return}
- const r=await fetch('audio/index.json');if(r.ok){AU.idx=await r.json();auFlag()}}catch(e){}}
+async function auIndex(){try{const em=document.getElementById('cz-audio');if(em){const d=JSON.parse(em.textContent);AU.idx=d.i;for(const f in d.f)AU.files[f]=Promise.resolve(d.f[f]);auFlag();refresh();return}
+ const r=await fetch('audio/index.json');if(r.ok){AU.idx=await r.json();auFlag();refresh()}}catch(e){}}
 function auFile(f){if(!AU.files[f])AU.files[f]=fetch('audio/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete AU.files[f];return {}});return AU.files[f]}
-async function clip(k){if(AU.buf[k])return AU.buf[k];const d=(await auFile(AU.idx[k]))[k];if(!d)throw 0;
+function auPick(k){const a=AU.idx[k].split('|');return a.find(f=>AU.files[f])||a.find(f=>(f[0]==='w')===!!AU.w)||a[0]}
+async function clip(k){if(AU.buf[k])return AU.buf[k];const d=(await auFile(auPick(k)))[k];if(!d)throw 0;
  const bin=atob(d),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
  const b=await new Promise((ok,no)=>{const p=AU.ctx.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)});return AU.buf[k]=b}
 function preload(lid){if(AU.idx&&lid)auFile(lid)}
@@ -911,7 +1038,7 @@ function pickVoice(){try{const vs=window.speechSynthesis.getVoices()||[];A.v=vs.
 if('speechSynthesis' in window){pickVoice();try{window.speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
 async function ttsInit(){try{const cl=window.claude;if(!cl||typeof cl.use!=='function')return;const t=await cl.use('tts');if(t&&typeof t.speak==='function'){A.t=t;auFlag()}}catch(e){}}
 function hush(){AU.n++;try{if(AU.src)AU.src.stop()}catch(e){}AU.src=null;try{if(A.v)window.speechSynthesis.cancel()}catch(e){}}
-async function say(text){const k=skey(text);if(!k)return;hush();const tok=AU.n;
+async function say(text){const k=skey(text);if(!k||/^[^aeiouyáéěíóúůý]$/i.test(k))return;hush();const tok=AU.n;
  if(AU.idx&&AU.idx[k]!==undefined){const c=actx();if(c){try{const b=await clip(k);if(tok!==AU.n)return;const src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start();AU.src=src;return}catch(e){}}}
  if(tok!==AU.n)return;text=k;
  if(A.v){try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=A.v;u.lang=A.v.lang;u.rate=.85;window.speechSynthesis.speak(u)}catch(e){}return}
@@ -944,7 +1071,7 @@ function home(){const cur=nextOpen(null),done=LES.filter(l=>stat(l).best>=80).le
  const card=cur
   ?'<a class="nextc hue" href="'+cur.href+'" style="'+hue(cur.l)+'"><span class="nk">'+(cur.j?'<span lang="cs">Jedeme dál</span> <span class="gl">weiter geht’s</span>':'<span lang="cs">Příští stanice</span> <span class="gl">nächste Station</span>')+'</span><b class="disp" lang="cs">'+esc(cur.l.cz)+'</b><span class="nd">'+esc(cur.l.de)+', Schritt '+(cur.j+1)+' von '+cur.l.nodes.length+'</span><span class="nt">'+esc(ntitle(cur))+'</span><span class="go">'+(nd?'Weiterlernen':'Losfahren')+'</span></a>'
   :'<a class="nextc all" href="#mix"><span class="nk"><span lang="cs">Konečná stanice</span> <span class="gl">Endstation</span></span><b class="disp">Alle 12 geschafft</b><span class="nd">Halte dein Wissen mit gemischten Aufgaben frisch.</span><span class="go">Mix-Training starten</span></a>';
- return '<div class="view"><header class="wrap top"><div class="brand"><span class="badge" aria-hidden="true"><b>Č</b></span><div><h1 class="disp" lang="cs">Linka Č</h1><p class="sub">Tschechisch-Grammatik in 12 Stationen</p></div></div></header>'
+ return '<div class="view"><header class="wrap top"><div class="brand"><span class="badge" aria-hidden="true"><b>Č</b></span><div><h1 class="disp" lang="cs">Linka Č</h1><p class="sub">Tschechisch lernen</p></div></div></header>'+tabs(0)
  +'<div class="wall" id="wall" data-rows="4" data-max="1040" role="img" aria-label="Fortschrittswand: '+done+' von 12 Stationen geschafft"></div>'
  +'<div class="wrap hg"><div class="hn"><p class="stats"><span><b>'+nd+'</b> von '+PATH.length+' Schritten</span><span><b>'+done+'</b> von 12 Stationen geschafft</span>'+(sk?'<span>Serie: <b>'+sk+'</b> '+(sk===1?'Tag':'Tage')+'</span>':'')+'</p>'+card+'</div>'
  +'<div class="rt"><ol class="route">'+rows+'</ol><p class="term"><b class="cz" lang="cs">Konečná stanice, prosíme, vystupte.</b>Endstation, bitte aussteigen.</p></div>'
@@ -954,13 +1081,16 @@ function home(){const cur=nextOpen(null),done=LES.filter(l=>stat(l).best>=80).le
  +'<p class="note au-y">Tippe auf ein farbiges tschechisches Wort, um es zu hören.</p><p class="note">Grundlage sind die Grammatik-Unterlagen von <a href="https://www.czechonline.org" target="_blank" rel="noopener">czechonline.org</a>.</p><p class="note" id="sync">'+(C.ref?SYNC1:SYNC0)+'</p><button class="reset" id="reset" type="button">Fortschritt zurücksetzen</button></aside></div></div>'}
 /* the wall: one column of dimples per station, lit from the bottom by the share of its steps done (all four once its test is passed); spare columns fill the width. Lessons show a single row that doubles as navigation */
 function drawWall(force){const w=$('#wall');if(!w)return;const W=w.clientWidth;if(!W||(!force&&w.dataset.w===String(W)))return;w.dataset.w=String(W);
- const rows=+w.dataset.rows,cur=w.dataset.cur||'',no=nextOpen(null),nx=no?no.l:null;let s=W/12,k0=0,o=0,n=12,h='';
+ const rows=+w.dataset.rows,cur=w.dataset.cur||'',ws=w.dataset.k==='w',list=ws?WS:LES,no=ws?null:nextOpen(null),nx=ws?wnext():no?no.l:null;let s=W/list.length,k0=0,o=0,n=list.length,h='';
  if(W>520){s=34;const x0=(W-Math.min(W,+w.dataset.max))/2+14;k0=Math.ceil(x0/s);o=x0-k0*s;n=Math.ceil((W-o)/s)}
- for(let j=0;j<n;j++){const l=LES[j-k0];if(!l){h+='<span class="wc">'+'<i></i>'.repeat(rows)+'</span>';continue}
-  const b=stat(l).best,f=b>=80?rows:Math.min(rows-1,Math.floor(l.nodes.filter(isDone).length/l.nodes.length*rows)),mark=rows>1?l===nx:l.id===cur;let d='';
+ for(let j=0;j<n;j++){const l=list[j-k0];if(!l){h+='<span class="wc">'+'<i></i>'.repeat(rows)+'</span>';continue}
+  let dn,part,lab,ti;
+  if(ws){const g=wlearned(l);dn=g===l.w.length;part=g/l.w.length;lab=wlab(l);ti='Set '+lab+': '+l.t+(dn?', gelernt':'')}
+  else{dn=stat(l).best>=80;part=l.nodes.filter(isDone).length/l.nodes.length;lab=l.n+1;ti='Station '+lab+': '+l.de+(dn?', geschafft':'')}
+  const f=dn?rows:Math.min(rows-1,Math.floor(part*rows)),mark=rows>1?l===nx:l.id===cur;let d='';
   for(let r=rows-1;r>=0;r--)d+='<i class="st'+(r<f?' on':'')+(rows>1&&mark&&r===f?' nxd':'')+'"></i>';
-  d+='<b'+(mark?' class="nx"':'')+'>'+(l.n+1)+'</b>';
-  h+=rows>1?'<span class="wc hue" style="'+hue(l)+';--j:'+l.n+'">'+d+'</span>':'<a class="wc hue'+(mark?' cur':'')+'" href="#'+l.id+'" style="'+hue(l)+'" aria-label="Station '+(l.n+1)+': '+esc(l.de)+(b>=80?', geschafft':'')+'"'+(mark?' aria-current="page"':'')+'>'+d+'</a>'}
+  d+='<b'+(mark?' class="nx"':'')+'>'+lab+'</b>';
+  h+=rows>1?'<span class="wc hue" style="'+hue(l)+';--j:'+l.n+'">'+d+'</span>':'<a class="wc hue'+(mark?' cur':'')+'" href="#'+(ws?'set-':'')+l.id+'" style="'+hue(l)+'" aria-label="'+esc(ti)+'"'+(mark?' aria-current="page"':'')+'>'+d+'</a>'}
  w.style.setProperty('--s',s+'px');w.style.setProperty('--o',o+'px');w.innerHTML='<div class="wg">'+h+'</div>'}
 function cellHtml(t,c,j){let span=1;if(Array.isArray(c)){span=c[1];c=c[0]}const inner=t.cz==='all'&&!c.includes('*')?'<b class="cz" lang="cs">'+esc(c)+'</b>':md(c);return '<td'+(span>1?' colspan="'+span+'"':'')+' data-l="'+esc(t.h[j]||'')+'">'+inner+'</td>'}
 function tables(tb){const a=[].concat(tb);return a.length>1?'<div class="tbs">'+a.map(table).join('')+'</div>':table(a[0])}
@@ -978,11 +1108,148 @@ function lesson(l){const s=stat(l),prev=LES[l.n-1],next=LES[l.n+1],nx=l.nodes.fi
  +'<p class="note src">Grundlage: Unterlage '+esc(l.pdf)+' von czechonline.org.</p><nav class="pn">'+(prev?'<a href="#'+prev.id+'">'+ic('back')+esc(prev.de)+'</a>':'<span></span>')+(next?'<a href="#'+next.id+'">'+esc(next.de)+ic('next')+'</a>':'')+'</nav></article>'
  +'<div class="dock"><div class="wrap"><a class="cta" href="'+(tst?'#ueben-'+l.id:nx.href)+'">'+(tst?'Stations-Test: 10 Aufgaben'+(s.runs?'<small>Bestwert '+s.best+' %</small>':''):'In kurzen Schritten lernen<small>Schritt '+(nx.j+1)+' von '+l.nodes.length+'</small>')+'</a></div></div></div>'}
 
+/* words: the sets, one set with its cards, and learning */
+const wnoun=(s,n,dat)=>s.qa?(n===1?'Karte':'Karten'):n===1?'Wort':dat?'Wörtern':'Wörter';
+const wcan=t=>!/^[^aeiouyáéěíóúůý]$/i.test(t)&&(AU.idx?AU.idx[skey(t)]!==undefined:!!(A.v||A.t));
+const wcz=t=>'<b class="cz'+(wcan(t)?'':' ns')+'" lang="cs">'+esc(t)+'</b>';
+const wlab=s=>s.qa?'G':String(s.n+1);
+const tabs=w=>'<nav class="wrap tabs" aria-label="Bereiche"><a class="tab'+(w?'':' on')+'" href="#"'+(w?'':' aria-current="page"')+'><b lang="cs">Gramatika</b><span>Grammatik</span></a><a class="tab'+(w?' on':'')+'" href="#woerter"'+(w?' aria-current="page"':'')+'><b lang="cs">Slovíčka</b><span>Wörter</span></a></nav>';
+function wsave(s,o,prac){P.O[s.id]=Object.assign({d:'b',f:0,p:0},P.O[s.id],o||{},{t:Date.now()});if(prac){const d=day(new Date());if(!P.D.includes(d)){P.D.push(d);if(P.D.length>120)P.D.shift()}}save()}
+/* where to go on: the pass that was touched last, else the first set that still has cards to learn */
+function wnext(){let r=null;for(const s of WS)if(P.R[s.id]&&(!r||((P.O[s.id]||{}).t||0)>((P.O[r.id]||{}).t||0)))r=s;return r||WS.find(s=>wtodo(s).length)||null}
+function wstart(s){if(!P.R[s.id]){const o=wopt(s),td=wtodo(s);if(!td.length)return;const R={n:o.p+1,d:o.d,f:o.f,w:td,b:0,ph:0,q:[],e:[],rp:[],ok:0,er:[]};R.q=wqueue(R);P.R[s.id]=R;wsave(s)}
+ LV=null;go('#lernen-'+s.id)}
+function wreset(s,only){(only||s.w.map((_,i)=>i)).forEach(i=>{wput(s,i,0,'0');wput(s,i,1,'0')});delete P.R[s.id];wsave(s,{p:0})}
+function starBtn(s,i){const f=wfav(s,i);return '<button class="star" type="button" data-star="'+s.id+':'+i+'" aria-pressed="'+f+'" aria-label="'+(f?'Favorit entfernen':'Als Favorit markieren')+'">'+ic('star')+'</button>'}
+function wrow(s,i,all){const c=s.w[i],st=wstat(s,i),sp=s.qa&&s.say&&s.say.includes(i);
+ const tag=st>1?(all?'<span class="wtag g">gelernt</span>':''):st===1?'<span class="wtag">1 von 2</span>':st<0?'<span class="wtag x">zuletzt falsch</span>':'';
+ return '<li class="wr">'+starBtn(s,i)+'<span class="wt">'+(s.qa?'<b>'+esc(c[0])+'</b>':wcz(c[0]))+(sp?wcz(c[1]):'<span class="wd">'+esc(c[1])+'</span>')+'</span>'+tag+'</li>'}
+function setsView(){const tot=WS.reduce((a,s)=>a+s.w.length,0),ln=WS.reduce((a,s)=>a+wlearned(s),0),fv=WS.reduce((a,s)=>a+s.w.filter((_,i)=>wfav(s,i)).length,0),dn=WS.filter(s=>wlearned(s)===s.w.length).length,sk=streak(),nx=wnext(),R=nx&&P.R[nx.id];
+ const rows=WS.map(s=>{const g=wlearned(s),n=s.w.length,ok=g===n,f=s.w.filter((_,i)=>wfav(s,i)).length;
+  return '<li class="st hue'+(ok?' done':s===nx?' cur':'')+'" style="'+hue(s)+'"><a class="sl" href="#set-'+s.id+'"><span class="sr fwd"><span class="node">'+(ok?ic('check'):wlab(s))+'</span><span><span class="nm">'+esc(s.t)+'</span><span class="dn">'+n+' '+wnoun(s,n)+(P.R[s.id]?', Durchgang läuft':'')+(f?', '+f+(f===1?' Favorit':' Favoriten'):'')+'</span></span><span class="sc" aria-label="'+g+' von '+n+' gelernt">'+g+'/'+n+'</span></span></a></li>'}).join('');
+ const card=!nx?'<div class="nextc all"><span class="nk"><span lang="cs">Hotovo</span> <span class="gl">fertig</span></span><b class="disp">Alles gelernt</b><span class="nd">Öffne ein Set, um es von vorn zu lernen.</span></div>'
+  :'<a class="nextc hue" href="#'+(R?'lernen-':'set-')+nx.id+'" style="'+hue(nx)+'"><span class="nk">'+(R?'<span lang="cs">Jedeme dál</span> <span class="gl">weiter geht’s</span>':'<span lang="cs">Další sada</span> <span class="gl">nächstes Set</span>')+'</span><b class="disp">'+esc(nx.t)+'</b><span class="nd">'+(R?'Durchgang '+R.n+', Block '+(R.b+1)+' von '+wblocks(R).length:nx.w.length+' '+wnoun(nx,nx.w.length)+', '+wlearned(nx)+' gelernt')+'</span><span class="go">'+(R?'Weiterlernen':'Set öffnen')+'</span></a>';
+ return '<div class="view"><header class="wrap top"><div class="brand"><span class="badge" aria-hidden="true"><b>Č</b></span><div><h1 class="disp" lang="cs">Linka Č</h1><p class="sub">Tschechisch lernen</p></div></div></header>'+tabs(1)
+ +'<div class="wall" id="wall" data-rows="4" data-max="1040" data-k="w" role="img" aria-label="Fortschrittswand: '+dn+' von '+WS.length+' Sets gelernt"></div>'
+ +'<div class="wrap hg"><div class="hn"><p class="stats"><span><b>'+ln+'</b> von '+tot+' Karten gelernt</span>'+(fv?'<span><b>'+fv+'</b> '+(fv===1?'Favorit':'Favoriten')+'</span>':'')+(sk?'<span>Serie: <b>'+sk+'</b> '+(sk===1?'Tag':'Tage')+'</span>':'')+'</p>'+card+'</div>'
+ +'<div class="rt"><ol class="route">'+rows+'</ol></div>'
+ +'<aside class="hside">'+sndBtn()
+ +'<p class="note">So lernst du: In Runde 1 wählst du die richtige Antwort aus, in Runde 2 schreibst du sie. Was falsch war, kommt in derselben Runde nochmals. Eine Karte gilt als gelernt, wenn sie in zwei Durchgängen in beiden Runden auf Anhieb richtig war. Ein Fehler setzt sie zurück.</p>'
+ +'<p class="note au-y">Tippe auf ein farbiges tschechisches Wort, um es zu hören.</p><p class="note" id="sync">'+(C.ref?SYNC1:SYNC0)+'</p></aside></div></div>'}
+function wcta(s){const o=wopt(s),R=P.R[s.id],td=wtodo(s);
+ if(R)return '<a class="cta" href="#lernen-'+s.id+'">Weiterlernen<small>Durchgang '+R.n+', Block '+(R.b+1)+' von '+wblocks(R).length+'</small></a>';
+ if(!wsel(s).length)return '<button class="cta" type="button" disabled>Erst Favoriten markieren</button>';
+ if(!td.length)return '<button class="cta" type="button" data-again="'+s.id+'">Alles gelernt – von vorn lernen</button>';
+ return '<button class="cta" type="button" data-start="'+s.id+'">Lernen starten<small>Durchgang '+(o.p+1)+': '+td.length+' '+wnoun(s,td.length)+'</small></button>'}
+const WDIR=[['b','Beides','Jede Karte kommt zweimal: einmal wird Tschechisch gezeigt, einmal Deutsch.'],['c','Tschechisch','Du siehst das tschechische Wort und antwortest auf Deutsch.'],['d','Deutsch','Du siehst das deutsche Wort und antwortest auf Tschechisch.']];
+function setView(s){const o=wopt(s),n=s.w.length,all=s.w.map((_,i)=>i),lr=all.filter(i=>wstat(s,i)>1),td=all.filter(i=>wstat(s,i)<2),nf=all.filter(i=>wfav(s,i)).length;
+ return '<div class="view hue" style="'+hue(s)+'"><header class="sign"><div class="wrap"><a class="back" href="#woerter">'+ic('back')+'Alle Sets</a><div class="sg"><span class="sn" aria-hidden="true">'+wlab(s)+'</span><div><h1 class="disp">'+esc(s.t)+'</h1><p class="de">'+n+' '+wnoun(s,n)+', '+lr.length+' gelernt</p></div></div></div></header><nav class="wall" id="wall" data-rows="1" data-max="700" data-k="w" data-cur="'+s.id+'" aria-label="Sets"></nav>'
+ +'<div class="wrap th"><section class="wo"><h2 class="wh">Einstellungen</h2>'
+ +(s.qa?'':'<p class="wlb" id="wdl">Was wird gezeigt?</p><div class="seg" role="radiogroup" aria-labelledby="wdl">'+WDIR.map(x=>'<button type="button" role="radio" data-dir="'+x[0]+'" aria-checked="'+(o.d===x[0])+'">'+x[1]+'</button>').join('')+'</div><p class="note">'+WDIR.find(x=>x[0]===o.d)[2]+'</p>')
+ +'<button class="swt" type="button" role="switch" data-fav="1" aria-checked="'+!!o.f+'"><i aria-hidden="true"></i><span><b>Nur Favoriten lernen</b><small>'+(nf?nf+' mit Stern markiert':'Noch nichts mit Stern markiert')+'</small></span></button>'
+ +(P.R[s.id]?'<p class="note">Ein Durchgang läuft. Wenn du hier etwas änderst, beginnt er von vorn.</p>':'')+'</section>'
+ +'<section><h2 class="wh">Noch lernen <span>'+td.length+'</span></h2>'+(td.length?'<ul class="wl">'+td.map(i=>wrow(s,i)).join('')+'</ul>':'<p class="wnone">Nichts mehr offen: Alles in diesem Set ist gelernt.</p>')+'</section>'
+ +'<section><h2 class="wh">Gelernt <span>'+lr.length+'</span></h2>'+(lr.length?'<ul class="wl">'+lr.map(i=>wrow(s,i)).join('')+'</ul>':'<p class="wnone">Noch nichts. Gelernt ist eine Karte, wenn sie in zwei Durchgängen auf Anhieb richtig war.</p>')+'</section>'
+ +'<p class="note wn2">Der Stern markiert Favoriten.<span class="au-y"> Tippe auf ein farbiges tschechisches Wort, um es zu hören.</span></p><button class="reset" type="button" data-wreset="'+s.id+'">Lernstand dieses Sets zurücksetzen</button></div>'
+ +'<div class="dock"><div class="wrap" id="wcta">'+wcta(s)+'</div></div></div>'}
+
+/* learning: LV is what is on screen; the pass itself lives in P.R and is saved after every answer */
+let LV=null;
+const wlive=s=>{const r=route();return r.v==='lern'&&r.s===s&&!!$('#lv')};
+const wans=(s,cur)=>'<b'+(!s.qa&&cur.d===1?' class="cz ns" lang="cs"':'')+'>'+esc(cur.an)+'</b>';
+const wspk=(s,cur)=>(s.qa?s.say&&s.say.includes(cur.i):cur.d===1)&&wcan(cur.an)?spk(cur.an):'';
+function lernView(s){if(!LV||LV.id!==s.id)LV={id:s.id,cur:null,cp:null,end:null,tm:0};
+ if(LV.end){$('#app').innerHTML=wend(s);return}
+ $('#app').innerHTML='<div class="view hue" id="lv" style="'+hue(s)+'"><div class="qtop"><div class="wrap"><a class="qx" href="#set-'+s.id+'" aria-label="Lernen unterbrechen">'+ic('x')+'</a><div class="bar" id="wbar" aria-hidden="true"></div><span class="qn" id="wqn"></span></div></div><div class="wrap"><div class="card" id="card"></div></div><div class="dock" id="dock" hidden><div class="wrap" id="dockin"></div></div></div>';
+ if(LV.cp)wcp(s);else wdraw(s)}
+function wbar(s){const R=P.R[s.id],el=$('#wbar');if(!R||!el)return;const bl=wblocks(R),ds=wdd(R.d).length;
+ el.innerHTML=bl.map((b,i)=>'<i style="--f:'+(i<R.b?1:i>R.b?0:((R.ph?b.length*ds:0)+b.length*ds-new Set(R.q).size)/(b.length*ds*2)).toFixed(3)+'"></i>').join('');
+ const q=$('#wqn');if(q)q.textContent='Block '+(R.b+1)+'/'+bl.length}
+/* three wrong answers from the same set: alike in shape (a question among questions, a word among words), never a card that could pass for the right one */
+function wopts(s,i,d){const a=s.w[i],sh=t=>[/\?/.test(t)?1:0,Math.min(3,t.trim().split(/\s+/).length)],x=sh(a[1-d]),clash=(p,q)=>wv(p).some(v=>wv(q).includes(v));
+ const c=s.w.map((_,j)=>j).filter(j=>j!==i&&!clash(s.w[j][0],a[0])&&!clash(s.w[j][1],a[1])).map(j=>{const y=sh(s.w[j][1-d]);return[j,(x[0]!==y[0]?3:0)+Math.abs(x[1]-y[1])+Math.random()*1.5]}).sort((p,q)=>p[1]-q[1]).slice(0,3).map(p=>p[0]);
+ return shuffle(c.concat(i))}
+function wdraw(s){const R=P.R[s.id];if(!R)return;clearTimeout(LV.tm);LV.cp=null;
+ /* picked up again after leaving: a wrong written answer that was left open counts as a mistake, a finished round goes on */
+ if(R.pd){delete R.pd;if(R.ph&&R.q.length){wmiss(s,R,R.q[0]);wsave(s)}}
+ if(!R.q.length){if(R.ph){wblockDone(s);return}R.ph=1;R.rp=[];R.q=wqueue(R);wsave(s)}
+ const code=R.q[0],i=code>>1,d=code&1,c=s.w[i],ty=R.ph===1,cza=!s.qa&&d===1;
+ LV.cur={code,i,d,an:c[1-d],ty,done:false,r:null,typed:'',failed:false,gone:false,at:0};wbar(s);
+ const ask=s.qa?(ty?'Schreibe die Antwort':'Was ist die Antwort?'):ty?'Schreibe es auf '+(d?'Tschechisch':'Deutsch'):d?'Wie heisst das auf Tschechisch?':'Was heisst das auf Deutsch?';
+ const top='<div class="kr"><p class="kind">'+(ty?'Runde 2: Schreiben':'Runde 1: Auswählen')+'</p>'+(R.rp.includes(code)?'<p class="kind">Nochmals</p>':'')+starBtn(s,i)+'</div><p class="ask">'+ask+'</p><h2 class="prompt wq">'+wqh(s,i,d)+'</h2>';
+ const card=$('#card'),dock=$('#dock');dock.hidden=true;dock.className='dock';$('#dockin').innerHTML='';
+ if(!ty){LV.cur.o=wopts(s,i,d);card.className='card';
+  card.innerHTML=top+'<div class="opts">'+LV.cur.o.map((j,k)=>'<button class="opt" type="button" data-wo="'+k+'"><span class="kb">'+(k+1)+'</span><span'+(cza?' class="cz ns" lang="cs"':'')+'>'+esc(s.w[j][1-d])+'</span></button>').join('')+'</div>';return}
+ let inp=$('#winp');
+ if(!inp){card.className='card ty';card.innerHTML='<div id="wtop"></div><input class="inp" id="winp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Deine Antwort"><div id="wfb"></div><div class="keys" id="wkeys" role="group" aria-label="Tschechische Buchstaben">'+KEYS.map(ch=>'<button type="button" tabindex="-1" data-wk="'+ch+'">'+ch+'</button>').join('')+'</div>';
+  inp=$('#winp');if(window.matchMedia&&matchMedia('(hover:hover)').matches)inp.focus({preventScroll:true})}
+ $('#wtop').innerHTML=top;inp.value='';inp.className='inp';inp.lang=cza?'cs':'de';inp.placeholder=s.qa?'Antwort':cza?'Auf Tschechisch':'Auf Deutsch';
+ $('#wfb').innerHTML='<div class="wact"><button class="cta" id="wchk" type="button" disabled>Prüfen</button><button class="lnk" id="wshow" type="button">Antwort zeigen</button></div>';$('#wkeys').hidden=!(cza||s.qa)}
+/* progress came in from another device while learning: if the open question is no longer the saved one, show the saved one */
+function wsync(s){const R=P.R[s.id],c=LV&&LV.cur;if(LV&&LV.end)return;if(!R||!c||(!c.done&&(c.code!==R.q[0]||c.ty!==(R.ph===1)))){render();return}
+ const h=document.querySelector('#card .wq');if(h)h.innerHTML=wqh(s,c.i,c.d)}
+/* the word or question that is asked; a Czech word comes with its speaker once the recordings are known */
+const wqh=(s,i,d)=>{const c=s.w[i],czp=!s.qa&&d===0;return '<span>'+(czp?wcz(c[0]):esc(c[d]))+'</span>'+(czp&&wcan(c[0])?spk(c[0]):'')};
+function wsee(el){try{const vv=window.visualViewport,r=el.getBoundingClientRect(),over=r.bottom+10-(vv?vv.offsetTop+vv.height:window.innerHeight);if(over>0)window.scrollBy(0,over)}catch(e){}}
+function wpass(s){const R=P.R[s.id],k=R.q.indexOf(LV.cur.code);delete R.pd;if(k>=0)R.q.splice(k,1);wsave(s,null,1)}
+/* a mistake: the card is no longer clean in this pass, falls back to the start and comes again at the end of the round */
+function wmiss(s,R,code){const i=code>>1;if(!R.e.includes(i))R.e.push(i);wdd(R.d).forEach(d=>wput(s,i,d,'x'));const k=R.q.indexOf(code);if(k>=0){R.q.splice(k,1);R.q.push(code)}if(!R.rp.includes(code))R.rp.push(code)}
+function wfail(s){const R=P.R[s.id],cur=LV.cur;cur.failed=true;delete R.pd;wmiss(s,R,cur.code);wsave(s,null,1)}
+function wpick(s,k){const cur=LV.cur;if(!cur||cur.done||cur.ty||cur.o[k]===undefined)return;if(!P.R[s.id]){render();return}cur.done=true;cur.at=Date.now();const ok=cur.o[k]===cur.i;cur.r=ok?1:0;
+ document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(cur.o[+x.dataset.wo]===cur.i)x.classList.add('ok')});
+ if(ok){sfx('ok');wpass(s);wbar(s);LV.tm=setTimeout(()=>{if(wlive(s))wcont(s)},650);return}
+ const b=document.querySelector('.opt[data-wo="'+k+'"]');if(b)b.classList.add('no');sfx('no');wfail(s);
+ const d=$('#dock');d.hidden=false;d.className='dock fb r0';
+ $('#dockin').innerHTML='<div role="status"><p class="fbt"><span class="fi">'+ic('x')+'</span><span>Nicht ganz</span></p><p class="sol wsol"><span>Richtig ist: '+wans(s,cur)+'</span>'+wspk(s,cur)+'</p><p class="fbs">Die Karte kommt in dieser Runde nochmals.</p><button class="cta" id="wnext" type="button">Weiter</button></div>';
+ if(window.matchMedia&&matchMedia('(hover:hover)').matches)$('#wnext').focus({preventScroll:true})}
+function wtype(s,show){const cur=LV.cur,inp=$('#winp');if(!cur||cur.done||!cur.ty||!inp)return;const v=inp.value;if(!show&&!wn(v))return;if(!P.R[s.id]){render();return}
+ cur.done=true;cur.at=Date.now();cur.typed=v;const r=cur.r=show?0:wcheck(cur.an,v),same=wn(v)===wn(cur.an);
+ if(!show)inp.classList.add(r===1?'ok':r?'mid':'no');sfx(r===1?'ok':r?'mid':'no');
+ const t=r===1?'<span lang="cs">Správně!</span> <small>Richtig</small>':r?'<span lang="cs">Skoro!</span> <small>Fast – achte auf die '+(cur.d&&!s.qa||s.qa?'Akzente':'Umlaute')+'</small>':show?'Die Antwort':'Nicht ganz';
+ $('#wfb').innerHTML='<div class="wfb fb '+(r===1?'r1':r?'rh':'r0')+'" role="status"><p class="fbt"><span class="fi">'+ic(r===1?'check':r?'mid':'x')+'</span><span>'+t+'</span></p>'
+  +(r===1&&same?'':'<p class="sol wsol"><span>'+(r===1?'Ganze Karte: ':show?'':'Richtig ist: ')+wans(s,cur)+'</span>'+wspk(s,cur)+'</p>')
+  +(r===1?'':'<div class="wact"><button class="cta" id="wnext" type="button">Weiter</button>'+(!show||s.qa?'<button class="btn2" id="wover" type="button">'+(show?'Ich wusste es':'Meine Antwort war richtig')+'</button>':'')+'</div>')+'</div>';
+ wsee($('#wfb'));
+ if(r===1){wpass(s);wbar(s);LV.tm=setTimeout(()=>{if(wlive(s))wcont(s)},same?650:1700)}else{P.R[s.id].pd=1;wsave(s)}}
+/* on from an answered question; over: «my answer was right» – the answer counts as right, nothing is held against the card */
+function wcont(s,over){const cur=LV.cur;if(!cur||!cur.done||cur.gone)return;cur.gone=true;clearTimeout(LV.tm);if(!P.R[s.id]){render();return}
+ if(over){sfx('ok');wpass(s)}else if(cur.r!==1&&!cur.failed)wfail(s);
+ const R=P.R[s.id];if(!R)return;
+ if(R.q.length){wdraw(s);return}
+ if(!R.ph){R.ph=1;R.rp=[];R.q=wqueue(R);wsave(s);wdraw(s);window.scrollTo(0,0);return}
+ wblockDone(s)}
+/* a block is through: cards without a mistake move one step on (two clean passes = learnt). The last block ends the pass */
+function wblockDone(s){const R=P.R[s.id],bl=wblocks(R),b=bl[R.b],inp=$('#winp');if(inp)inp.blur();
+ b.forEach(i=>{if(R.e.includes(i)){R.er.push(i);return}R.ok++;wdd(R.d).forEach(d=>{const c=wstr(s)[i*3+d];wput(s,i,d,String(Math.min(2,(c==='x'?0:+c)+1)))})});
+ sfx('end');
+ if(R.b===bl.length-1){LV.end={n:R.n,f:R.f,ok:R.ok,er:R.er.slice(),w:R.w.slice()};LV.cur=null;delete P.R[s.id];wsave(s,{p:R.n},1);render();window.scrollTo(0,0);return}
+ LV.cp={b:R.b,of:bl.length,w:b.slice(),er:b.filter(i=>R.e.includes(i))};R.b++;R.ph=0;R.e=[];R.rp=[];R.q=wqueue(R);wsave(s,null,1);wcp(s);window.scrollTo(0,0)}
+function wcp(s){const cp=LV.cp,n=cp.w.length-cp.er.length,card=$('#card'),qn=$('#wqn');LV.cur=null;wbar(s);if(qn)qn.textContent='Block '+(cp.b+1)+'/'+cp.of;card.className='card';
+ card.innerHTML='<div class="kr"><p class="kind">Block '+(cp.b+1)+' von '+cp.of+' geschafft</p></div><h2 class="prompt">'+(cp.er.length?n+' von '+cp.w.length+' auf Anhieb richtig':'Alles auf Anhieb richtig')+'</h2><p class="hint">'+(cp.er.length?'Mit einem Fehler beginnt eine Karte wieder bei 0 von 2.':'Gelernt ist eine Karte nach zwei Durchgängen ohne Fehler.')+'</p><ul class="wl wcp">'+cp.w.map(i=>wrow(s,i,true)).join('')+'</ul>';
+ const d=$('#dock');d.hidden=false;d.className='dock';$('#dockin').innerHTML='<button class="cta" id="wgo" type="button">Weiter mit Block '+(cp.b+2)+'</button>';
+ if(window.matchMedia&&matchMedia('(hover:hover)').matches)$('#wgo').focus({preventScroll:true})}
+function wend(s){const E=LV.end,t=E.w.length,n=E.ok,td=wtodo(s),pct=n/t;
+ const w=pct>=.9?['Výborně!','Ausgezeichnet.']:pct>=.6?['Dobrá práce!','Gut gemacht.']:['Hotovo!','Durchgang geschafft.'];
+ const date=new Date().toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'});
+ return '<div class="view endv hue" style="'+hue(s)+'"><div class="qtop"><div class="wrap"><a class="qx" href="#set-'+s.id+'" aria-label="Schliessen">'+ic('x')+'</a></div></div>'
+ +'<div class="wrap end"><div class="ticket"><div class="tk-top"><span class="tk-k"><span lang="cs">Jízdenka</span> <span class="gl">Fahrschein</span></span><b class="disp">'+esc(s.t)+'</b><span>Durchgang '+E.n+(E.f?', nur Favoriten':'')+'</span></div>'
+ +'<div class="tk-mid"><p class="big">'+n+'<span>/'+t+'</span></p><p class="tk-w"><b lang="cs">'+w[0]+'</b><span>'+w[1]+' '+n+' von '+t+' '+wnoun(s,t,1)+' auf Anhieb richtig.</span></p></div>'
+ +'<div class="punch" aria-hidden="true">'+E.w.map(i=>'<i'+(E.er.includes(i)?'':' class="r1"')+'></i>').join('')+'</div><div class="tk-cut"></div>'
+ +'<div class="tk-bot"><span>'+wlearned(s)+' von '+s.w.length+' gelernt</span><span>'+date+'</span></div></div>'
+ +(td.length?'':'<p class="wdone">'+(wopt(s).f?'Alle Favoriten dieses Sets sind gelernt.':'Alles in diesem Set ist gelernt.')+'</p>')
+ +'<div class="btns">'+(td.length?'<button class="cta" type="button" data-start="'+s.id+'">Nächster Durchgang: '+td.length+' '+wnoun(s,td.length)+'</button>':'<button class="cta" type="button" data-again="'+s.id+'">Von vorn lernen</button>')
+ +'<a class="btn2" href="#set-'+s.id+'">Zur '+(s.qa?'Kartenliste':'Wortliste')+'</a><a class="btn2" href="#woerter">Alle Sets</a></div>'
+ +(E.er.length?'<h3 class="rv">Noch nicht sicher</h3><p class="note">Hier gab es einen Fehler. Diese '+wnoun(s,2)+' beginnen wieder bei 0 von 2.</p><ul class="wl wcp">'+E.er.map(i=>wrow(s,i,true)).join('')+'</ul>':'')+'</div></div>'}
+function winsert(ch){const inp=$('#winp'),cur=LV&&LV.cur;if(!inp||!cur||cur.done)return;const a=inp.selectionStart==null?inp.value.length:inp.selectionStart,b=inp.selectionEnd==null?a:inp.selectionEnd;
+ inp.value=inp.value.slice(0,a)+ch+inp.value.slice(b);try{inp.setSelectionRange(a+ch.length,a+ch.length)}catch(e){}inp.focus();const c=$('#wchk');if(c)c.disabled=!wn(inp.value)}
+
 /* practice */
 let Q=null,S=null;
 let HASH=location.hash==='#'?'':location.hash;
 function go(h,rep){h=h==='#'?'':h;HASH=h;try{if(rep)location.replace(h||'#');else if(location.hash!==h)location.hash=h}catch(e){}render()}
 function route(){const h=decodeURIComponent(HASH.slice(1));if(!h)return{v:'home'};if(byId[h])return{v:'les',l:byId[h]};
+ if(h==='woerter')return{v:'sets'};
+ const ws=/^(set|lernen)-(.+)$/.exec(h);if(ws&&WBY[ws[2]])return{v:ws[1]==='set'?'set':'lern',s:WBY[ws[2]]};
  if(h.indexOf('ueben-')===0&&byId[h.slice(6)])return{v:'quiz',mode:'les',l:byId[h.slice(6)]};if(h==='mix')return{v:'quiz',mode:'mix'};if(h==='wiederholen')return{v:'quiz',mode:'rev'};
  const m=/^([bw])-(.+)-(\d+)$/.exec(h),l=m&&byId[m[2]];
  if(l&&m[1]==='b'&&l.b[+m[3]])return{v:'quiz',mode:'blk',l,b:l.b[+m[3]]};
@@ -1100,13 +1367,18 @@ function drawEnd(){const t=Q.n0,n=Q.res.slice(0,t).filter(x=>x===1).length,pct=M
 
 let lastKey=null,goSec=null;
 const wro=new ResizeObserver(()=>drawWall());
-function render(){const r=route(),key=HASH||'#',app=$('#app');wro.disconnect();if(r.l)preload(r.l.id);
+function render(){let r=route();if(LV)clearTimeout(LV.tm);
+ /* learning needs a pass that is under way (or its ticket); without one the set itself is shown */
+ if(r.v==='lern'&&!P.R[r.s.id]&&!(LV&&LV.id===r.s.id&&LV.end)){HASH='#set-'+r.s.id;try{location.replace(HASH)}catch(e){}r=route()}
+ const key=HASH||'#',app=$('#app');wro.disconnect();AU.w=!!r.s;if(r.l)preload(r.l.id);if(r.s)preload('w'+r.s.id);
  if(r.v==='home'){app.innerHTML=home();drawWall(true);wro.observe($('#wall'))}
  else if(r.v==='les'){markSeen(r.l);app.innerHTML=lesson(r.l);drawWall(true);wro.observe($('#wall'));
   if(goSec!==null){const g=goSec.split(':'),el=g[0]===r.l.id?$('#sec-'+g[1]):null;goSec=null;if(el){lastKey=key;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();return}}}
+ else if(r.v==='sets'||r.v==='set'){app.innerHTML=r.s?setView(r.s):setsView();drawWall(true);wro.observe($('#wall'))}
+ else if(r.v==='lern')lernView(r.s);
  else{ensureQuiz(r,key);app.innerHTML=quizShell();if(Q.ids.length)drawItem()}
  if(key!==lastKey){lastKey=key;window.scrollTo(0,0)}}
-function refresh(){if(route().v!=='quiz')render()}
+function refresh(){const r=route();if(r.v==='lern')wsync(r.s);else if(r.v!=='quiz')render()}
 window.addEventListener('hashchange',()=>{const h=location.hash==='#'?'':location.hash;if(h!==HASH){HASH=h;render()}});
 /* every link inside the app is handled here, not by the viewer */
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href');if(a.dataset.sec!==undefined)goSec=h.slice(1)+':'+a.dataset.sec;go(h,a.hasAttribute('data-rep'))});
@@ -1114,13 +1386,40 @@ let resetAt=0;
 document.addEventListener('click',e=>{const sb=e.target.closest('[data-say]');if(sb){say(sb.dataset.say);return}
  const sn=e.target.closest('#snd');if(sn){SND.on=!SND.on;try{localStorage.setItem('cz-snd',SND.on?'1':'0')}catch(x){}sn.outerHTML=sndBtn();if(SND.on)sfx('ok');return}
  const sm=e.target.closest('summary');if(sm&&sm.parentNode.dataset.st){const d=sm.parentNode;setTimeout(()=>{OPEN[d.dataset.st]=d.open},0)}
- const rb=e.target.closest('#reset');if(rb){if(Date.now()-resetAt<6000){const rst=Date.now();P=blank();P.rst=rst;save();resetAt=0;render()}else{resetAt=Date.now();rb.textContent='Wirklich alles löschen? Nochmal tippen.'}return}
+ const rb=e.target.closest('#reset');if(rb){if(Date.now()-resetAt<6000){const rst=Date.now();P=blank();P.rst=rst;save();resetAt=0;render()}else{resetAt=Date.now();rb.textContent='Wirklich alles löschen, auch bei den Wörtern? Nochmal tippen.'}return}
  const cz=e.target.closest('.cz');if(cz&&!cz.classList.contains('ns')&&document.documentElement.classList.contains('au')&&!e.target.closest('button,a'))say(cz.textContent)});
 document.addEventListener('keydown',e=>{if(route().v!=='quiz'||!Q||Q.end)return;const tg=e.target;
  if(Q.c<Q.cards){const g=$('#go');if(e.key==='Enter'&&g&&!(tg&&tg.tagName==='BUTTON')){e.preventDefault();g.click()}return}
  if(!S)return;
  if(e.key==='Enter'){if(tg&&tg.tagName==='BUTTON')return;if(S.done){e.preventDefault();next()}else if(S.t==='i'||S.t==='o'){e.preventDefault();check()}return}
  if(!S.done&&(S.t==='m'||S.t==='c')&&/^[1-9]$/.test(e.key)&&!(tg&&tg.tagName==='INPUT')){const b=document.querySelector('.opt[data-o="'+(+e.key-1)+'"]');if(b)b.click()}});
+/* words: taps and keys. A second tap within six seconds confirms a reset */
+let wAsk='',wAskAt=0;
+const wsure=(k,el,txt)=>{if(wAsk===k&&Date.now()-wAskAt<6000){wAsk='';return true}wAsk=k;wAskAt=Date.now();el.textContent=txt;return false};
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let el;
+ if((el=t.closest('[data-star]'))){const a=el.dataset.star.split(':'),s=WBY[a[0]],i=+a[1];if(!s||!s.w[i])return;wput(s,i,2,wfav(s,i)?'0':'1');wsave(s);
+  if(route().v==='set'){render();const b=document.querySelector('[data-star="'+el.dataset.star+'"]');if(b)b.focus({preventScroll:true})}else el.outerHTML=starBtn(s,i);return}
+ if((el=t.closest('[data-dir],[data-fav]'))){const r=route();if(r.v!=='set')return;const s=r.s,o=wopt(s),dir=el.dataset.dir;if(dir===o.d)return;delete P.R[s.id];wsave(s,dir?{d:dir}:{f:o.f?0:1});render();
+  const b=document.querySelector(dir?'[data-dir="'+dir+'"]':'[data-fav]');if(b)b.focus({preventScroll:true});return}
+ if((el=t.closest('[data-start]'))){const s=WBY[el.dataset.start];if(s)wstart(s);return}
+ if((el=t.closest('[data-again]'))){const s=WBY[el.dataset.again];if(s&&wsure('a'+s.id,el,'Lernstand löschen und neu lernen? Nochmal tippen.')){wreset(s,wsel(s));wstart(s)}return}
+ if((el=t.closest('[data-wreset]'))){const s=WBY[el.dataset.wreset];if(s&&wsure('r'+s.id,el,'Wirklich zurücksetzen? Nochmal tippen.')){wreset(s);render()}return}
+ const r=route();if(r.v!=='lern'||!LV)return;const s=r.s;
+ if((el=t.closest('[data-wo]'))){wpick(s,+el.dataset.wo);return}
+ if((el=t.closest('[data-wk]'))){winsert(el.dataset.wk);return}
+ if(t.closest('#wchk')){wtype(s);return}
+ if(t.closest('#wshow')){wtype(s,true);return}
+ if(t.closest('#wnext')){wcont(s);return}
+ if(t.closest('#wover')){wcont(s,true);return}
+ if(t.closest('#wgo')){LV.cp=null;wdraw(s);window.scrollTo(0,0)}});
+/* while writing, a tap on a button must not take the cursor out of the field: the keyboard stays open from one card to the next */
+document.addEventListener('mousedown',e=>{if($('#winp')&&e.target.closest&&e.target.closest('#wfb button,#wkeys button,#wtop button'))e.preventDefault()});
+document.addEventListener('input',e=>{if(e.target.id!=='winp')return;const cur=LV&&LV.cur;if(cur&&cur.done){e.target.value=cur.typed;return}const c=$('#wchk');if(c)c.disabled=!wn(e.target.value)});
+document.addEventListener('keydown',e=>{const r=route();if(r.v!=='lern'||!LV||LV.end)return;const s=r.s,cur=LV.cur,tg=e.target,btn=tg&&tg.tagName==='BUTTON';
+ if(LV.cp){if(e.key==='Enter'&&!btn){e.preventDefault();const g=$('#wgo');if(g)g.click()}return}
+ if(!cur)return;
+ if(e.key==='Enter'){if(btn)return;e.preventDefault();if(!cur.done){if(cur.ty)wtype(s)}else if(cur.r===1||Date.now()-cur.at>400)wcont(s);return}
+ if(!cur.done&&!cur.ty&&/^[1-4]$/.test(e.key)&&!(tg&&tg.tagName==='INPUT'))wpick(s,+e.key-1)});
 const H=window.claude&&window.claude.hot;
 function start(data){try{const q=data&&data.Q;if(q&&Array.isArray(q.ids)&&q.ids.every(getItem)&&Array.isArray(q.res)){q.n0=q.n0||q.ids.length;q.own=q.own||0;q.c=q.c||0;q.cards=q.cards||0;const l=byId[q.lid];if(q.mode!=='blk'||(l&&l.b[q.bn]&&l.b[q.bn].cards.length===q.cards))Q=q}}catch(e){}
  try{if(H&&typeof H.snapshot==='function')H.snapshot(()=>({Q:Q}))}catch(e){}

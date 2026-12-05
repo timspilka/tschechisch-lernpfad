@@ -2,6 +2,8 @@
 
 Lern-App für Anfänger: 12 Grammatik-Stationen, aufgeteilt in 68 kurze Schritte mit Wiederholungen, mit tschechischer Aussprache zum Antippen.
 
+Dazu 13 Wörter-Sets (348 Karten) mit Lernmodus: erst auswählen, dann schreiben, in beide Richtungen, mit Favoriten.
+
 **App öffnen:** https://timspilka.github.io/tschechisch-lernpfad/
 
 - Inhalte nach den Grammatik-Unterlagen von [czechonline.org](https://www.czechonline.org) (Projekt CZECH ONLINE).
