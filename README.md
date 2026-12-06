@@ -2,7 +2,7 @@
 
 Lern-App für Anfänger: 12 Grammatik-Stationen, aufgeteilt in 68 kurze Schritte mit Wiederholungen, mit tschechischer Aussprache zum Antippen.
 
-Dazu 13 Wörter-Sets (348 Karten) mit Lernmodus: erst auswählen, dann schreiben, in beide Richtungen, mit Favoriten.
+Dazu 13 Wörter-Sets (348 Karten) mit Lernmodus: erst auswählen, dann schreiben, in beide Richtungen. Karten mit Stern lassen sich als eigenes Set «Favoriten» lernen.
 
 **App öffnen:** https://timspilka.github.io/tschechisch-lernpfad/
 
