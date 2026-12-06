@@ -1323,6 +1323,8 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
 let Q=null,S=null;
 let HASH=location.hash==='#'?'':location.hash;
 function go(h,rep){h=h==='#'?'':h;HASH=h;try{if(rep)location.replace(h||'#');else if(location.hash!==h)location.hash=h}catch(e){}render()}
+/* the Android app calls this for its back key: one level up; false on the start page, where the app closes */
+window.__back=()=>{const r=route();if(r.v==='home')return false;go(r.v==='lern'?'#set-'+r.s.id:r.v==='set'?'#woerter':'#');return true};
 function route(){const h=decodeURIComponent(HASH.slice(1));if(!h)return{v:'home'};if(byId[h])return{v:'les',l:byId[h]};
  if(h==='woerter')return{v:'sets'};
  const ws=/^(set|lernen)-(.+)$/.exec(h);if(ws&&WBY[ws[2]])return{v:ws[1]==='set'?'set':'lern',s:WBY[ws[2]]};
