@@ -325,6 +325,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 .swt[aria-checked=true] i{background:var(--c)}
 .swt[aria-checked=true] i::after{transform:translateX(18px)}
 .favc{margin-bottom:26px}
+.wrevb{display:block;width:100%;margin-top:10px;font:inherit;font-weight:650;cursor:pointer;text-align:center}
+.wrevb small{display:block;font-size:13px;font-weight:400;opacity:.8}
 .favc .ti{border-radius:50%;background:var(--c);color:#fff}
 .favc .ti .ic,.sn .ic{fill:currentColor}
 .favc .sc{margin-left:auto;padding-left:8px}
@@ -966,7 +968,10 @@ const FAV={id:'fav',t:'Favoriten',fav:1,c:'#b45309',l:'#fbbf24',w:[]};
 WS.forEach((s,n)=>s.w.forEach((c,i)=>{FAV.w[n*100+i]=c}));WBY.fav=FAV;
 const WALL=WS.concat(FAV);
 /* wh: the set a card belongs to and its number there; wq: a question-and-answer card, which is only ever asked question first */
-const wh=(s,i)=>s.fav?[WS[i/100|0],i%100]:[s,i];
+const wh=(s,i)=>s.rv?wh(s.base,i):s.fav?[WS[i/100|0],i%100]:[s,i];
+/* Repetieren: a set seen through wrv() is only written from memory, all of its cards, and nothing that happens there is kept – no state of a card changes.
+   It reads everything from its set (s.base) and has a pass slot of its own (rv-<id>), so a learning pass under way stays untouched */
+const wrv=s=>s._rv||(s._rv=Object.assign(Object.create(s),{id:'rv-'+s.id,bid:s.id,rv:1,base:s}));
 const wq=(s,i)=>!!(s.fav?WS[i/100|0].qa:s.qa);
 /* written answers: capitals, punctuation and «…» do not count, and what a card puts in brackets may be left out. Everything else has to be there, letter for letter */
 const wn=s=>String(s).normalize('NFC').toLowerCase().replace(/ß/g,'ss').replace(/['’‘`´]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -978,12 +983,12 @@ const WV=new Map(),wv=t=>WV.get(t)||(WV.set(t,wvars(t)),WV.get(t));
 const wcheck=(t,typed)=>{const v=wn(typed),a=wv(t);return !v?0:a.includes(v)?1:a.some(x=>strip(x)===strip(v))?.5:0};
 const wdd=d=>d==='b'?[0,1]:d==='c'?[0]:[1];
 const wg=()=>{const g=P.G||{};return{a:g.a?1:0,m:g.m?1:0}};
-const wopt=s=>{const o=P.O[s.id]||{};return{d:s.qa?'c':o.d==='c'||o.d==='d'?o.d:'b',f:o.f?1:0,p:+o.p||0}};
+const wopt=s=>{if(s.rv)return wopt(s.base);const o=P.O[s.id]||{};return{d:s.qa?'c':o.d==='c'||o.d==='d'?o.d:'b',f:o.f?1:0,p:+o.p||0}};
 const wstr=s=>{const n=s.w.length*3,z=P.W[s.id]||'';return z.length===n?z:z.slice(0,n).padEnd(n,'0')};
 const wch=(s,i,k)=>{const[h,j]=wh(s,i);return wstr(h)[j*3+k]};
 const wfav=(s,i)=>wch(s,i,2)==='1';
 /* written into the card's own set; from the favourites that set is marked as touched, so that it wins when two devices are brought together */
-function wput(s,i,k,ch){const[h,j]=wh(s,i),z=wstr(h),p=j*3+k;P.W[h.id]=z.slice(0,p)+ch+z.slice(p+1);if(s.fav)P.O[h.id]=Object.assign({d:'b',f:0,p:0},P.O[h.id],{t:Date.now()})}
+function wput(s,i,k,ch){if(s.rv)return;const[h,j]=wh(s,i),z=wstr(h),p=j*3+k;P.W[h.id]=z.slice(0,p)+ch+z.slice(p+1);if(s.fav)P.O[h.id]=Object.assign({d:'b',f:0,p:0},P.O[h.id],{t:Date.now()})}
 /* the sides of a card that are asked when d is what is shown */
 const wsd=(s,i,d)=>wq(s,i)?[0]:wdd(d);
 /* a card's state for the sides that are asked at the moment: -1 missed last time, 0 new, 1 one clean pass, 2 learnt */
@@ -1155,12 +1160,14 @@ const wcan=t=>!/^[^aeiouyáéěíóúůý]$/i.test(t)&&(AU.idx?AU.idx[skey(t)]!=
 const wcz=t=>'<b class="cz'+(wcan(t)?'':' ns')+'" lang="cs">'+esc(t)+'</b>';
 const wlab=s=>s.qa?'G':String(s.n+1);
 const tabs=w=>'<nav class="wrap tabs" aria-label="Bereiche"><a class="tab'+(w?'':' on')+'" href="#"'+(w?'':' aria-current="page"')+'><b lang="cs">Gramatika</b><span>Grammatik</span></a><a class="tab'+(w?' on':'')+'" href="#woerter"'+(w?' aria-current="page"':'')+'><b lang="cs">Slovíčka</b><span>Wörter</span></a></nav>';
-function wsave(s,o,prac){P.O[s.id]=Object.assign({d:'b',f:0,p:0},P.O[s.id],o||{},{t:Date.now()});if(prac){const d=day(new Date());if(!P.D.includes(d)){P.D.push(d);if(P.D.length>120)P.D.shift()}}save()}
+function wsave(s,o,prac){if(!s.rv)P.O[s.id]=Object.assign({d:'b',f:0,p:0},P.O[s.id],o||{},{t:Date.now()});if(prac){const d=day(new Date());if(!P.D.includes(d)){P.D.push(d);if(P.D.length>120)P.D.shift()}}save()}
 /* where to go on: the pass that was touched last, else the first set that still has cards to learn */
 function wnext(){let r=null;for(const s of WALL)if(P.R[s.id]&&(!r||((P.O[s.id]||{}).t||0)>((P.O[r.id]||{}).t||0)))r=s;return r||WS.find(s=>wtodo(s).length)||null}
 function wstart(s){if(!P.R[s.id]){const o=wopt(s),td=wtodo(s);if(!td.length)return;const R={n:o.p+1,d:o.d,f:o.f,w:wg().m?shuffle(td):td,b:0,ph:0,q:[],e:[],rp:[],ok:0,er:[]};R.q=wqueue(R,s);P.R[s.id]=R;wsave(s)}
  LV=null;go('#lernen-'+s.id)}
 /* «Wörter mischen» switched while passes are under way: what is still to come is mixed, or put back in the order of the set. A block in which an answer was given stays as it is */
+/* Repetieren: every card of the set (of the favourites: every starred one), written only, in one pass that leaves no trace */
+function wreview(s){const rs=wrv(s),all=s.fav?wsel(s):wids(s);if(!all.length)return;const R={n:1,d:wopt(s).d,f:0,w:wg().m?shuffle(all):all,b:0,ph:1,q:[],e:[],rp:[],ok:0,er:[]};R.q=wqueue(R,rs);P.R[rs.id]=R;LV=null;go('#repetieren-'+s.id)}
 function wremix(){const m=wg().m;for(const s of WALL){const R=P.R[s.id];if(!R)continue;const bl=wblocks(R),fresh=!R.ph&&!R.e.length&&!R.rp.length&&R.q.length===wqn(s,R,bl[R.b]),
   n=bl.slice(0,R.b+(fresh?0:1)).reduce((a,b)=>a+b.length,0),rest=R.w.slice(n);if(rest.length<2)continue;
  R.w=R.w.slice(0,n).concat(m?shuffle(rest):rest.sort((a,b)=>a-b));if(fresh)R.q=wqueue(R,s);wsave(s)}}
@@ -1187,6 +1194,7 @@ function wcta(s){const o=wopt(s),R=P.R[s.id],td=wtodo(s);
  if(!wsel(s).length)return '<button class="cta" type="button" disabled>Erst Favoriten markieren</button>';
  if(!td.length)return '<button class="cta" type="button" data-again="'+s.id+'">Alles gelernt – von vorn lernen</button>';
  return '<button class="cta" type="button" data-start="'+s.id+'">Lernen starten<small>Durchgang '+(o.p+1)+': '+td.length+' '+wnoun(s,td.length)+'</small></button>'}
+const wrevb=s=>{const n=wsize(s);return n?'<button class="btn2 wrevb" type="button" data-rev="'+s.id+'">Repetieren<small>Alle '+n+' '+wnoun(s,n)+' nur schreiben, ohne Wertung</small></button>':''};
 const WDIR=[['b','Beides','Jede Karte kommt zweimal: einmal wird Tschechisch gezeigt, einmal Deutsch.'],['c','Tschechisch','Du siehst das tschechische Wort und antwortest auf Deutsch.'],['d','Deutsch','Du siehst das deutsche Wort und antwortest auf Tschechisch.']];
 function setView(s){const o=wopt(s),g=wg(),all=s.fav?wsel(s):wids(s),n=all.length,lr=all.filter(i=>wstat(s,i)>1),td=all.filter(i=>wstat(s,i)<2),nf=all.filter(i=>wfav(s,i)).length;
  return '<div class="view hue" style="'+hue(s)+'"><header class="sign"><div class="wrap"><a class="back" href="#woerter">'+ic('back')+'Alle Sets</a><div class="sg"><span class="sn" aria-hidden="true">'+(s.fav?ic('star'):wlab(s))+'</span><div><h1 class="disp">'+esc(s.t)+'</h1><p class="de">'+n+' '+wnoun(s,n)+(s.fav?' aus allen Sets':'')+', '+lr.length+' gelernt</p></div></div></div></header><nav class="wall" id="wall" data-rows="1" data-max="700" data-k="w" data-cur="'+s.id+'" aria-label="Sets"></nav>'
@@ -1200,7 +1208,7 @@ function setView(s){const o=wopt(s),g=wg(),all=s.fav?wsel(s):wids(s),n=all.lengt
  +'<section><h2 class="wh">Noch lernen <span>'+td.length+'</span></h2>'+(td.length?'<ul class="wl">'+td.map(i=>wrow(s,i)).join('')+'</ul>':'<p class="wnone">'+(s.fav&&!n?'Noch keine Favoriten. Tippe in einem Set auf den Stern neben einer Karte, dann kannst du sie hier lernen.':s.fav?'Nichts mehr offen: Alle Favoriten sind gelernt.':'Nichts mehr offen: Alles in diesem Set ist gelernt.')+'</p>')+'</section>'
  +'<section><h2 class="wh">Gelernt <span>'+lr.length+'</span></h2>'+(lr.length?'<ul class="wl">'+lr.map(i=>wrow(s,i)).join('')+'</ul>':'<p class="wnone">Noch nichts. Gelernt ist eine Karte, wenn sie in zwei Durchgängen auf Anhieb richtig war.</p>')+'</section>'
  +'<p class="note wn2">'+(s.fav?'Ohne Stern gehört eine Karte nicht mehr zu den Favoriten.':'Der Stern markiert Favoriten.')+'<span class="au-y"> Tippe auf ein farbiges tschechisches Wort, um es zu hören.</span></p><button class="reset" type="button" data-wreset="'+s.id+'">'+(s.fav?'Lernstand der Favoriten zurücksetzen':'Lernstand dieses Sets zurücksetzen')+'</button></div>'
- +'<div class="dock"><div class="wrap" id="wcta">'+wcta(s)+'</div></div></div>'}
+ +'<div class="dock"><div class="wrap" id="wcta">'+wcta(s)+wrevb(s)+'</div></div></div>'}
 
 /* learning: LV is what is on screen; the pass itself lives in P.R and is saved after every answer */
 let LV=null,GEST=false;
@@ -1212,7 +1220,7 @@ const wczan=cur=>(cur.qa?!!cur.h.say&&cur.h.say.includes(cur.j):cur.d===1)&&wcan
 const wspk=(s,cur)=>wczan(cur)?spk(cur.an):'';
 function lernView(s){if(!LV||LV.id!==s.id)LV={id:s.id,cur:null,cp:null,end:null,tm:0};
  if(LV.end){$('#app').innerHTML=wend(s);return}
- $('#app').innerHTML='<div class="view hue" id="lv" style="'+hue(s)+'"><div class="qtop"><div class="wrap"><a class="qx" href="#set-'+s.id+'" aria-label="Lernen unterbrechen">'+ic('x')+'</a><div class="bar" id="wbar" aria-hidden="true"></div><span class="qn" id="wqn"></span></div></div><div class="wrap"><div class="card" id="card"></div></div><div class="dock" id="dock" hidden><div class="wrap" id="dockin"></div></div></div>';
+ $('#app').innerHTML='<div class="view hue" id="lv" style="'+hue(s)+'"><div class="qtop"><div class="wrap"><a class="qx" href="#set-'+(s.bid||s.id)+'" aria-label="Lernen unterbrechen">'+ic('x')+'</a><div class="bar" id="wbar" aria-hidden="true"></div><span class="qn" id="wqn"></span></div></div><div class="wrap"><div class="card" id="card"></div></div><div class="dock" id="dock" hidden><div class="wrap" id="dockin"></div></div></div>';
  if(LV.cp)wcp(s);else wdraw(s)}
 function wbar(s){const R=P.R[s.id],el=$('#wbar');if(!R||!el)return;const bl=wblocks(R);
  el.innerHTML=bl.map((b,i)=>{const t=wqn(s,R,b);return '<i style="--f:'+(i<R.b?1:i>R.b?0:((R.ph?t:0)+t-new Set(R.q).size)/(t*2)).toFixed(3)+'"></i>'}).join('');
@@ -1229,7 +1237,7 @@ function wdraw(s){const R=P.R[s.id];if(!R)return;clearTimeout(LV.tm);LV.cp=null;
  LV.cur={code,i,d,an:c[1-d],ty,qa,h,j,done:false,r:null,typed:'',failed:false,gone:false,at:0};wbar(s);
  if(wg().a){hush();if(!qa&&d===0&&GEST&&wcan(c[0]))say(c[0])}
  const ask=qa?(ty?'Schreibe die Antwort':'Was ist die Antwort?'):ty?'Schreibe es auf '+(d?'Tschechisch':'Deutsch'):d?'Wie heisst das auf Tschechisch?':'Was heisst das auf Deutsch?';
- const top='<div class="kr"><p class="kind">'+(ty?'Runde 2: Schreiben':'Runde 1: Auswählen')+'</p>'+(R.rp.includes(code)?'<p class="kind">Nochmals</p>':'')+starBtn(s,i)+'</div><p class="ask">'+ask+'</p><h2 class="prompt wq">'+wqh(s,i,d)+'</h2>';
+ const top='<div class="kr"><p class="kind">'+(s.rv?'Repetieren':ty?'Runde 2: Schreiben':'Runde 1: Auswählen')+'</p>'+(R.rp.includes(code)?'<p class="kind">Nochmals</p>':'')+starBtn(s,i)+'</div><p class="ask">'+ask+'</p><h2 class="prompt wq">'+wqh(s,i,d)+'</h2>';
  const card=$('#card'),dock=$('#dock');dock.hidden=true;dock.className='dock';$('#dockin').innerHTML='';
  if(!ty){LV.cur.o=wopts(s,i,d);card.className='card';
   card.innerHTML=top+'<div class="opts">'+LV.cur.o.map((j,k)=>'<button class="opt" type="button" data-wo="'+k+'"><span class="kb">'+(k+1)+'</span><span'+(cza?' class="cz ns" lang="cs"':'')+'>'+esc(s.w[j][1-d])+'</span></button>').join('')+'</div>';return}
@@ -1282,23 +1290,23 @@ function wblockDone(s){const R=P.R[s.id],bl=wblocks(R),b=bl[R.b],inp=$('#winp');
  b.forEach(i=>{if(R.e.includes(i)){R.er.push(i);return}R.ok++;wsd(s,i,R.d).forEach(d=>{const c=wch(s,i,d);wput(s,i,d,String(Math.min(2,(c==='x'?0:+c)+1)))})});
  sfx('end');
  if(R.b===bl.length-1){LV.end={n:R.n,f:R.f,ok:R.ok,er:R.er.slice(),w:R.w.slice()};LV.cur=null;delete P.R[s.id];wsave(s,{p:R.n},1);render();window.scrollTo(0,0);return}
- LV.cp={b:R.b,of:bl.length,w:b.slice(),er:b.filter(i=>R.e.includes(i))};R.b++;R.ph=0;R.e=[];R.rp=[];R.q=wqueue(R,s);wsave(s,null,1);wcp(s);window.scrollTo(0,0)}
+ LV.cp={b:R.b,of:bl.length,w:b.slice(),er:b.filter(i=>R.e.includes(i))};R.b++;R.ph=s.rv?1:0;R.e=[];R.rp=[];R.q=wqueue(R,s);wsave(s,null,1);wcp(s);window.scrollTo(0,0)}
 function wcp(s){const cp=LV.cp,n=cp.w.length-cp.er.length,card=$('#card'),qn=$('#wqn');LV.cur=null;wbar(s);if(qn)qn.textContent='Block '+(cp.b+1)+'/'+cp.of;card.className='card';
- card.innerHTML='<div class="kr"><p class="kind">Block '+(cp.b+1)+' von '+cp.of+' geschafft</p></div><h2 class="prompt">'+(cp.er.length?n+' von '+cp.w.length+' auf Anhieb richtig':'Alles auf Anhieb richtig')+'</h2><p class="hint">'+(cp.er.length?'Mit einem Fehler beginnt eine Karte wieder bei 0 von 2.':'Gelernt ist eine Karte nach zwei Durchgängen ohne Fehler.')+'</p><ul class="wl wcp">'+cp.w.map(i=>wrow(s,i,true)).join('')+'</ul>';
+ card.innerHTML='<div class="kr"><p class="kind">Block '+(cp.b+1)+' von '+cp.of+' geschafft</p></div><h2 class="prompt">'+(cp.er.length?n+' von '+cp.w.length+' auf Anhieb richtig':'Alles auf Anhieb richtig')+'</h2><p class="hint">'+(s.rv?'Repetieren ändert den Lernstand nicht.':cp.er.length?'Mit einem Fehler beginnt eine Karte wieder bei 0 von 2.':'Gelernt ist eine Karte nach zwei Durchgängen ohne Fehler.')+'</p><ul class="wl wcp">'+cp.w.map(i=>wrow(s,i,true)).join('')+'</ul>';
  const d=$('#dock');d.hidden=false;d.className='dock';$('#dockin').innerHTML='<button class="cta" id="wgo" type="button">Weiter mit Block '+(cp.b+2)+'</button>';
  if(window.matchMedia&&matchMedia('(hover:hover)').matches)$('#wgo').focus({preventScroll:true})}
 function wend(s){const E=LV.end,t=E.w.length,n=E.ok,td=wtodo(s),pct=n/t;
  const w=pct>=.9?['Výborně!','Ausgezeichnet.']:pct>=.6?['Dobrá práce!','Gut gemacht.']:['Hotovo!','Durchgang geschafft.'];
  const date=new Date().toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'});
- return '<div class="view endv hue" style="'+hue(s)+'"><div class="qtop"><div class="wrap"><a class="qx" href="#set-'+s.id+'" aria-label="Schliessen">'+ic('x')+'</a></div></div>'
- +'<div class="wrap end"><div class="ticket"><div class="tk-top"><span class="tk-k"><span lang="cs">Jízdenka</span> <span class="gl">Fahrschein</span></span><b class="disp">'+esc(s.t)+'</b><span>Durchgang '+E.n+(E.f?', nur Favoriten':'')+'</span></div>'
+ return '<div class="view endv hue" style="'+hue(s)+'"><div class="qtop"><div class="wrap"><a class="qx" href="#set-'+(s.bid||s.id)+'" aria-label="Schliessen">'+ic('x')+'</a></div></div>'
+ +'<div class="wrap end"><div class="ticket"><div class="tk-top"><span class="tk-k"><span lang="cs">Jízdenka</span> <span class="gl">Fahrschein</span></span><b class="disp">'+esc(s.t)+'</b><span>'+(s.rv?'Repetieren':'Durchgang '+E.n+(E.f?', nur Favoriten':''))+'</span></div>'
  +'<div class="tk-mid"><p class="big">'+n+'<span>/'+t+'</span></p><p class="tk-w"><b lang="cs">'+w[0]+'</b><span>'+w[1]+' '+n+' von '+t+' '+wnoun(s,t,1)+' auf Anhieb richtig.</span></p></div>'
  +'<div class="punch" aria-hidden="true">'+E.w.map(i=>'<i'+(E.er.includes(i)?'':' class="r1"')+'></i>').join('')+'</div><div class="tk-cut"></div>'
  +'<div class="tk-bot"><span>'+wlearned(s)+' von '+wsize(s)+' gelernt</span><span>'+date+'</span></div></div>'
  +(td.length?'':'<p class="wdone">'+(s.fav?'Alle Favoriten sind gelernt.':wopt(s).f?'Alle Favoriten dieses Sets sind gelernt.':'Alles in diesem Set ist gelernt.')+'</p>')
- +'<div class="btns">'+(td.length?'<button class="cta" type="button" data-start="'+s.id+'">Nächster Durchgang: '+td.length+' '+wnoun(s,td.length)+'</button>':'<button class="cta" type="button" data-again="'+s.id+'">Von vorn lernen</button>')
- +'<a class="btn2" href="#set-'+s.id+'">Zur '+(s.qa||s.fav?'Kartenliste':'Wortliste')+'</a><a class="btn2" href="#woerter">Alle Sets</a></div>'
- +(E.er.length?'<h3 class="rv">Noch nicht sicher</h3><p class="note">Hier gab es einen Fehler. Diese '+wnoun(s,2)+' beginnen wieder bei 0 von 2.</p><ul class="wl wcp">'+E.er.map(i=>wrow(s,i,true)).join('')+'</ul>':'')+'</div></div>'}
+ +'<div class="btns">'+(s.rv?'<button class="cta" type="button" data-rev="'+s.bid+'">Nochmals repetieren</button>':td.length?'<button class="cta" type="button" data-start="'+s.id+'">Nächster Durchgang: '+td.length+' '+wnoun(s,td.length)+'</button>':'<button class="cta" type="button" data-again="'+s.id+'">Von vorn lernen</button>')
+ +'<a class="btn2" href="#set-'+(s.bid||s.id)+'">Zur '+(s.qa||s.fav?'Kartenliste':'Wortliste')+'</a><a class="btn2" href="#woerter">Alle Sets</a></div>'
+ +(E.er.length?'<h3 class="rv">Noch nicht sicher</h3><p class="note">'+(s.rv?'Hier gab es einen Fehler. Am Lernstand ändert das nichts.':'Hier gab es einen Fehler. Diese '+wnoun(s,2)+' beginnen wieder bei 0 von 2.')+'</p><ul class="wl wcp">'+E.er.map(i=>wrow(s,i,true)).join('')+'</ul>':'')+'</div></div>'}
 function winsert(ch){const inp=$('#winp'),cur=LV&&LV.cur;if(!inp||!cur||cur.done)return;const a=inp.selectionStart==null?inp.value.length:inp.selectionStart,b=inp.selectionEnd==null?a:inp.selectionEnd;
  inp.value=inp.value.slice(0,a)+ch+inp.value.slice(b);try{inp.setSelectionRange(a+ch.length,a+ch.length)}catch(e){}inp.focus();const c=$('#wchk');if(c)c.disabled=!wn(inp.value)}
 
@@ -1324,10 +1332,10 @@ let Q=null,S=null;
 let HASH=location.hash==='#'?'':location.hash;
 function go(h,rep){h=h==='#'?'':h;HASH=h;try{if(rep)location.replace(h||'#');else if(location.hash!==h)location.hash=h}catch(e){}render()}
 /* the Android app calls this for its back key: one level up; false on the start page, where the app closes */
-window.__back=()=>{const r=route();if(r.v==='home')return false;go(r.v==='lern'?'#set-'+r.s.id:r.v==='set'?'#woerter':'#');return true};
+window.__back=()=>{const r=route();if(r.v==='home')return false;go(r.v==='lern'?'#set-'+(r.s.bid||r.s.id):r.v==='set'?'#woerter':'#');return true};
 function route(){const h=decodeURIComponent(HASH.slice(1));if(!h)return{v:'home'};if(byId[h])return{v:'les',l:byId[h]};
  if(h==='woerter')return{v:'sets'};
- const ws=/^(set|lernen)-(.+)$/.exec(h);if(ws&&WBY[ws[2]])return{v:ws[1]==='set'?'set':'lern',s:WBY[ws[2]]};
+ const ws=/^(set|lernen|repetieren)-(.+)$/.exec(h);if(ws&&WBY[ws[2]])return{v:ws[1]==='set'?'set':'lern',s:ws[1]==='repetieren'?wrv(WBY[ws[2]]):WBY[ws[2]]};
  if(h.indexOf('ueben-')===0&&byId[h.slice(6)])return{v:'quiz',mode:'les',l:byId[h.slice(6)]};if(h==='mix')return{v:'quiz',mode:'mix'};if(h==='wiederholen')return{v:'quiz',mode:'rev'};
  const m=/^([bw])-(.+)-(\d+)$/.exec(h),l=m&&byId[m[2]];
  if(l&&m[1]==='b'&&l.b[+m[3]])return{v:'quiz',mode:'blk',l,b:l.b[+m[3]]};
@@ -1447,8 +1455,8 @@ let lastKey=null,goSec=null;
 const wro=new ResizeObserver(()=>drawWall());
 function render(){let r=route();if(LV)clearTimeout(LV.tm);
  /* learning needs a pass that is under way (or its ticket); without one the set itself is shown */
- if(r.v==='lern'&&!P.R[r.s.id]&&!(LV&&LV.id===r.s.id&&LV.end)){HASH='#set-'+r.s.id;try{location.replace(HASH)}catch(e){}r=route()}
- const key=HASH||'#',app=$('#app');wro.disconnect();AU.w=!!r.s;if(r.l)preload(r.l.id);if(r.s)(r.s.fav?[...new Set(wsel(FAV).map(i=>WS[i/100|0].id))]:[r.s.id]).forEach(x=>preload('w'+x));
+ if(r.v==='lern'&&!P.R[r.s.id]&&!(LV&&LV.id===r.s.id&&LV.end)){HASH='#set-'+(r.s.bid||r.s.id);try{location.replace(HASH)}catch(e){}r=route()}
+ const key=HASH||'#',app=$('#app');wro.disconnect();AU.w=!!r.s;if(r.l)preload(r.l.id);if(r.s)(r.s.fav?[...new Set(wsel(FAV).map(i=>WS[i/100|0].id))]:[r.s.bid||r.s.id]).forEach(x=>preload('w'+x));
  if(r.v==='home'){app.innerHTML=home();drawWall(true);wro.observe($('#wall'))}
  else if(r.v==='les'){markSeen(r.l);app.innerHTML=lesson(r.l);drawWall(true);wro.observe($('#wall'));
   if(goSec!==null){const g=goSec.split(':'),el=g[0]===r.l.id?$('#sec-'+g[1]):null;goSec=null;if(el){lastKey=key;if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();return}}}
@@ -1482,6 +1490,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let 
  if((el=t.closest('[data-gopt]'))){const k=el.dataset.gopt,g=wg();if(k!=='a'&&k!=='m')return;g[k]=g[k]?0:1;P.G={a:g.a,m:g.m,t:Date.now()};if(k==='m')wremix();if(k==='a'&&!g.a)hush();save();
   if(route().v==='set'){render();const b=document.querySelector('[data-gopt="'+k+'"]');if(b)b.focus({preventScroll:true})}return}
  if((el=t.closest('[data-start]'))){const s=WBY[el.dataset.start];if(s)wstart(s);return}
+ if((el=t.closest('[data-rev]'))){const s=WBY[el.dataset.rev];if(s)wreview(s);return}
  if((el=t.closest('[data-again]'))){const s=WBY[el.dataset.again];if(s&&wsure('a'+s.id,el,'Lernstand löschen und neu lernen? Nochmal tippen.')){wreset(s,wsel(s));wstart(s)}return}
  if((el=t.closest('[data-wreset]'))){const s=WBY[el.dataset.wreset];if(s&&wsure('r'+s.id,el,'Wirklich zurücksetzen? Nochmal tippen.')){wreset(s);render()}return}
  const r=route();if(r.v!=='lern'||!LV)return;const s=r.s;
