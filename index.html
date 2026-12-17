@@ -327,6 +327,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 .favc{margin-bottom:26px}
 .wrevb{display:block;width:100%;margin-top:10px;font:inherit;font-weight:650;cursor:pointer;text-align:center}
 .wrevb small{display:block;font-size:13px;font-weight:400;opacity:.8}
+.wrevn{display:block;margin:8px auto 0;padding:8px 12px;min-height:44px}
 .favc .ti{border-radius:50%;background:var(--c);color:#fff}
 .favc .ti .ic,.sn .ic{fill:currentColor}
 .favc .sc{margin-left:auto;padding-left:8px}
@@ -969,9 +970,20 @@ WS.forEach((s,n)=>s.w.forEach((c,i)=>{FAV.w[n*100+i]=c}));WBY.fav=FAV;
 const WALL=WS.concat(FAV);
 /* wh: the set a card belongs to and its number there; wq: a question-and-answer card, which is only ever asked question first */
 const wh=(s,i)=>s.rv?wh(s.base,i):s.fav?[WS[i/100|0],i%100]:[s,i];
-/* Repetieren: a set seen through wrv() is only written from memory, all of its cards, and nothing that happens there is kept – no state of a card changes.
-   It reads everything from its set (s.base) and has a pass slot of its own (rv-<id>), so a learning pass under way stays untouched */
+/* Repetieren: a set seen through wrv() is only written from memory, all of its cards, and no state of a card changes there.
+   It reads everything from its set (s.base) and has a slot of its own (rv-<id>) for where it stands, so a learning pass under way stays untouched.
+   There are no blocks: five words are in circulation (R.q holds the side each of them is asked next). A word that is written right goes on to its other side at the end of the line,
+   a wrong one comes again at the end of the line; once all its sides are written the next word of R.w (R.p counts them) takes its place */
 const wrv=s=>s._rv||(s._rv=Object.assign(Object.create(s),{id:'rv-'+s.id,bid:s.id,rv:1,base:s}));
+const wby=k=>WBY[k]||(/^rv-/.test(k)&&WBY[k.slice(3)]?wrv(WBY[k.slice(3)]):null);
+const WRN=5;
+function wrvfill(s,R){while(R.q.length<WRN&&R.p<R.w.length){const i=R.w[R.p++];R.q.push(i*2+wsd(s,i,R.d)[0])}}
+/* a side is written: on to the word's next side, or the word is through and the next one comes in */
+function wrvstep(s,R,code){const i=code>>1,sd=wsd(s,i,R.d),nx=sd[sd.indexOf(code&1)+1];if(nx!==undefined){R.q.push(i*2+nx);return}
+ if(R.e.includes(i))R.er.push(i);else R.ok++;wrvfill(s,R)}
+/* questions of a review: all of them, and those still to come */
+const wrvall=(s,R)=>R.w.reduce((a,i)=>a+wsd(s,i,R.d).length,0);
+const wrvleft=(s,R)=>R.w.slice(R.p).reduce((a,i)=>a+wsd(s,i,R.d).length,0)+R.q.reduce((a,c)=>{const sd=wsd(s,c>>1,R.d);return a+sd.length-sd.indexOf(c&1)},0);
 const wq=(s,i)=>!!(s.fav?WS[i/100|0].qa:s.qa);
 /* written answers: capitals, punctuation and «…» do not count, and what a card puts in brackets may be left out. Everything else has to be there, letter for letter */
 const wn=s=>String(s).normalize('NFC').toLowerCase().replace(/ß/g,'ss').replace(/['’‘`´]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -1007,6 +1019,9 @@ const wqn=(s,R,b)=>b.reduce((a,i)=>a+wsd(s,i,R.d).length,0);
 function wrun(s,x){if(!s||!x||typeof x!=='object')return null;const n=s.w.length,ints=(a,m)=>Array.isArray(a)&&a.every(v=>Number.isInteger(v)&&v>=0&&v<m);
  if(!ints(x.w,n)||!x.w.length||!x.w.every(i=>s.w[i])||new Set(x.w).size!==x.w.length||!ints(x.q,n*2)||!ints(x.e,n)||!ints(x.rp,n*2)||!ints(x.er,n))return null;
  const R={n:Math.max(1,Math.floor(+x.n||1)),d:s.qa?'c':x.d==='c'||x.d==='d'?x.d:'b',f:x.f?1:0,w:x.w.slice(),b:Math.floor(+x.b||0),ph:x.ph?1:0,q:x.q.slice(),e:x.e.slice(),rp:x.rp.slice(),ok:Math.max(0,Math.floor(+x.ok||0)),er:x.er.slice()};
+ if(s.rv){const p=Math.floor(+x.p);if(!(p>=0&&p<=R.w.length)||!R.q.length||R.q.length>WRN||new Set(R.q.map(c=>c>>1)).size!==R.q.length)return null;
+  if(!R.q.every(c=>{const k=R.w.indexOf(c>>1);return k>=0&&k<p&&wsd(s,c>>1,R.d).includes(c&1)})||R.ok+R.er.length+R.q.length!==p)return null;
+  R.n=1;R.b=0;R.ph=1;R.rv=1;R.p=p;if(x.pd)R.pd=1;return R}
  const bl=wblocks(R);if(!(R.b>=0&&R.b<bl.length))return null;
  if(!R.q.every(c=>bl[R.b].includes(c>>1)&&wsd(s,c>>1,R.d).includes(c&1))){R.ph=0;R.rp=[];R.q=wqueue(R,s)}else if(x.pd&&R.ph&&R.q.length)R.pd=1;return R}
 
@@ -1022,8 +1037,8 @@ function clean(o){const b=blank();if(!o||typeof o!=='object')return b;b.upd=+o.u
  if(Array.isArray(o.N))b.N=[...new Set(o.N.filter(k=>NKEY.has(k)))];
  if(+o.v>=4&&o.K&&typeof o.K==='object')for(const k in o.K){const x=o.K[k];if(byId[k]&&typeof x==='string'&&/^[0-3]*$/.test(x))b.K[k]=x.slice(0,byId[k].q.length)}
  if(o.W&&typeof o.W==='object')for(const k in o.W){const x=o.W[k];if(WBY[k]&&!WBY[k].fav&&typeof x==='string'&&x.length===WBY[k].w.length*3&&/^([012x][012x][01])*$/.test(x))b.W[k]=x}
- if(o.O&&typeof o.O==='object')for(const k in o.O){const x=o.O[k];if(WBY[k]&&x&&typeof x==='object')b.O[k]={d:x.d==='c'||x.d==='d'?x.d:'b',f:x.f?1:0,p:Math.max(0,Math.floor(+x.p||0)),t:+x.t||0}}
- if(o.R&&typeof o.R==='object')for(const k in o.R){const x=wrun(WBY[k],o.R[k]);if(x)b.R[k]=x}
+ if(o.O&&typeof o.O==='object')for(const k in o.O){const x=o.O[k];if(wby(k)&&x&&typeof x==='object')b.O[k]={d:x.d==='c'||x.d==='d'?x.d:'b',f:x.f?1:0,p:Math.max(0,Math.floor(+x.p||0)),t:+x.t||0}}
+ if(o.R&&typeof o.R==='object')for(const k in o.R){const x=wrun(wby(k),o.R[k]);if(x)b.R[k]=x}
  if(o.G&&typeof o.G==='object'&&(o.G.a||o.G.m||o.G.t))b.G={a:o.G.a?1:0,m:o.G.m?1:0,t:+o.G.t||0};
  if(Array.isArray(o.D))b.D=o.D.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d)).slice(-120);return b}
 function merge(a,b){const rst=Math.max(a.rst,b.rst);if(a.upd<rst)a=blank();if(b.upd<rst)b=blank();const r=blank();r.rst=rst;r.upd=Math.max(a.upd,b.upd);
@@ -1160,17 +1175,23 @@ const wcan=t=>!/^[^aeiouyáéěíóúůý]$/i.test(t)&&(AU.idx?AU.idx[skey(t)]!=
 const wcz=t=>'<b class="cz'+(wcan(t)?'':' ns')+'" lang="cs">'+esc(t)+'</b>';
 const wlab=s=>s.qa?'G':String(s.n+1);
 const tabs=w=>'<nav class="wrap tabs" aria-label="Bereiche"><a class="tab'+(w?'':' on')+'" href="#"'+(w?'':' aria-current="page"')+'><b lang="cs">Gramatika</b><span>Grammatik</span></a><a class="tab'+(w?' on':'')+'" href="#woerter"'+(w?' aria-current="page"':'')+'><b lang="cs">Slovíčka</b><span>Wörter</span></a></nav>';
-function wsave(s,o,prac){if(!s.rv)P.O[s.id]=Object.assign({d:'b',f:0,p:0},P.O[s.id],o||{},{t:Date.now()});if(prac){const d=day(new Date());if(!P.D.includes(d)){P.D.push(d);if(P.D.length>120)P.D.shift()}}save()}
+function wsave(s,o,prac){P.O[s.id]=s.rv?{d:'b',f:0,p:0,t:Date.now()}:Object.assign({d:'b',f:0,p:0},P.O[s.id],o||{},{t:Date.now()});if(prac){const d=day(new Date());if(!P.D.includes(d)){P.D.push(d);if(P.D.length>120)P.D.shift()}}save()}
 /* where to go on: the pass that was touched last, else the first set that still has cards to learn */
 function wnext(){let r=null;for(const s of WALL)if(P.R[s.id]&&(!r||((P.O[s.id]||{}).t||0)>((P.O[r.id]||{}).t||0)))r=s;return r||WS.find(s=>wtodo(s).length)||null}
 function wstart(s){if(!P.R[s.id]){const o=wopt(s),td=wtodo(s);if(!td.length)return;const R={n:o.p+1,d:o.d,f:o.f,w:wg().m?shuffle(td):td,b:0,ph:0,q:[],e:[],rp:[],ok:0,er:[]};R.q=wqueue(R,s);P.R[s.id]=R;wsave(s)}
  LV=null;go('#lernen-'+s.id)}
 /* «Wörter mischen» switched while passes are under way: what is still to come is mixed, or put back in the order of the set. A block in which an answer was given stays as it is */
-/* Repetieren: every card of the set (of the favourites: every starred one), written only, in one pass that leaves no trace */
-function wreview(s){const rs=wrv(s),all=wsel(s);if(!all.length)return;const R={n:1,d:wopt(s).d,f:0,w:wg().m?shuffle(all):all,b:0,ph:1,q:[],e:[],rp:[],ok:0,er:[]};R.q=wqueue(R,rs);P.R[rs.id]=R;LV=null;go('#repetieren-'+s.id)}
-function wremix(){const m=wg().m;for(const s of WALL){const R=P.R[s.id];if(!R)continue;const bl=wblocks(R),fresh=!R.ph&&!R.e.length&&!R.rp.length&&R.q.length===wqn(s,R,bl[R.b]),
+/* Repetieren: every card of the set (with «Nur Favoriten lernen» and in the favourites: every starred one), written only. Where it stands is kept, so it goes on later; fresh starts it anew */
+function wreview(s,fresh){const rs=wrv(s);if(fresh||!P.R[rs.id]){const all=wsel(s);if(!all.length)return;
+  const R={n:1,d:wopt(s).d,f:!s.fav&&wopt(s).f?1:0,w:wg().m?shuffle(all):all,b:0,ph:1,q:[],e:[],rp:[],ok:0,er:[],rv:1,p:0};wrvfill(rs,R);P.R[rs.id]=R;wsave(rs)}
+ LV=null;go('#repetieren-'+s.id)}
+/* what is shown or which cards count was changed: a review under way no longer fits */
+function wrvdrop(s){const rs=wrv(s);if(P.R[rs.id]){delete P.R[rs.id];wsave(rs)}}
+function wrvEnd(s){const R=P.R[s.id],inp=$('#winp');if(inp)inp.blur();sfx('end');LV.end={n:1,f:R.f,ok:R.ok,er:R.er.slice(),w:R.w.slice()};LV.cur=null;delete P.R[s.id];wsave(s,null,1);render();window.scrollTo(0,0)}
+function wremix(){const m=wg().m;for(const s of WALL){const V=P.R['rv-'+s.id];if(V&&V.w.length-V.p>1){const rest=V.w.slice(V.p);V.w=V.w.slice(0,V.p).concat(m?shuffle(rest):rest.sort((a,b)=>a-b));wsave(wrv(s))}
+  const R=P.R[s.id];if(R){const bl=wblocks(R),fresh=!R.ph&&!R.e.length&&!R.rp.length&&R.q.length===wqn(s,R,bl[R.b]),
   n=bl.slice(0,R.b+(fresh?0:1)).reduce((a,b)=>a+b.length,0),rest=R.w.slice(n);if(rest.length<2)continue;
- R.w=R.w.slice(0,n).concat(m?shuffle(rest):rest.sort((a,b)=>a-b));if(fresh)R.q=wqueue(R,s);wsave(s)}}
+ R.w=R.w.slice(0,n).concat(m?shuffle(rest):rest.sort((a,b)=>a-b));if(fresh)R.q=wqueue(R,s);wsave(s)}}}
 function wreset(s,only){(only||(s.fav?wsel(s):wids(s))).forEach(i=>{wput(s,i,0,'0');wput(s,i,1,'0')});delete P.R[s.id];wsave(s,{p:0})}
 function starBtn(s,i){const f=wfav(s,i),[h,j]=wh(s,i);return '<button class="star" type="button" data-star="'+h.id+':'+j+'" aria-pressed="'+f+'" aria-label="'+(f?'Favorit entfernen':'Als Favorit markieren')+'">'+ic('star')+'</button>'}
 function wrow(s,i,all){const c=s.w[i],st=wstat(s,i),[h,j]=wh(s,i),qa=!!h.qa,sp=qa&&h.say&&h.say.includes(j);
@@ -1194,7 +1215,9 @@ function wcta(s){const o=wopt(s),R=P.R[s.id],td=wtodo(s);
  if(!wsel(s).length)return '<button class="cta" type="button" disabled>Erst Favoriten markieren</button>';
  if(!td.length)return '<button class="cta" type="button" data-again="'+s.id+'">Alles gelernt – von vorn lernen</button>';
  return '<button class="cta" type="button" data-start="'+s.id+'">Lernen starten<small>Durchgang '+(o.p+1)+': '+td.length+' '+wnoun(s,td.length)+'</small></button>'}
-const wrevb=s=>{const n=wsel(s).length,f=!s.fav&&wopt(s).f;return n?'<button class="btn2 wrevb" type="button" data-rev="'+s.id+'">Repetieren<small>'+(f?(n===1?'Den Favoriten':'Die '+n+' Favoriten'):'Alle '+n+' '+wnoun(s,n))+' nur schreiben, ohne Wertung</small></button>':''};
+const wrevb=s=>{const n=wsel(s).length,f=!s.fav&&wopt(s).f,V=P.R['rv-'+s.id];
+ if(V){const t=V.w.length,dn=V.ok+V.er.length;return '<button class="btn2 wrevb" type="button" data-rev="'+s.id+'">Weiter repetieren<small>'+dn+' von '+t+' '+wnoun(s,t,1)+' geschrieben, ohne Wertung</small></button><button class="lnk wrevn" type="button" data-revnew="'+s.id+'">Repetieren neu beginnen</button>'}
+ return n?'<button class="btn2 wrevb" type="button" data-rev="'+s.id+'">Repetieren<small>'+(f?(n===1?'Den Favoriten':'Die '+n+' Favoriten'):'Alle '+n+' '+wnoun(s,n))+' nur schreiben, ohne Wertung</small></button>':''};
 const WDIR=[['b','Beides','Jede Karte kommt zweimal: einmal wird Tschechisch gezeigt, einmal Deutsch.'],['c','Tschechisch','Du siehst das tschechische Wort und antwortest auf Deutsch.'],['d','Deutsch','Du siehst das deutsche Wort und antwortest auf Tschechisch.']];
 function setView(s){const o=wopt(s),g=wg(),all=s.fav?wsel(s):wids(s),n=all.length,lr=all.filter(i=>wstat(s,i)>1),td=all.filter(i=>wstat(s,i)<2),nf=all.filter(i=>wfav(s,i)).length;
  return '<div class="view hue" style="'+hue(s)+'"><header class="sign"><div class="wrap"><a class="back" href="#woerter">'+ic('back')+'Alle Sets</a><div class="sg"><span class="sn" aria-hidden="true">'+(s.fav?ic('star'):wlab(s))+'</span><div><h1 class="disp">'+esc(s.t)+'</h1><p class="de">'+n+' '+wnoun(s,n)+(s.fav?' aus allen Sets':'')+', '+lr.length+' gelernt</p></div></div></div></header><nav class="wall" id="wall" data-rows="1" data-max="700" data-k="w" data-cur="'+s.id+'" aria-label="Sets"></nav>'
@@ -1222,7 +1245,9 @@ function lernView(s){if(!LV||LV.id!==s.id)LV={id:s.id,cur:null,cp:null,end:null,
  if(LV.end){$('#app').innerHTML=wend(s);return}
  $('#app').innerHTML='<div class="view hue" id="lv" style="'+hue(s)+'"><div class="qtop"><div class="wrap"><a class="qx" href="#set-'+(s.bid||s.id)+'" aria-label="Lernen unterbrechen">'+ic('x')+'</a><div class="bar" id="wbar" aria-hidden="true"></div><span class="qn" id="wqn"></span></div></div><div class="wrap"><div class="card" id="card"></div></div><div class="dock" id="dock" hidden><div class="wrap" id="dockin"></div></div></div>';
  if(LV.cp)wcp(s);else wdraw(s)}
-function wbar(s){const R=P.R[s.id],el=$('#wbar');if(!R||!el)return;const bl=wblocks(R);
+function wbar(s){const R=P.R[s.id],el=$('#wbar');if(!R||!el)return;
+ if(R.rv){const t=wrvall(s,R),q=$('#wqn');el.innerHTML='<i style="--f:'+((t-wrvleft(s,R))/t).toFixed(3)+'"></i>';if(q)q.textContent=(R.ok+R.er.length)+'/'+R.w.length;return}
+ const bl=wblocks(R);
  el.innerHTML=bl.map((b,i)=>{const t=wqn(s,R,b);return '<i style="--f:'+(i<R.b?1:i>R.b?0:((R.ph?t:0)+t-new Set(R.q).size)/(t*2)).toFixed(3)+'"></i>'}).join('');
  const q=$('#wqn');if(q)q.textContent='Block '+(R.b+1)+'/'+bl.length}
 /* three wrong answers from the same set: alike in shape (a question among questions, a word among words), never a card that could pass for the right one */
@@ -1232,7 +1257,7 @@ function wopts(s,i0,d){const[h,i]=wh(s,i0),a=h.w[i],sh=t=>[/\?/.test(t)?1:0,Math
 function wdraw(s){const R=P.R[s.id];if(!R)return;clearTimeout(LV.tm);LV.cp=null;
  /* picked up again after leaving: a wrong written answer that was left open counts as a mistake, a finished round goes on */
  if(R.pd){delete R.pd;if(R.ph&&R.q.length){wmiss(s,R,R.q[0]);wsave(s)}}
- if(!R.q.length){if(R.ph){wblockDone(s);return}R.ph=1;R.rp=[];R.q=wqueue(R,s);wsave(s)}
+ if(!R.q.length){if(R.rv){wrvEnd(s);return}if(R.ph){wblockDone(s);return}R.ph=1;R.rp=[];R.q=wqueue(R,s);wsave(s)}
  const code=R.q[0],i=code>>1,d=code&1,c=s.w[i],ty=R.ph===1,[h,j]=wh(s,i),qa=!!h.qa,cza=!qa&&d===1;
  LV.cur={code,i,d,an:c[1-d],ty,qa,h,j,done:false,r:null,typed:'',failed:false,gone:false,at:0};wbar(s);
  if(wg().a){hush();if(!qa&&d===0&&GEST&&wcan(c[0]))say(c[0])}
@@ -1257,7 +1282,7 @@ function wtell(s,cur,base){if(!wg().a||!GEST||!wczan(cur))return;
  const t0=Date.now(),lag=SND.on?420:0,on=()=>!!LV&&LV.cur===cur&&!cur.gone&&wlive(s),next=ms=>{clearTimeout(LV.tm);LV.tm=setTimeout(()=>{if(wlive(s))wcont(s)},ms)};
  if(cur.r===1)next(base+lag+2600);
  setTimeout(()=>{if(on())say(cur.an).then(ms=>{if(cur.r===1&&on())next(Math.max(base-(Date.now()-t0),(ms||0)+250))})},lag)}
-function wpass(s){const R=P.R[s.id],k=R.q.indexOf(LV.cur.code);delete R.pd;if(k>=0)R.q.splice(k,1);wsave(s,null,1)}
+function wpass(s){const R=P.R[s.id],k=R.q.indexOf(LV.cur.code);delete R.pd;if(k>=0){R.q.splice(k,1);if(R.rv)wrvstep(s,R,LV.cur.code)}wsave(s,null,1)}
 /* a mistake: the card is no longer clean in this pass, falls back to the start and comes again at the end of the round */
 function wmiss(s,R,code){const i=code>>1;if(!R.e.includes(i))R.e.push(i);wsd(s,i,R.d).forEach(d=>wput(s,i,d,'x'));const k=R.q.indexOf(code);if(k>=0){R.q.splice(k,1);R.q.push(code)}if(!R.rp.includes(code))R.rp.push(code)}
 function wfail(s){const R=P.R[s.id],cur=LV.cur;cur.failed=true;delete R.pd;wmiss(s,R,cur.code);wsave(s,null,1)}
@@ -1282,7 +1307,7 @@ function wtype(s,show){const cur=LV.cur,inp=$('#winp');if(!cur||cur.done||!cur.t
 function wcont(s,over){const cur=LV.cur;if(!cur||!cur.done||cur.gone)return;cur.gone=true;clearTimeout(LV.tm);if(!P.R[s.id]){render();return}
  if(over){sfx('ok');wpass(s)}else if(cur.r!==1&&!cur.failed)wfail(s);
  const R=P.R[s.id];if(!R)return;
- if(R.q.length){wdraw(s);return}
+ if(R.q.length||R.rv){wdraw(s);return}
  if(!R.ph){R.ph=1;R.rp=[];R.q=wqueue(R,s);wsave(s);wdraw(s);window.scrollTo(0,0);return}
  wblockDone(s)}
 /* a block is through: cards without a mistake move one step on (two clean passes = learnt). The last block ends the pass */
@@ -1299,7 +1324,7 @@ function wend(s){const E=LV.end,t=E.w.length,n=E.ok,td=wtodo(s),pct=n/t;
  const w=pct>=.9?['Výborně!','Ausgezeichnet.']:pct>=.6?['Dobrá práce!','Gut gemacht.']:['Hotovo!','Durchgang geschafft.'];
  const date=new Date().toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'});
  return '<div class="view endv hue" style="'+hue(s)+'"><div class="qtop"><div class="wrap"><a class="qx" href="#set-'+(s.bid||s.id)+'" aria-label="Schliessen">'+ic('x')+'</a></div></div>'
- +'<div class="wrap end"><div class="ticket"><div class="tk-top"><span class="tk-k"><span lang="cs">Jízdenka</span> <span class="gl">Fahrschein</span></span><b class="disp">'+esc(s.t)+'</b><span>'+(s.rv?'Repetieren'+(!s.fav&&wopt(s).f?', nur Favoriten':''):'Durchgang '+E.n+(E.f?', nur Favoriten':''))+'</span></div>'
+ +'<div class="wrap end"><div class="ticket"><div class="tk-top"><span class="tk-k"><span lang="cs">Jízdenka</span> <span class="gl">Fahrschein</span></span><b class="disp">'+esc(s.t)+'</b><span>'+(s.rv?'Repetieren'+(E.f?', nur Favoriten':''):'Durchgang '+E.n+(E.f?', nur Favoriten':''))+'</span></div>'
  +'<div class="tk-mid"><p class="big">'+n+'<span>/'+t+'</span></p><p class="tk-w"><b lang="cs">'+w[0]+'</b><span>'+w[1]+' '+n+' von '+t+' '+wnoun(s,t,1)+' auf Anhieb richtig.</span></p></div>'
  +'<div class="punch" aria-hidden="true">'+E.w.map(i=>'<i'+(E.er.includes(i)?'':' class="r1"')+'></i>').join('')+'</div><div class="tk-cut"></div>'
  +'<div class="tk-bot"><span>'+wlearned(s)+' von '+wsize(s)+' gelernt</span><span>'+date+'</span></div></div>'
@@ -1485,12 +1510,13 @@ const wsure=(k,el,txt)=>{if(wAsk===k&&Date.now()-wAskAt<6000){wAsk='';return tru
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let el;
  if((el=t.closest('[data-star]'))){const a=el.dataset.star.split(':'),s=WBY[a[0]],i=+a[1];if(!s||!s.w[i])return;wput(s,i,2,wfav(s,i)?'0':'1');wsave(s);
   if(route().v==='set'){render();const b=document.querySelector('[data-star="'+el.dataset.star+'"]');if(b)b.focus({preventScroll:true})}else el.outerHTML=starBtn(s,i);return}
- if((el=t.closest('[data-dir],[data-fav]'))){const r=route();if(r.v!=='set')return;const s=r.s,o=wopt(s),dir=el.dataset.dir;if(dir===o.d)return;delete P.R[s.id];wsave(s,dir?{d:dir}:{f:o.f?0:1});render();
+ if((el=t.closest('[data-dir],[data-fav]'))){const r=route();if(r.v!=='set')return;const s=r.s,o=wopt(s),dir=el.dataset.dir;if(dir===o.d)return;delete P.R[s.id];wrvdrop(s);wsave(s,dir?{d:dir}:{f:o.f?0:1});render();
   const b=document.querySelector(dir?'[data-dir="'+dir+'"]':'[data-fav]');if(b)b.focus({preventScroll:true});return}
  if((el=t.closest('[data-gopt]'))){const k=el.dataset.gopt,g=wg();if(k!=='a'&&k!=='m')return;g[k]=g[k]?0:1;P.G={a:g.a,m:g.m,t:Date.now()};if(k==='m')wremix();if(k==='a'&&!g.a)hush();save();
   if(route().v==='set'){render();const b=document.querySelector('[data-gopt="'+k+'"]');if(b)b.focus({preventScroll:true})}return}
  if((el=t.closest('[data-start]'))){const s=WBY[el.dataset.start];if(s)wstart(s);return}
  if((el=t.closest('[data-rev]'))){const s=WBY[el.dataset.rev];if(s)wreview(s);return}
+ if((el=t.closest('[data-revnew]'))){const s=WBY[el.dataset.revnew];if(s)wreview(s,true);return}
  if((el=t.closest('[data-again]'))){const s=WBY[el.dataset.again];if(s&&wsure('a'+s.id,el,'Lernstand löschen und neu lernen? Nochmal tippen.')){wreset(s,wsel(s));wstart(s)}return}
  if((el=t.closest('[data-wreset]'))){const s=WBY[el.dataset.wreset];if(s&&wsure('r'+s.id,el,'Wirklich zurücksetzen? Nochmal tippen.')){wreset(s);render()}return}
  const r=route();if(r.v!=='lern'||!LV)return;const s=r.s;
