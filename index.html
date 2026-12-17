@@ -1167,7 +1167,7 @@ function wstart(s){if(!P.R[s.id]){const o=wopt(s),td=wtodo(s);if(!td.length)retu
  LV=null;go('#lernen-'+s.id)}
 /* «Wörter mischen» switched while passes are under way: what is still to come is mixed, or put back in the order of the set. A block in which an answer was given stays as it is */
 /* Repetieren: every card of the set (of the favourites: every starred one), written only, in one pass that leaves no trace */
-function wreview(s){const rs=wrv(s),all=s.fav?wsel(s):wids(s);if(!all.length)return;const R={n:1,d:wopt(s).d,f:0,w:wg().m?shuffle(all):all,b:0,ph:1,q:[],e:[],rp:[],ok:0,er:[]};R.q=wqueue(R,rs);P.R[rs.id]=R;LV=null;go('#repetieren-'+s.id)}
+function wreview(s){const rs=wrv(s),all=wsel(s);if(!all.length)return;const R={n:1,d:wopt(s).d,f:0,w:wg().m?shuffle(all):all,b:0,ph:1,q:[],e:[],rp:[],ok:0,er:[]};R.q=wqueue(R,rs);P.R[rs.id]=R;LV=null;go('#repetieren-'+s.id)}
 function wremix(){const m=wg().m;for(const s of WALL){const R=P.R[s.id];if(!R)continue;const bl=wblocks(R),fresh=!R.ph&&!R.e.length&&!R.rp.length&&R.q.length===wqn(s,R,bl[R.b]),
   n=bl.slice(0,R.b+(fresh?0:1)).reduce((a,b)=>a+b.length,0),rest=R.w.slice(n);if(rest.length<2)continue;
  R.w=R.w.slice(0,n).concat(m?shuffle(rest):rest.sort((a,b)=>a-b));if(fresh)R.q=wqueue(R,s);wsave(s)}}
@@ -1194,7 +1194,7 @@ function wcta(s){const o=wopt(s),R=P.R[s.id],td=wtodo(s);
  if(!wsel(s).length)return '<button class="cta" type="button" disabled>Erst Favoriten markieren</button>';
  if(!td.length)return '<button class="cta" type="button" data-again="'+s.id+'">Alles gelernt – von vorn lernen</button>';
  return '<button class="cta" type="button" data-start="'+s.id+'">Lernen starten<small>Durchgang '+(o.p+1)+': '+td.length+' '+wnoun(s,td.length)+'</small></button>'}
-const wrevb=s=>{const n=wsize(s);return n?'<button class="btn2 wrevb" type="button" data-rev="'+s.id+'">Repetieren<small>Alle '+n+' '+wnoun(s,n)+' nur schreiben, ohne Wertung</small></button>':''};
+const wrevb=s=>{const n=wsel(s).length,f=!s.fav&&wopt(s).f;return n?'<button class="btn2 wrevb" type="button" data-rev="'+s.id+'">Repetieren<small>'+(f?(n===1?'Den Favoriten':'Die '+n+' Favoriten'):'Alle '+n+' '+wnoun(s,n))+' nur schreiben, ohne Wertung</small></button>':''};
 const WDIR=[['b','Beides','Jede Karte kommt zweimal: einmal wird Tschechisch gezeigt, einmal Deutsch.'],['c','Tschechisch','Du siehst das tschechische Wort und antwortest auf Deutsch.'],['d','Deutsch','Du siehst das deutsche Wort und antwortest auf Tschechisch.']];
 function setView(s){const o=wopt(s),g=wg(),all=s.fav?wsel(s):wids(s),n=all.length,lr=all.filter(i=>wstat(s,i)>1),td=all.filter(i=>wstat(s,i)<2),nf=all.filter(i=>wfav(s,i)).length;
  return '<div class="view hue" style="'+hue(s)+'"><header class="sign"><div class="wrap"><a class="back" href="#woerter">'+ic('back')+'Alle Sets</a><div class="sg"><span class="sn" aria-hidden="true">'+(s.fav?ic('star'):wlab(s))+'</span><div><h1 class="disp">'+esc(s.t)+'</h1><p class="de">'+n+' '+wnoun(s,n)+(s.fav?' aus allen Sets':'')+', '+lr.length+' gelernt</p></div></div></div></header><nav class="wall" id="wall" data-rows="1" data-max="700" data-k="w" data-cur="'+s.id+'" aria-label="Sets"></nav>'
@@ -1299,7 +1299,7 @@ function wend(s){const E=LV.end,t=E.w.length,n=E.ok,td=wtodo(s),pct=n/t;
  const w=pct>=.9?['Výborně!','Ausgezeichnet.']:pct>=.6?['Dobrá práce!','Gut gemacht.']:['Hotovo!','Durchgang geschafft.'];
  const date=new Date().toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'});
  return '<div class="view endv hue" style="'+hue(s)+'"><div class="qtop"><div class="wrap"><a class="qx" href="#set-'+(s.bid||s.id)+'" aria-label="Schliessen">'+ic('x')+'</a></div></div>'
- +'<div class="wrap end"><div class="ticket"><div class="tk-top"><span class="tk-k"><span lang="cs">Jízdenka</span> <span class="gl">Fahrschein</span></span><b class="disp">'+esc(s.t)+'</b><span>'+(s.rv?'Repetieren':'Durchgang '+E.n+(E.f?', nur Favoriten':''))+'</span></div>'
+ +'<div class="wrap end"><div class="ticket"><div class="tk-top"><span class="tk-k"><span lang="cs">Jízdenka</span> <span class="gl">Fahrschein</span></span><b class="disp">'+esc(s.t)+'</b><span>'+(s.rv?'Repetieren'+(!s.fav&&wopt(s).f?', nur Favoriten':''):'Durchgang '+E.n+(E.f?', nur Favoriten':''))+'</span></div>'
  +'<div class="tk-mid"><p class="big">'+n+'<span>/'+t+'</span></p><p class="tk-w"><b lang="cs">'+w[0]+'</b><span>'+w[1]+' '+n+' von '+t+' '+wnoun(s,t,1)+' auf Anhieb richtig.</span></p></div>'
  +'<div class="punch" aria-hidden="true">'+E.w.map(i=>'<i'+(E.er.includes(i)?'':' class="r1"')+'></i>').join('')+'</div><div class="tk-cut"></div>'
  +'<div class="tk-bot"><span>'+wlearned(s)+' von '+wsize(s)+' gelernt</span><span>'+date+'</span></div></div>'
